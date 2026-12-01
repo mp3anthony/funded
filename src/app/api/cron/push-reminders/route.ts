@@ -421,14 +421,14 @@ export async function GET(request: Request) {
             .select();
 
           if (upsertError) {
-            console.error(`[push-reminders] upsert failed for user ${userId}:`, upsertError);
+            console.error(`[push-reminders] upsert failed:`, upsertError);
             continue;
           }
           if (!inserted || inserted.length === 0) continue;
 
           insertedTotal += inserted.length;
         } catch (userErr) {
-          console.error(`[push-reminders] failed for user ${userId}:`, userErr);
+          console.error(`[push-reminders] user failed:`, userErr);
           // Continue with the next user.
         }
       }
