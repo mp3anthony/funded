@@ -29,6 +29,14 @@ export interface PatchNoteEntry {
 
 export const patchNotes: PatchNoteEntry[] = [
   {
+    version: "0.1.8",
+    date: "December 2026",
+    highlights: [
+      "Behind the scenes: updated the app's underlying framework to a version with the latest security fixes. No visible change.",
+      "Behind the scenes: scheduled reminders no longer write account ids into the server's error log. No visible change.",
+    ],
+  },
+  {
     version: "0.1.7",
     date: "November 2026",
     highlights: [
