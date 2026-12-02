@@ -29,7 +29,8 @@ Funded is a household bills and goals budgeting mobile app, installed on a phone
 4. **Escalation:** stop, label `needs-info`, get Anthony's decision if the change touches a hard invariant or locked decision in `SPEC.md` Part A1 (schema or migration, security policy, locked guardrails), or a "bug fix" proves ambiguous or touches Part A.
 5. **PR and merge:** branch plus PR, independent sub-agent review, tsc/tests/build pass. Orchestrator merges a clean PR itself (independent review approved, no A1 touch, version and patch note present, prod set-up done), then tells Anthony what changed plus 1-3 iPhone checks. Ask Anthony first when the review is not clean, A1 is touched or a prod data change is risky. Draft PRs wait for Anthony. Anthony tests live after merge, not on previews; a failed check reopens the issue.
 6. **Wrap-up:** commit cleanly, update the PR, rewrite `HANDOFF.md` (current state only, name the active `SPEC.md` ticket). A `HANDOFF.md`-only change goes on its own `docs/handoff-*` PR, merged straight away.
-- **Labels:** `needs-triage`, `needs-info` (always with a direct message), `ready-for-agent`, `ready-for-human`, `needs-merge-approval`, `needs-manual-test` (only on request), `out-of-spec`.
+- **Epics:** work with more than one piece is a parent issue with native sub-issues, label `epic`; use the `epic-add` skill (`.claude/skills/epic-add/SKILL.md`, `docs/workflow.md` Epics).
+- **Labels:** `epic`, `needs-triage`, `needs-info` (always with a direct message), `ready-for-agent`, `ready-for-human`, `needs-merge-approval`, `needs-manual-test` (only on request), `out-of-spec`.
 - **Branching:** never commit to `main`; work on branches. Docs-only PRs get a sub-agent review (never the author), then the orchestrator merges.
 - **Budget:** aim for about 150k-180k context tokens per ticket; soft, favour finishing near-done work.
 - **Tracker:** GitHub `mp3anthony/funded` via `gh`; domain docs multi-context (`docs/agents/`).

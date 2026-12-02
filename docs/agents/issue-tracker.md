@@ -35,8 +35,9 @@ Run `gh issue view <number> --comments`.
 
 ## Project-specific labels beyond the canonical five
 
-This repo's own liaison protocol (`CLAUDE.md` "Workflow", `docs/workflow.md` Labels) uses three additional labels the generic skill vocabulary doesn't have roles for: apply them per those rules, not via the `triage` skill:
+This repo's own liaison protocol (`CLAUDE.md` "Workflow", `docs/workflow.md` Labels) uses four additional labels the generic skill vocabulary doesn't have roles for: apply them per those rules, not via the `triage` skill:
 
+- `epic`: a parent issue with native sub-issues for a large body of work; rules in `.claude/skills/epic-add/SKILL.md`
 - `needs-manual-test`: on request only (since 2026-10-11 the default is live-app checks after merge): Anthony wants a hands-on preview review before merge, e.g. one PR and one version bump covering a set of issues
 - `needs-merge-approval`: only on a code PR actually waiting on Anthony (review not clean or ambiguous, A1 touch, or the orchestrator wants him to look); since 2026-11-13 a clean PR is merged by the orchestrator without it
 - `out-of-spec`: falls outside current `SPEC.md`; logged to `CHANGE-LOG.md`, not scoped until triaged
@@ -44,4 +45,4 @@ This repo's own liaison protocol (`CLAUDE.md` "Workflow", `docs/workflow.md` Lab
 
 ## Issue body rule
 
-Every issue, however it is filed (orchestrator, QA skill, `from-app`), has a **"What's changing"** section in plain, non-technical terms: what the user will see or what behaviour differs. Intake findings (related context, related or duplicate issues) go in the body too. No testing checklist on the issue.
+Every issue, however it is filed (orchestrator, QA skill, `from-app`), has a **"What's changing"** section in plain, non-technical terms: what the user will see or what behaviour differs. Intake findings (related context, related or duplicate issues) go in the body too. No testing checklist on the issue (an epic's plain progress list is allowed, see `epic-add`). Parent issues with sub-issues are epics: label `epic`, rules in `.claude/skills/epic-add/SKILL.md`.
