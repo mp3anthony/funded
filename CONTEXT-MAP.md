@@ -24,7 +24,7 @@ New lanes are created as new folders under `docs/context/`, then listed here.
 
 - [the-app.md](./docs/context/app-shell/the-app.md): the installed app and the building blocks around every page
 - [pages.md](./docs/context/app-shell/pages.md): what each page shows and does
-- [keeping-informed.md](./docs/context/app-shell/keeping-informed.md): toasts, patch notes, issue reports and other surfaces that tell people what changed
+- [keeping-informed.md](./docs/context/app-shell/keeping-informed.md): toasts, patch notes, issue reports, the planned privacy policy (#510) and other surfaces that tell people what changed
 
 ## Relationships
 

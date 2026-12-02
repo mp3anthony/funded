@@ -29,6 +29,11 @@ _Avoid_: What's new, Patch notes page, changelog, release notes, version history
 A short public page of optional missions covering the basics, reached from Settings as "Getting started" and linked from the Hazardous Schematics website. Anyone can open it, signed in or not.
 _Avoid_: Tutorial, onboarding (the first-run setup, a different thing), tester guide
 
+**Privacy policy** (planned, #510):
+A public page on the Hazardous Schematics website, not inside the app (planned URL https://www.hazardousschematics.com/funded/privacy, not live yet). Says what Funded collects and why. Operator is Anthony Paull trading as Hazardous Schematics, under the NZ Privacy Act 2020. Linked from Settings once live (#548) and needed for the Google Play listing.
+Kept in sync by the `Privacy policy:` line on every code PR (`no change` or `needs update: <what>`) and an HS "Privacy policy update:" issue when an update is needed (`docs/conventions.md`).
+_Avoid_: Terms, T&Cs, legal page
+
 **Known Issues tab**:
 A tab on the patch notes page listing problems already known, so members do not track issues themselves. Each item shows only a short plain-language note, never a title or number.
 _Avoid_: Issue tracker, bug list, status page
