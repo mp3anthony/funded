@@ -7,7 +7,7 @@
 - Live on Vercel at `APP_VERSION` 0.1.8 (PR #539: Next.js 16.4.6 security upgrade #536, user ids dropped from `push-reminders` cron error logs #537). Not yet live-checked: #539 (Updates card shows 0.1.8; Home, Bills, Goals load; editing a bill saves), plus #509/#519 Delete my account (need throwaway accounts) and #535.
 - **Active ticket: #383 change login email. Planned and independently reviewed, build not started.** A1 tripped (new migration + policy change); Anthony approved a DB trigger sync, confirm new address only, and asking for the current password before sending the link. The full plan, review amendments and decisions are issue comments on #383 (label `ready-for-agent`). Migration read-only checks already done: Postgres 17, TRIGGER privilege true, no existing `auth.users` triggers, backfill count 0 (drop the backfill section). Build in a fresh session; the rolled-back trigger test on a TEST- row needs Anthony's OK.
 - New: #540 dev-tooling dependencies flagged by `npm audit` (`needs-triage`, not shipped code).
-- Carry: `SPEC.md` Slices 1-22 untrimmed (optional); about 91 em dashes in `SPEC.md` (optional). Google Play (#510-#513, #515) on hold. #521 bank statement import: out of spec, `needs-info`, starts with a grilling session.
+- Carry: `SPEC.md` Slices 1-22 untrimmed (optional); about 91 em dashes in `SPEC.md` (optional). Google Play (#510-#513, #515) on hold, now tracked as epic #543 (issue-by-issue, no draft PR; `epic-add` skill, PR #542). #521 bank statement import: out of spec, `needs-info`, starts with a grilling session.
 - Key rotation not done; tracked privately. Private security note needs Anthony's decision.
 
 ## Owed (Anthony)
