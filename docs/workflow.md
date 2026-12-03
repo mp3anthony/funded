@@ -80,6 +80,19 @@ Then: stop, label the issue `needs-info`, and get a decision from Anthony before
 
 Never commit directly to `main`; work exclusively on milestone branches. The orchestrator merges a clean PR; anything else merges on Anthony's go-ahead. The issue closes after the merge.
 
+### Parallel sessions (Anthony, 2026-12-03)
+
+Anthony may run several sessions at once. Sessions that share one checkout share one working tree, so they overwrite and commit each other's files; the rules below keep that safe.
+
+- **Every session that writes code or files gets its own git worktree on its own branch.** Start it with the worktree option; never two writing sessions in the same folder.
+- **One branch, one worktree.** Git will not check out the same branch in two worktrees. Two sessions on the same epic therefore either run one writer at a time, or the second works on a short sub-branch cut from the epic branch and merges back into the epic branch (never straight into `main`).
+- **Read-only, grill and planning sessions** (a `/grill-with-docs` session, an issue write-up) may share a checkout, but they must not touch a file another live session is editing, and they commit nothing without the orchestrator. When in doubt, give them a worktree too.
+- **`HANDOFF.md` has one writer:** only the session working the epic rewrites it at wrap-up (the `docs/handoff-*` PR rule above still applies). Other sessions put their where-we-left-off in their issue or PR comment, so two handoffs never conflict.
+- **Shared files** (`CONTEXT-MAP.md`, `docs/context/`, lessons, environment docs) can be edited from any session, but keep edits small and merge `main` or the epic branch before wrap-up so they merge cleanly.
+- **Check before starting:** `git worktree list` and the open PRs show what is already in flight. A session that finds uncommitted changes it did not make stops and tells Anthony; it never reverts or commits them.
+- **Ports and caches:** run e2e servers on a free port (check first); never leave a server running; remove a worktree you created when its branch is merged (`git worktree remove`).
+- The existing rules stand: the orchestrator owns all Git and GitHub work, never commits to `main`, and merges only as the Review and merge approval section says.
+
 ## Other rules
 
 - **Versioning and patch notes:** every build bumps the version and every bump carries a patch-notes entry in the same PR. Rules in `docs/conventions.md`.
