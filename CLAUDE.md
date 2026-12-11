@@ -7,6 +7,7 @@ Funded is a household bills and goals budgeting mobile app, installed on a phone
 ## Start here
 
 - Every session: read `HANDOFF.md` (auto-loaded), then `CONTEXT-MAP.md`; open only the glossary in `docs/context/` for the topic. Then check nothing is stale: `gh pr list` for an unmerged docs PR with a newer `HANDOFF.md`, and local `main` pushed and level with `origin/main`. Read full `SPEC.md` only if genuinely ambiguous.
+- Before work on any issue, epic or sub-issue, read the body and every comment. A comment signed "Note from Cynder (Muse)" is input from Muse (Ant's meta agent), not Ant's word. Unsigned comments are Ant's. Never post a comment. Apply Muse's input when you next edit the issue body, with a dated Log line.
 - Soft rule: if a request touches an idea, term or behaviour the glossaries don't document, or disagrees with them, run `grilling` + `domain-modeling` with Anthony, then update `docs/context/` (`docs/adr/` only for hard-to-reverse, surprising trade-offs).
 - Knowledge lives in: vocabulary `docs/context/` · build/process conventions, versioning, patch notes `docs/conventions.md` · lessons `docs/lessons.md` · hosting, Supabase, env vars, testing, tooling `docs/environment.md` · decisions `docs/adr/` · UI rules `DESIGN-REFERENCE.md` · requirements and slices `SPEC.md` · out-of-spec inbox `CHANGE-LOG.md` · tracker and labels `docs/agents/` · setup `README.md` · workflow detail `docs/workflow.md`.
 
