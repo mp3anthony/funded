@@ -91,7 +91,7 @@ test('real from-app shape: only the blurb comes out', () => {
     'Pushes do not arrive.',
     '',
     '---',
-    'Submitted from the app by user ID 4200aca8-1111 (someone@example.com)',
+    'Submitted from the app by user ID abcd1234-1111 (someone@example.com)',
     '',
     '## User-facing blurb',
     '',
@@ -100,7 +100,7 @@ test('real from-app shape: only the blurb comes out', () => {
   const out = extractBlurb(body);
   assert.deepEqual(out, ['Some reminders may not arrive on your phone. We are looking into it.']);
   assert.ok(!JSON.stringify(out).includes('example.com'));
-  assert.ok(!JSON.stringify(out).includes('4200aca8'));
+  assert.ok(!JSON.stringify(out).includes('abcd1234'));
 });
 
 test('fake heading in the description, real one last', () => {

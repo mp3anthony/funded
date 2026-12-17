@@ -6,7 +6,7 @@ Binding build and process rules. Vocabulary lives in `docs/context/`; this file 
 
 - `SPEC.md`: requirements, technical guardrails (Part A: A1 escalation gates, A2 standing rules) and the vertical slices. The working reference during builds. There is no separate CRD.
 - `DESIGN-REFERENCE.md`: the source of truth for look, feel and UI rules. Start here for any UI work.
-- New features: file a to-spec issue, agree it with Anthony, then fold it into `SPEC.md`.
+- New features: draft the spec (via `grilling` + `domain-modeling`) as a GitHub issue, agree it with Anthony, then fold it into `SPEC.md`.
 - `CHANGE-LOG.md`: append-only inbox for out-of-spec requests, triaged on demand.
 - `README.md`: setup and pointers only (install, run, database setup, project structure). See "README upkeep".
 - `docs/agents/`: tracker, label and domain-doc setup for the agent skills (`issue-tracker.md`, `triage-labels.md`, `domain.md`).

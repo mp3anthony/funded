@@ -47,3 +47,7 @@ node_modules
 
 # supabase CLI local state
 supabase/.temp/
+
+# Claude Code local-only state (per-user settings, worktrees)
+.claude/settings.local.json
+.claude/worktrees/
