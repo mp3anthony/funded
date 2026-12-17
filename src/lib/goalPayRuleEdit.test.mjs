@@ -146,7 +146,7 @@ test("canPickMember matrix", () => {
 });
 
 test("memberOptions adds the current member when not accepted", () => {
-  const accepted = [{ id: 1, name: "Ant" }, { id: "2", name: "Hannah" }];
+  const accepted = [{ id: 1, name: "Member One" }, { id: "2", name: "Member Two" }];
   assert.deepEqual(memberOptions(accepted, "2").map((o) => o.value), ["1", "2"]);
   const withGone = memberOptions(accepted, "9");
   assert.equal(withGone[2].value, "9");
@@ -208,8 +208,8 @@ test("applyAmountTypeChange clears the typed amount", () => {
 
 test("ruleRowText", () => {
   assert.deepEqual(ruleRowText(rule({ threshold_amount: 0 }), null), { label: "$50", value: "Every pay" });
-  assert.deepEqual(ruleRowText(rule({ amount_type: "percentage", amount_to_add: 10 }), "Ant"), {
-    label: "Ant · 10% of the extra",
+  assert.deepEqual(ruleRowText(rule({ amount_type: "percentage", amount_to_add: 10 }), "Member One"), {
+    label: "Member One · 10% of the extra",
     value: "Over $200.00",
   });
   assert.equal(ruleRowText(rule({ is_active: false }), null).value, "Over $200.00 · Off");
