@@ -2,7 +2,7 @@
 
 > Where we left off. Rewritten at every wrap-up; current state only. Done work lives in git and GitHub; durable knowledge lives in `CONTEXT-MAP.md`, `docs/` (conventions, lessons, environment, context, adr, workflow), `SPEC.md` and `DESIGN-REFERENCE.md`.
 
-## Current state (2026-12-17)
+## Current state (2026-12-21)
 
 - Live on Vercel at `APP_VERSION` 0.1.8 (PR #539: Next.js 16.4.6 security upgrade #536, user ids dropped from `push-reminders` cron error logs #537). Not yet live-checked: #539 (Updates card shows 0.1.8; Home, Bills, Goals load; editing a bill saves), plus #509/#519 Delete my account (need throwaway accounts) and #535.
 - PR #546 merged: privacy-policy upkeep rule. Every code PR description carries `Privacy policy: no change` or `Privacy policy: needs update: <what>`; the reviewer checks it; "needs update" files an HS issue before merge; docs-only PRs exempt. Rule lives in `docs/conventions.md` and `docs/workflow.md`.
@@ -12,6 +12,7 @@
 - Google Play (#510-#513, #515) on hold, tracked as epic #543 (issue-by-issue, no draft PR; see `docs/workflow.md` Epics, PR #542); epic body now lists #547 and #548. #521 bank statement import: out of spec, `needs-info`, starts with a grilling session.
 - Carry: `SPEC.md` Slices 1-22 untrimmed (optional); about 91 em dashes in `SPEC.md` (optional).
 - #552 repo hygiene done (PRs #553 and #554 merged, docs-only, no version bump): anon key role is `anon` in both local and Vercel production; `.claude/settings.json` baseline committed; local `settings.local.json` trimmed (not in git); stale skill references fixed; private tooling mention removed from `CLAUDE.md`; the `docs/handoff-*` no-review exception dropped, so every PR, `HANDOFF.md`-only included, gets an independent sub-agent review before merge. Issue #552 stays open until Anthony says to close it.
+- #556 harness R3 done (PR #557 merged, docs/tooling only, no version bump): sign-off wording, epic rule moved into `docs/workflow.md` Epics, `epic-add` skill removed, `.claude/settings.json` baseline with nine env deny rules and the private plugin off. Epic label description updated. Anthony's fresh-session checks 1 to 6 passed (private plugin off, `epic-add` gone, `pr-browser-triage` kept, nine deny rules listed, `.env.local.example` readable, `.env.test` deny proof passed and no dummy file remains). Issue #556 closed. Playbook change recorded: epic rule now lives in `docs/workflow.md` Epics, not a skill.
 
 ## Owed (Anthony)
 - Confirm the two HS escalation items (noindex carve-out; NZ location exception on the legal page) and email-only contact (no postal address). Do #547 with Claude's walkthrough.
