@@ -30,21 +30,40 @@ Models: only Planner is forced to Opus. All other subagents use the session's ow
 
 1. **Session start:** as in "Start here" in `CLAUDE.md`.
 2. **Scope check:** see below.
-3. **Intake check and problem agreement:** every new issue or idea first goes to an Intake sub-agent. It reads `CONTEXT-MAP.md` and the relevant `docs/context/` glossary to name the context(s) touched, and searches open and closed issues for duplicates or related work. It recommends duplicate, reopen #N, or new; a closed issue whose problem has come back is reopened rather than duplicated. The orchestrator then scopes the problem with Anthony, agrees the outcome, and files (or reopens) the GitHub issue. Every issue carries a "What's changing" section in plain, non-technical terms (what the user will see or what behaviour differs), plus the Intake findings. No testing checklist on the issue (an epic's plain progress list is allowed, see `epic-add`). This is the approval gate before any planning.
+3. **Intake check and problem agreement:** every new issue or idea first goes to an Intake sub-agent. It reads `CONTEXT-MAP.md` and the relevant `docs/context/` glossary to name the context(s) touched, and searches open and closed issues for duplicates or related work. It recommends duplicate, reopen #N, or new; a closed issue whose problem has come back is reopened rather than duplicated. The orchestrator then scopes the problem with Anthony, agrees the outcome, and files (or reopens) the GitHub issue. Every issue carries a "What's changing" section in plain, non-technical terms (what the user will see or what behaviour differs), plus the Intake findings. No testing checklist on the issue (an epic's plain progress list is allowed, see Epics below). This is the approval gate before any planning.
 4. **Autonomous execution:** once the plan is approved, Investigator, Planner, Code Writer and Docs work without interrupting Anthony, except on an escalation trigger. Standing pause: on any ticket with a Planner step, once the plan is written and independently reviewed, stop before the Code Writer, notify Anthony on PC and mobile (PushNotification; Remote Control carries the mobile push), and wait. Build in a fresh session from the issue; post the reviewed plan as an issue comment, and name that comment in `HANDOFF.md` so it can be found.
 5. **PR, review and merge:** code goes on a branch and PR, an independent sub-agent reviews it, and the orchestrator merges a clean PR itself or asks Anthony first (see Review and merge approval). Anthony tests in the live app after merge, not on previews. The issue closes after the merge, and a failed live check reopens it.
 6. **Wrap-up:** when asked, summarise progress into a clean commit, update the PR description, and rewrite `HANDOFF.md`, including exactly which ticket or section of `SPEC.md` was last active. `HANDOFF.md` holds where-we-left-off only; there is no archive file (git history holds prior versions). Durable facts go to their home per the `CLAUDE.md` "Knowledge lives in" bullet, never into `HANDOFF.md`. A wrap-up that changes only `HANDOFF.md` goes on its own `docs/handoff-*` PR. It gets an independent sub-agent review like every other PR, then the orchestrator merges it, so `main` holds the current handoff.
 
 ## Epics
 
-When a grilling session or a request produces more than one piece of work, raise it as an **epic** with the `epic-add` skill (`.claude/skills/epic-add/SKILL.md`). It covers the draft-PR question, which tasks ship to live first, native sub-issues, and closing issues as they land. Do not file the slices as standalone issues. A draft-PR epic takes one version bump when its PR closes the epic.
+An epic is a parent issue for a large body of work. It carries the `epic` label (so Anthony can filter by it) and has one native GitHub sub-issue per task. When a grilling session or a request produces more than one piece of work, raise it as an epic. Do not file the slices as standalone issues.
+
+Raising
+1. Duplicate check first: run the Intake check (Flow step 3). If the work belongs to an existing epic, add sub-issues to it instead of filing a new one.
+2. Always ask "Is a draft PR intended?" before filing anything. Yes = draft-PR epic: the bulk of the work lands on one milestone branch behind a draft PR, so the live app is untouched until Anthony says merge. No = issue-by-issue epic: the epic only ties the issues together; each sub-issue ships on its own through the normal flow and closes when merged.
+3. Draft-PR epics only: propose the split and let Anthony adjust, saying why each task is in its group. "Before the draft PR": prerequisites, independent fixes and anything the bulk work depends on, each shipped to live on its own PR first. "In the draft PR": the bulk work that must not touch live until it is all ready.
+4. One native sub-issue per task, in order, with dependencies stated. Each is sized to the token and context budget (Other rules), so one issue is one session, or it says how it splits into sessions. Every sub-issue keeps the usual "What's changing" section.
+5. File the epic with labels `epic` plus the usual triage labels (see Labels); create the `epic` label first if the repo lacks it. Body: a short plain-terms section (what it is for, what is being done), the mode, the two groups with order and dependencies, and a plain progress list of the sub-issues.
+6. Draft-PR epics: open the draft PR when the first bulk slice is ready, not before. Its description carries the epic link and the same progress list.
+
+In flight
+7. When a sub-issue lands (live on `main`, or merged onto the draft branch), close it with a one-line comment saying where it landed. `Closes #n` only fires on a merge to `main`, so an issue that lands on the draft branch is closed by hand.
+8. Update the progress list in both the epic body and the draft PR description. Keep the epic open until every sub-issue is closed or landed.
+
+Finishing
+9. Draft-PR epic: when every sub-issue is in the draft PR, close them and update the epic. The PR closes the epic when it merges (on Anthony's word, per Review and merge approval) and takes one version bump and one patch-notes entry (`docs/conventions.md`). Issue-by-issue epic: it closes when its last sub-issue closes; normal per-issue versioning applies.
+
+Notes
+10. Nested epics are fine: any parent issue with sub-issues carries the `epic` label. A progress list is a plain list of issues and their state; it is not a test checklist for Anthony; those stay limited to `needs-manual-test` PRs (see Review and merge approval).
+11. `needs-manual-test` stays on request only (see Labels). Apply it to a draft-PR epic's PR only when Anthony asks for a hands-on check of the work so far.
 
 ## Scope-check triage
 
 - **In spec:** proceed to problem agreement and planning.
 - **Out of spec:** do not scope it. Append one line to root-level `CHANGE-LOG.md` (date, one-line description, affected area, status `pending`), label the turn `out-of-spec`, and tell Anthony plainly what was logged. Nothing else happens until he triages it.
 - **Clear bug fixes:** a clear defect in already-intended behaviour skips triage: file an issue and build the fix. This holds only while the fix is unambiguous (see Escalation triggers).
-- **New feature specs:** drafted with `grilling` + `domain-modeling` and published to a GitHub issue, not to `SPEC.md`. Once Anthony approves that issue, fold only its durable, binding parts (Implementation Decisions, any new locked invariants) into a new `SPEC.md` section, with a one-line link back to the issue for the rest. Do this before or as the orchestrator slices the work into issues (use the `epic-add` skill when there is more than one piece), so future scope checks run against the real current spec.
+- **New feature specs:** drafted with `grilling` + `domain-modeling` and published to a GitHub issue, not to `SPEC.md`. Once Anthony approves that issue, fold only its durable, binding parts (Implementation Decisions, any new locked invariants) into a new `SPEC.md` section, with a one-line link back to the issue for the rest. Do this before or as the orchestrator slices the work into issues (raise it as an epic, see Epics, when there is more than one piece), so future scope checks run against the real current spec.
 
 ## Escalation triggers
 
@@ -69,7 +88,7 @@ Then: stop, label the issue `needs-info`, and get a decision from Anthony before
 
 ## Labels
 
-- `epic`: a parent issue for a large body of work, any level of nesting; filter by it. Rules in the `epic-add` skill.
+- `epic`: a parent issue for a large body of work, any level of nesting; filter by it. Rules in Epics above.
 - `needs-triage`: applied on filing, removed after review.
 - `needs-info`: manual input required from Anthony; always paired with a direct message to him, never left silent.
 - `ready-for-agent` / `ready-for-human`: whether the agent team can do the whole ticket, or part needs Anthony directly (third-party dashboard config, account setup).
