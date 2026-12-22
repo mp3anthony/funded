@@ -21,18 +21,8 @@ execute only the safe subset, and report honestly on what was and wasn't covered
 Find the PR in question (ask which PR if not obvious from context — usually the current branch's
 open PR via `gh pr view --json number,url,headRefName`).
 
-This repo has a specific convention, established because checklists get long and get revised
-mid-review: **a pinned PR comment can supersede the checklist in the PR body.** Check for both:
-
-```bash
-gh pr view <number> --json body,comments
-```
-
-If a comment exists in the "canonical format" (numbered items, ✅ pass line, optional ❌ named
-failure mode — see `docs/workflow.md`, `needs-manual-test` PRs) and its text says it supersedes the PR body's checklist
-(look for language like "this comment is the one to work from" or "supersedes the ... section
-above"), use that comment as the source of truth. Otherwise fall back to the PR body's checklist
-section. Note which source you used when you report back — it matters if the two ever drift.
+The checklist lives in the PR description. When it is revised, the description is edited, never commented
+on. Read it with `gh pr view <number> --json body`.
 
 ## Step 2 — Classify via a sub-agent, not yourself
 
