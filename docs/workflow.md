@@ -30,33 +30,14 @@ Models: only Planner is forced to Opus. All other subagents use the session's ow
 
 1. **Session start:** as in "Start here" in `CLAUDE.md`.
 2. **Scope check:** see below.
-3. **Intake check and problem agreement:** every new issue or idea first goes to an Intake sub-agent. It reads `CONTEXT-MAP.md` and the relevant `docs/context/` glossary to name the context(s) touched, and searches open and closed issues for duplicates or related work. It recommends duplicate, reopen #N, or new; a closed issue whose problem has come back is reopened rather than duplicated. The orchestrator then scopes the problem with Anthony, agrees the outcome, and files (or reopens) the GitHub issue. Every issue carries a "What's changing" section in plain, non-technical terms (what the user will see or what behaviour differs), plus the Intake findings. No testing checklist on the issue (an epic's plain progress list is allowed, see Epics below). This is the approval gate before any planning.
+3. **Intake check and problem agreement:** every new issue or idea first goes to an Intake sub-agent. It reads `CONTEXT-MAP.md` and the relevant `docs/context/` glossary to name the context(s) touched, and searches open and closed issues for duplicates or related work. It recommends duplicate, reopen #N, or new; a closed issue whose problem has come back is reopened rather than duplicated. The orchestrator then scopes the problem with Anthony, agrees the outcome, and files (or reopens) the GitHub issue. Every issue carries a "What's changing" section in plain, non-technical terms (what the user will see or what behaviour differs), plus the Intake findings. No testing checklist on the issue (an epic's plain progress list is allowed). This is the approval gate before any planning.
 4. **Autonomous execution:** once the plan is approved, Investigator, Planner, Code Writer and Docs work without interrupting Anthony, except on an escalation trigger. Standing pause: on any ticket with a Planner step, once the plan is written and independently reviewed, stop before the Code Writer, notify Anthony on PC and mobile (PushNotification; Remote Control carries the mobile push), and wait. Build in a fresh session from the issue; put the reviewed plan in the issue body, and name that issue in `HANDOFF.md` so it can be found.
 5. **PR, review and merge:** code goes on a branch and PR, an independent sub-agent reviews it, and the orchestrator merges a clean PR itself or asks Anthony first (see Review and merge approval). Anthony tests in the live app after merge, not on previews. The issue closes after the merge, and a failed live check reopens it.
 6. **Wrap-up:** use the `core:wrap-up` skill. Without the plugin: update issue bodies and HANDOFF, separate review, merge with `--delete-branch` (not while another open PR targets that branch), remove the worktree and local branch. This repo's own rules still apply: `HANDOFF.md` holds where-we-left-off only, including exactly which ticket or section of `SPEC.md` was last active; there is no archive file; durable facts go to their home per the `CLAUDE.md` "Knowledge lives in" bullet. `HANDOFF.md` is a commit on the work's own PR, written before review and reviewed with the rest. Only when there is no open PR for the work (a planning-only session, or a change needed after the work PR merged) does it go on its own `docs/handoff-*` PR, which gets an independent sub-agent review, then the orchestrator merges it.
 
 ## Epics
 
-An epic is a parent issue for a large body of work. It carries the `epic` label (so Anthony can filter by it) and has one native GitHub sub-issue per task. When a grilling session or a request produces more than one piece of work, raise it as an epic. Do not file the slices as standalone issues.
-
-Raising
-1. Duplicate check first: run the Intake check (Flow step 3). If the work belongs to an existing epic, add sub-issues to it instead of filing a new one.
-2. Always ask "Is a draft PR intended?" before filing anything. Yes = draft-PR epic: the bulk of the work lands on one milestone branch behind a draft PR, so the live app is untouched until Anthony says merge. No = issue-by-issue epic: the epic only ties the issues together; each sub-issue ships on its own through the normal flow and closes when merged.
-3. Draft-PR epics only: propose the split and let Anthony adjust, saying why each task is in its group. "Before the draft PR": prerequisites, independent fixes and anything the bulk work depends on, each shipped to live on its own PR first. "In the draft PR": the bulk work that must not touch live until it is all ready.
-4. One native sub-issue per task, in order, with dependencies stated. Each is sized to the token and context budget (Other rules), so one issue is one session, or it says how it splits into sessions. Every sub-issue keeps the usual "What's changing" section.
-5. File the epic with labels `epic` plus the usual triage labels (see Labels); create the `epic` label first if the repo lacks it. Body: a short plain-terms section (what it is for, what is being done), the mode, the two groups with order and dependencies, and a plain progress list of the sub-issues.
-6. Draft-PR epics: open the draft PR when the first bulk slice is ready, not before. Its description carries the epic link and the same progress list.
-
-In flight
-7. When a sub-issue lands (live on `main`, or merged onto the draft branch), close it with a signed closure comment saying where it landed (the `core:wrap-up` skill). `Closes #n` only fires on a merge to `main`, so an issue that lands on the draft branch is closed by hand.
-8. Update the progress list in both the epic body and the draft PR description. Keep the epic open until every sub-issue is closed or landed.
-
-Finishing
-9. Draft-PR epic: when every sub-issue is in the draft PR, close them and update the epic. The PR closes the epic when it merges (on Anthony's word, per Review and merge approval) and takes one version bump and one patch-notes entry (`docs/conventions.md`). Issue-by-issue epic: it closes when its last sub-issue closes; normal per-issue versioning applies.
-
-Notes
-10. Nested epics are fine: any parent issue with sub-issues carries the `epic` label. A progress list is a plain list of issues and their state; it is not a test checklist for Anthony; those stay limited to `needs-manual-test` PRs (see Review and merge approval).
-11. `needs-manual-test` stays on request only (see Labels). Apply it to a draft-PR epic's PR only when Anthony asks for a hands-on check of the work so far.
+Raise and update issues and epics with the `core:raise-issue` skill. Every issue is sliced into sessions before work starts. This repo's own rules still apply (issue lookup, Labels, Review and merge approval, Versioning). Draft PR epic rules are in `conventions/draft-pr.md` in the `core` plugin.
 
 ## Scope-check triage
 
@@ -77,7 +58,7 @@ Then: stop, label the issue `needs-info`, and get a decision from Anthony before
 ## Review and merge approval
 
 - **Default: live-app testing after merge, no preview testing.** The app is live but only open to invited or stumbled-on testers, so Anthony checks changes in live production after merge until the app has a separate store or testing environment (Google Play / App Store). `needs-manual-test` is not the default: apply it only when Anthony asks for a hands-on review before merge, for example one PR and one version bump covering a set (multi-stage) of issues he wants to review together on the preview.
-- **Clean code PR: the orchestrator merges it (since 2026-11-13).** Clean means: independent review approved, tsc/tests/build pass, no A1 touch, version and patch note present, and any prod set-up (migration, env var) already done. The orchestrator merges without asking, normally at wrap-up (a clean PR can merge in the same pass), then tells Anthony in plain language what changed plus 1-3 lines on what to check in the live app (iPhone).
+- **Clean code PR: the orchestrator merges it (since 2026-11-13).** Clean means: independent review approved, tsc/tests/build pass, no A1 touch, version and patch note present (not on slices onto a draft branch, `docs/conventions.md`, Versioning), and any prod set-up (migration, env var) already done. The orchestrator merges without asking, normally at wrap-up (a clean PR can merge in the same pass), then tells Anthony in plain language what changed plus 1-3 lines on what to check in the live app (iPhone).
 - **Ask Anthony first** when the review is not clean or has real ambiguity (list the open findings), an A1 invariant is touched, or the orchestrator judges he should look (for example a risky prod data change). Merge only on his explicit go-ahead.
 - **Merge method:** squash.
 - **Draft PRs** (big features, multi-slice work) stay open until Anthony asks to merge.
@@ -89,7 +70,7 @@ Then: stop, label the issue `needs-info`, and get a decision from Anthony before
 
 ## Labels
 
-- `epic`: a parent issue for a large body of work, any level of nesting; filter by it. Rules in Epics above.
+- `epic`: a parent issue for a large body of work, any level of nesting; filter by it. See Epics above.
 - `needs-triage`: applied on filing, removed after review.
 - `needs-info`: manual input required from Anthony; always paired with a direct message to him, never left silent.
 - `ready-for-agent` / `ready-for-human`: whether the agent team can do the whole ticket, or part needs Anthony directly (third-party dashboard config, account setup).
@@ -115,7 +96,7 @@ Anthony may run several sessions at once. Sessions that share one checkout share
 
 ## Other rules
 
-- **Versioning and patch notes:** every build bumps the version and every bump carries a patch-notes entry in the same PR. Rules in `docs/conventions.md`.
+- **Versioning and patch notes:** every build bumps the version and every bump carries a patch-notes entry in the same PR. Exception, any draft PR (epic or not): slices onto the draft branch do not bump; the merge takes one bump and one patch-notes entry. Rules in `docs/conventions.md`.
 - **Plain language and Challenge Me:** explain in plain, simple English before executing code, sacrificing grammar for concision. Actively push back on requests that are technically flawed, overly complex or misaligned with goals.
 - **Token and context budget (soft):** aim for roughly 150k-180k context tokens per session or ticket. Not a mechanical cutoff: Anthony wants tokens economised, but restarting a near-finished task costs more than pushing through. Bias toward finishing; if genuinely unsure whether to continue or hand off, ping Anthony.
 

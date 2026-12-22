@@ -123,7 +123,8 @@ If a rule is a genuine "should we?" question, it belongs in A1. If it is a
 * **Versioning discipline:** the in-app display version (hardcoded string,
   bottom of the Settings screen) is the source of truth — `package.json`'s
   `version` field is unused npm-tooling metadata and does not need to track it.
-  Default bump is `+0.0.1` per preview build. Confirming the exact number before
+  Default bump is `+0.0.1` per preview build (a draft PR, epic or not, takes one
+  bump at merge instead; its slices do not bump). Confirming the exact number before
   merge is a process step owned by `docs/conventions.md` (Versioning), not an escalation trigger.
 
 ---
