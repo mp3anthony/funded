@@ -62,7 +62,7 @@ Funded helps a household cover its bills from everyone's pay: bills and expenses
 ```bash
 # 1. Clone the repository
 git clone https://github.com/mp3anthony/funded.git
-cd funded-nextjs
+cd funded
 
 # 2. Install dependencies
 npm install

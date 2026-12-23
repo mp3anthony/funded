@@ -44,11 +44,11 @@ The Updates card (a compact non-blocking card above the bottom nav, #260) shows 
 
 ## Privacy policy upkeep
 
-- Funded's public privacy policy lives on the Hazardous Schematics website (repo `mp3anthony/hazardous-schematics-website`, tracked by funded#510). It is not in this repo.
+- Funded's public privacy policy lives on the Hazardous Schematics website (the website repo, tracked by funded#510). It is not in this repo. The website repo's real name is kept outside tracked files (in the session's local memory; if missing, ask Anthony).
 - Every code PR description has one line, exactly `Privacy policy: no change` or `Privacy policy: needs update: <what>`. Use "needs update" when the PR changes what Funded collects, stores, shares or deletes, e.g. new or changed tables or columns holding user data, storage buckets or uploads, third-party services or SDKs, emails sent, push use, cookies or localStorage use, analytics, logging or error payloads, new fields in existing JSON or auth metadata, retention or account deletion behaviour, or any other change to what the app collects, stores, shares or deletes.
 - Docs-only and tooling-only PRs are exempt unless they change what Funded collects, stores, shares or deletes.
-- The independent PR reviewer checks the line. A missing or wrong line is a finding, and the PR does not merge until it is fixed. If the answer changes after review (no change becomes needs update), update the line and file the HS issue.
-- On "needs update", the orchestrator files an issue in `mp3anthony/hazardous-schematics-website` before merging the Funded PR. The title starts "Privacy policy update:" and the body states what changed and links the Funded PR. Note it in `HANDOFF.md`; remove the note once the HS issue closes.
+- The independent PR reviewer checks the line. A missing or wrong line is a finding, and the PR does not merge until it is fixed. If the answer changes after review (no change becomes needs update), update the line and file the website repo issue.
+- On "needs update", the orchestrator files an issue in the website repo before merging the Funded PR. The title starts "Privacy policy update:" and the body states what changed and links the Funded PR. Note it in `HANDOFF.md`; remove the note once the website repo issue closes.
 
 ## Build conventions
 

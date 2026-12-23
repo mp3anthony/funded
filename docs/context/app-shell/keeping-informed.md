@@ -16,7 +16,7 @@ _Avoid_: Ticker, banner
 **Finish setting up card**:
 A Dashboard card, shown to household owners only, listing what the household has none of yet (payday, bill, goal). Each row taps through to that page's add form.
 It leaves by itself once all three exist and returns if one goes missing again, unless that person tapped X, which hides it for good on every device. Takes the Stats carousel's slot at the top of the Dashboard.
-Fed by whatever the Setup hub left unticked at the end of Onboarding. The sign-in screens (`/login`, `/reset-password`, `/confirm-email`, offline) get the new look with no behaviour change. Layout in `project/pages/onboarding.md` of the design doc.
+Fed by whatever the Setup hub left unticked at the end of Onboarding. The sign-in screens (`/login`, `/reset-password`, `/confirm-email`, offline) get the new look with no behaviour change.
 _Avoid_: Checklist, setup wizard, onboarding (the first-run flow)
 
 **Updates page**:
@@ -31,7 +31,7 @@ _Avoid_: Tutorial, onboarding (the first-run setup, a different thing), tester g
 
 **Privacy policy** (planned, #510):
 A public page on the Hazardous Schematics website, not inside the app (planned URL https://www.hazardousschematics.com/funded/privacy, not live yet). Says what Funded collects and why. Operator is Anthony Paull trading as Hazardous Schematics, under the NZ Privacy Act 2020. Linked from Settings once live (#548) and needed for the Google Play listing.
-Kept in sync by the `Privacy policy:` line on every code PR (`no change` or `needs update: <what>`) and an HS "Privacy policy update:" issue when an update is needed (`docs/conventions.md`).
+Kept in sync by the `Privacy policy:` line on every code PR (`no change` or `needs update: <what>`) and a website repo "Privacy policy update:" issue when an update is needed (`docs/conventions.md`).
 _Avoid_: Terms, T&Cs, legal page
 
 **Known Issues tab**:
