@@ -4,11 +4,13 @@
 
 ## Current state (2026-12-23)
 
-- Docs tidy (#562) done on this PR: website repo name removed from docs, docs trimmed; no version bump.
+- Docs tidy (#562) merged as PR #566; no version bump.
+- **Suggested order:** #547 public contact email first (walk Anthony through; it blocks #510 going live), then build #510. #383 after, or first if Google Play can wait.
 - Live on Vercel at `APP_VERSION` 0.1.8 (PR #539). Not yet live-checked (see Device checks).
-- **Active: #510 privacy policy page.** Planned and reviewed, not built (`ready-for-agent`; plan in issue comments). Built in the website repo at `/funded/privacy`, fresh session, no Funded bump; merge there is ask-first and waits on #547 and the plan's pre-merge live DB checks. Unblocks Play epic.
-- **Also ready: #383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK. Pick #510 or #383 with Anthony.
+- **#510 privacy policy page.** Planned and reviewed, not built (`ready-for-agent`; plan in issue comments). Built in the website repo at `/funded/privacy`, fresh session, no Funded bump; merge there is ask-first and waits on #547 and the plan's pre-merge live DB checks. Unblocks Play epic.
+- **Also ready: #383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK.
 - Open: #545 tester sign-up (`needs-info`, grill first); #547 public contact email (`ready-for-human`, walk Anthony through); #548 link policy from Settings (after #510 is live); #540 dev-dependency audit (`needs-triage`); #521 bank import (`needs-info`, grill first).
+- New, untriaged: #564 auto-pay bill may show a later invoice date than typed (found by reading code, not reproduced; check soon); #565 stale code comments about household clean-up (ride along with next code change).
 - Google Play on hold: epic #543 (issue-by-issue; list and order in its body).
 
 ## Owed (Anthony)
@@ -28,4 +30,4 @@
 - Security findings stay in the private notes file, never in GitHub, commits or this file.
 - Interaction limit (#276): renew 2027-04-09.
 
-Next: session "Funded build", #510 (privacy policy page build) or #383 (change login email build), Anthony picks; first read `gh issue view 510 --comments` or `gh issue view 383 --comments` for the plan.
+Next: session "Funded build", #547 contact email walk-through, first read `gh issue view 547`; then #510 (`gh issue view 510 --comments`).
