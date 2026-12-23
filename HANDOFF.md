@@ -1,38 +1,31 @@
 # HANDOFF
 
-> Where we left off. Rewritten at every wrap-up; current state only. Done work lives in git and GitHub; durable knowledge lives in `CONTEXT-MAP.md`, `docs/` (conventions, lessons, environment, context, adr, workflow), `SPEC.md` and `DESIGN-REFERENCE.md`.
+> Where we left off. Rewritten at every wrap-up; current state only. Done work lives in git and GitHub; durable knowledge lives in `CONTEXT-MAP.md`, `docs/`, `SPEC.md` and `DESIGN-REFERENCE.md`.
 
-## Current state (2026-12-22)
+## Current state (2026-12-23)
 
-- #559 shared wrap-up (playbook change; docs/tooling only, no version bump) merged as PR #560 (squash a7fda3b). Merge guard block and merge with branch delete both seen. Leftovers deleted on Anthony's go (2 remote and 10 local branches, one old worktree folder), leaving only `main`. #559 stays open for a planning session to check.
-- Live on Vercel at `APP_VERSION` 0.1.8 (PR #539: Next.js 16.4.6 security upgrade #536, user ids dropped from `push-reminders` cron error logs #537). Not yet live-checked: #539 (Updates card shows 0.1.8; Home, Bills, Goals load; editing a bill saves), plus #509/#519 Delete my account (need throwaway accounts) and #535.
-- **Active ticket: #510 privacy policy page. Planned and independently reviewed, build not started.** Plan plus review amendments are issue comments on #510 (label `ready-for-agent`); its body notes that URL comments in the plan become body edits. Build happens in the HS website repo (sibling checkout of `mp3anthony/hazardous-schematics-website`, tracked by HS#158) at `/funded/privacy`, in a fresh session; no Funded version bump. Merge there is ask-first (HS A1 #11 noindex carve-out, tone-guide location exception) and waits on #547 (contact email) and the pre-merge live DB checks listed in the plan. #510 is next because it unblocks the Play epic.
-- Other ready ticket: #383 change login email, planned and independently reviewed, build not started. A1 tripped (new migration + policy change); Anthony approved a DB trigger sync, confirm new address only, and asking for the current password before sending the link. Plan, review amendments and decisions are issue comments on #383 (label `ready-for-agent`). Migration read-only checks already done: Postgres 17, TRIGGER privilege true, no existing `auth.users` triggers, backfill count 0 (drop the backfill section). The rolled-back trigger test on a TEST- row needs Anthony's OK. Orchestrator picks #510 or #383 first with Anthony.
-- New tickets: #545 Android tester sign-up acknowledgement and count (out-of-spec, `needs-info`, needs a grilling session; Play counts testers by Google email on its closed-test list, not in-app sign-ups). #547 set up a public contact email on the HS domain (`ready-for-human`; Claude walks Anthony through it). #548 link the privacy policy from Settings (Play go-live blocker, after #510 is live). #540 dev-tooling dependencies flagged by `npm audit` (`needs-triage`, not shipped code).
-- Google Play (#510-#513, #515) on hold, tracked as epic #543 (issue-by-issue, no draft PR; see `docs/workflow.md` Epics, PR #542); epic body now lists #547 and #548. #521 bank statement import: out of spec, `needs-info`, starts with a grilling session.
-- Carry: `SPEC.md` Slices 1-22 untrimmed (optional); about 91 em dashes in `SPEC.md` (optional).
+- Docs tidy (#562) done on this PR: website repo name removed from docs, docs trimmed; no version bump.
+- Live on Vercel at `APP_VERSION` 0.1.8 (PR #539). Not yet live-checked (see Device checks).
+- **Active: #510 privacy policy page.** Planned and reviewed, not built (`ready-for-agent`; plan in issue comments). Built in the website repo at `/funded/privacy`, fresh session, no Funded bump; merge there is ask-first and waits on #547 and the plan's pre-merge live DB checks. Unblocks Play epic.
+- **Also ready: #383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK. Pick #510 or #383 with Anthony.
+- Open: #545 tester sign-up (`needs-info`, grill first); #547 public contact email (`ready-for-human`, walk Anthony through); #548 link policy from Settings (after #510 is live); #540 dev-dependency audit (`needs-triage`); #521 bank import (`needs-info`, grill first).
+- Google Play on hold: epic #543 (issue-by-issue; list and order in its body).
 
 ## Owed (Anthony)
-- Confirm the two HS escalation items (noindex carve-out; NZ location exception on the legal page) and email-only contact (no postal address). Do #547 with Claude's walkthrough.
-- Supabase dashboard before #383 merges: Auth > Providers > Email: **Confirm email ON** (also already owed), **Secure email change OFF**; check Redirect URLs include `/auth/callback` (and `/reset-password/update`, #490); Mailjet click tracking off; paste the Change Email template once the build adds `supabase/email-templates/change-email.html`.
-- Decide whether `SPEC.md` Part A lines ~30 and ~63 (locked) should point at `supabase/legacy/`.
+- Confirm the two website-repo escalation items (noindex carve-out; NZ location on the legal page) and email-only contact (no postal address). Do #547.
+- Supabase dashboard before #383 merges: **Confirm email ON** (already owed), **Secure email change OFF**, Redirect URLs include `/auth/callback` and `/reset-password/update` (#490), Mailjet click tracking off; paste the Change Email template once the build adds `supabase/email-templates/change-email.html`.
 
 ## Device checks (Anthony, one iPhone pass; Claude cannot log in)
-- 0.1.8 (#539): Updates card shows 0.1.8; Home, Bills, Goals load; edit a bill and save (#535).
-- No CSP console errors in the Home Screen app; log out then in as someone else starts empty (#478).
+- 0.1.8: Updates card shows 0.1.8; Home, Bills, Goals load; edit a bill and save (#535, #539).
+- No CSP console errors in the Home Screen app; log out, in as someone else, starts empty (#478).
 - Light-theme contrast, Dashboard at 375px, header; Bonus flow, Payday note, Pending pay rules (#454).
-- Home Screen icon "f."; 8-char household code copies, old 6-char codes join; cron Pending pays and push reminders. Logged-out avatar URL; report screenshot upload; leave and delete household (seed `TEST-`); Updates card shows 0.1.1-0.1.8.
+- Home Screen icon "f."; 8-char household code copies, old 6-char codes join; cron Pending pays and push reminders; logged-out avatar URL; report screenshot upload; leave and delete household (`TEST-`); Updates card shows 0.1.1-0.1.8.
 - Delete my account (#509, #519): throwaway plus `TEST-` household, type DELETE, lands on Log in; only-owner case asks who takes over.
-
-## Next session, in order
-1. Build #510 in the HS website repo from the plan on the issue: Code Writer then independent reviewer for every diff; merge is ask-first and waits on #547 and the pre-merge live DB checks. Or build #383 from its plan (Code Writer then independent reviewer; migration applied by the orchestrator after review, once Anthony has done the dashboard steps; Anthony live-checks on iPhone after merge: change email to a second address, tap the link in Mail, reopen the Home Screen app, still Owner).
-2. Walk Anthony through #547; then #548 once #510 is live. Triage #540. Delete my account checks once a throwaway account exists; device-check findings go through Intake, Code Writer, independent review. #545 and #521 start with a grilling session. Interaction limit (#276) renew 2027-04-09.
+- Findings go through Intake, Code Writer, independent review.
 
 ## Process notes
-- No spawned sessions: build here, or Anthony wraps and clears. Orchestrator never writes code; every diff goes Code Writer then independent reviewer. `HANDOFF.md` is committed on the work's PR before review; with no open PR, it goes on its own `docs/handoff-*` PR, independently reviewed before merge.
-- Code PRs carry a `Privacy policy:` line (see `docs/conventions.md`).
+- No spawned sessions: build here, or Anthony wraps and clears.
 - Security findings stay in the private notes file, never in GitHub, commits or this file.
-
-Library notice to raise (standing permission, do not ask): a shared tool entry changed, commit a7fda3b, 2026-12-22. The next session that reads this raises it, or adds it to the open issue titled "Library: entry to check" (wrap-up skill, "Library notice"), deletes this line and says so in its first reply.
+- Interaction limit (#276): renew 2027-04-09.
 
 Next: session "Funded build", #510 (privacy policy page build) or #383 (change login email build), Anthony picks; first read `gh issue view 510 --comments` or `gh issue view 383 --comments` for the plan.

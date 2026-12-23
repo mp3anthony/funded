@@ -13,5 +13,5 @@ Short on either half reads red "Short $X a week" (X is the larger gap) with a mu
 no bills reads grey "Add your bills", and everything else reads lime "Bills covered" with the spare ("$140 a week left after bills.").
 Short beats grey, and grey is never red. Always weekly, whatever frequency the Bills page shows (the two Dashboard stat slides below it show their dollars in the Bills page frequency, but take their colour from this weekly check).
 The Impact calculator asks the same rule "and with this plan?". Replaced the health score (0 to 100), the Household Health card, Fully Funded and its other status labels.
-Rule in `src/lib/verdict.ts`; look and layout in `project/pages/dashboard.md` of the design doc.
+Rule in `src/lib/verdict.ts`.
 _Avoid_: Score, grade

@@ -11,22 +11,7 @@ If any of these files don't exist, **proceed silently**. Don't flag their absenc
 
 ## File structure
 
-Multi-context repo (this repo):
-
-```
-/
-├── CONTEXT-MAP.md
-├── docs/
-│   ├── context/
-│   │   ├── household/
-│   │   ├── money/
-│   │   ├── notifications/
-│   │   └── app-shell/
-│   └── adr/
-│       ├── 0001-....md
-│       └── 0002-....md
-└── src/
-```
+Multi-context repo: `CONTEXT-MAP.md` at the root; glossaries in `docs/context/<lane>/` (`household`, `money`, `notifications`, `app-shell`); ADRs in `docs/adr/`.
 
 ## Use the glossary's vocabulary
 

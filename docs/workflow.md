@@ -6,11 +6,10 @@ Detail behind the condensed rules in `CLAUDE.md`. Nothing here weakens those rul
 
 **Orchestrator (main session)** is the only one Anthony talks to. It is project manager and the only entity that touches Git and GitHub (branches, issues, labels, PRs). It scopes Anthony's problem or idea into an issue itself and handles ADRs directly with him. Golden rule: before any non-trivial action it has no clear instructions for, it checks how to proceed, unless Anthony already pre-empted it.
 
-The orchestrator plans and delegates. It never writes or edits code itself, and never reviews code itself. All implementation goes to a Code Writer sub-agent and every diff review goes to a separate sub-agent. No agent ever reviews or approves its own code: implementation and review are always different agents.
-
-**Hard rule, no exceptions, never rationalise around it:**
+The orchestrator plans and delegates. **Hard rule, no exceptions, never rationalise around it:**
 
 - The orchestrator never edits or writes code or tests. Not a one-liner, comment, whitespace or test tweak. Not "small" review-round follow-ups. Every change goes to a Code Writer sub-agent.
+- The orchestrator never reviews code. No agent ever reviews or approves its own code: implementation and review are always different agents.
 - Every Code Writer diff is reviewed by a different, fresh sub-agent before commit or push. That includes each fix after a review and each follow-up tweak: a fix after a review is a new diff and needs its own review.
 - Nothing is committed or pushed until the review of the latest diff is done.
 - The orchestrator relays the reviewer's findings. It never judges its own or the writer's work as reviewed.
@@ -63,14 +62,14 @@ Then: stop, label the issue `needs-info`, and get a decision from Anthony before
 - **Merge method:** squash.
 - **Draft PRs** (big features, multi-slice work) stay open until Anthony asks to merge.
 - **`needs-merge-approval`:** only on a code PR actually waiting on Anthony (an ask-first case above), not the default.
-- **Privacy policy line:** every code PR description carries `Privacy policy: no change` or `Privacy policy: needs update: <what>`. The independent reviewer checks it; a missing or wrong line is a finding and the PR does not merge until fixed. On "needs update" (including a change after review), the orchestrator files the HS website issue, stating what changed and linking the Funded PR, before merging. Docs-only and tooling-only PRs are exempt unless they change what Funded collects, stores, shares or deletes (`docs/conventions.md`, Privacy policy upkeep).
+- **Privacy policy line:** every code PR description carries one; a missing or wrong line blocks the merge, and "needs update" means an issue in the website repo before merging (`docs/conventions.md`, Privacy policy upkeep).
 - **Docs-only or tooling-only PRs** (no site code, no behaviour): a sub-agent (never the author) reviews it, the orchestrator fixes anything found, then merges. No version bump, no patch note. Escalate only if the review finds a locked-invariant touch.
 - **Live-check notes:** short, plain language, iPhone only (iOS Safari, never Android, never desktop). They live in the post-merge message (or the ask-first message), not on the issue. Anything needing a seeded `TEST-` row is offered by the orchestrator, not left to Anthony.
 - **`needs-manual-test` PRs (on request only):** replace `needs-merge-approval` on that PR. The PR description (with a link to it in the body of each issue it covers) carries a manual-test checklist: numbered scenarios, each with (1) a short bold title, (2) exact setup steps, (3) one pass line, (4) an optional fail line for a specific wrong-looking failure; iPhone only, plain language; call out steps needing no reload or a single tab. Anthony still approves the merge. The orchestrator relabels to `needs-merge-approval` once he has reviewed.
 
 ## Labels
 
-- `epic`: a parent issue for a large body of work, any level of nesting; filter by it. See Epics above.
+- `epic`: a parent issue (with native sub-issues) for a large body of work, any level of nesting; filter by it. See Epics above.
 - `needs-triage`: applied on filing, removed after review.
 - `needs-info`: manual input required from Anthony; always paired with a direct message to him, never left silent.
 - `ready-for-agent` / `ready-for-human`: whether the agent team can do the whole ticket, or part needs Anthony directly (third-party dashboard config, account setup).
@@ -79,7 +78,7 @@ Then: stop, label the issue `needs-info`, and get a decision from Anthony before
 
 ## Branching
 
-Never commit directly to `main`; work exclusively on milestone branches. The orchestrator merges a clean PR; anything else merges on Anthony's go-ahead. The issue closes after the merge.
+Never commit directly to `main`; work exclusively on milestone branches. Who merges: see Review and merge approval.
 
 ### Parallel sessions (Anthony, 2026-12-03)
 
@@ -92,16 +91,8 @@ Anthony may run several sessions at once. Sessions that share one checkout share
 - **Shared files** (`CONTEXT-MAP.md`, `docs/context/`, lessons, environment docs) can be edited from any session, but keep edits small and merge `main` or the epic branch before wrap-up so they merge cleanly.
 - **Check before starting:** `git worktree list` and the open PRs show what is already in flight. A session that finds uncommitted changes it did not make stops and tells Anthony; it never reverts or commits them.
 - **Ports and caches:** run e2e servers on a free port (check first); never leave a server running; remove a worktree you created when its branch is merged (`git worktree remove`).
-- The existing rules stand: the orchestrator owns all Git and GitHub work, never commits to `main`, and merges only as the Review and merge approval section says.
 
 ## Other rules
 
-- **Versioning and patch notes:** every build bumps the version and every bump carries a patch-notes entry in the same PR. Exception, any draft PR (epic or not): slices onto the draft branch do not bump; the merge takes one bump and one patch-notes entry. Rules in `docs/conventions.md`.
-- **Plain language and Challenge Me:** explain in plain, simple English before executing code, sacrificing grammar for concision. Actively push back on requests that are technically flawed, overly complex or misaligned with goals.
+- **Versioning and patch notes:** `docs/conventions.md` (Versioning, Patch notes).
 - **Token and context budget (soft):** aim for roughly 150k-180k context tokens per session or ticket. Not a mechanical cutoff: Anthony wants tokens economised, but restarting a near-finished task costs more than pushing through. Bias toward finishing; if genuinely unsure whether to continue or hand off, ping Anthony.
-
-## Agent skills
-
-- **Issue tracker:** GitHub (`mp3anthony/funded`), via the `gh` CLI. See `docs/agents/issue-tracker.md`.
-- **Triage labels:** see Labels above and `docs/agents/triage-labels.md`.
-- **Domain docs:** multi-context; `CONTEXT-MAP.md` points at the glossaries in `docs/context/`. See `docs/agents/domain.md`.

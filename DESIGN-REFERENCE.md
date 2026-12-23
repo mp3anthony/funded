@@ -85,12 +85,8 @@ Built in `src/components/ui/`; reuse before inventing.
 - Funded is a mobile app: design and check at 375px on iPhone; code must still work on Android.
 - Performance limits and hard invariants live in `SPEC.md` Part A.
 
-## Reference material
-
-Hazardous Schematics (`hazardous-schematics-website/02-DESIGN-REFERENCE.html`): take the pill buttons, circles and rounded cards. Cartel (`cartel/02-DESIGN-REFERENCE.html`): take the floating nav and press behaviour, not its warm light palette.
-
 ## Do / don't
 
 Do: reuse `ui/` components; use tokens for colour, radius, motion and nav space; keep lime for the one thing that matters on a screen; write copy in plain sentence case ("goal", not "fund"); show a toast with Undo for reversible taps.
 
-Don't: add a new font; hard-code hex colours, pixel radii, durations or nav offsets; put lime on hover; use `text-primary`-style plain colours for text; open native `confirm()` or `alert()`; add glow, blur or gradients; make a control smaller than 44px to tap; add a new screen layout without checking the design doc.
+Don't: add a new font; hard-code hex colours, pixel radii, durations or nav offsets; put lime on hover; use `text-primary`-style plain colours for text; open native `confirm()` or `alert()`; add glow, blur or gradients; make a control smaller than 44px to tap.

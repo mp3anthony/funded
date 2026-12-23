@@ -23,7 +23,6 @@ The page has a Household total hero labelled with the chosen frequency ("Househo
 and one Filter chip (plus Check impact) opening a card with Frequency, Type, Due, Category and Edit Order, categories expanded by default with count and subtotal, rows alphabetical within a category,
 a countdown line on each bill ("Due in 3 days", "2 days overdue", "Paid") and a one-tap tick to mark an unpaid manual bill paid (rows, countdown, tick, A to Z order, category subtotal,
 which categories are closed remembered per person on this device; expense amounts follow the chosen frequency; paying early also shows an Undo message).
-Layout in `project/pages/bills.md` of the design doc.
 _Avoid_: Budget page, expenses page
 
 **Goals page**:
@@ -34,7 +33,7 @@ Active goals are grouped by category (the person's own order), progress high to 
 Each Active goal row has a progress ring around the goal icon, "$saved of $target", a **pace line** and a round "+" that adds money (gone once the goal is Reached).
 The pace line reads "On track for 12 Dec", "Needs $40 a week for 12 Dec", "+$25 a week" (a rule is feeding it, no date), "Deadline reached" (past its date and not Reached), "Reached", or a grey "No contribution set".
 Pace counts only active fixed-dollar rules on fixed-amount pay above the rule's threshold; percentage rules and variable pay are left out.
-Wish list goals sit in their own **Wish list** group last (name and cost only; Check impact lives in the goal sheet), which ignores the Category filter and starts open. Layout in `project/pages/goals.md` of the design doc.
+Wish list goals sit in their own **Wish list** group last (name and cost only; Check impact lives in the goal sheet), which ignores the Category filter and starts open.
 _Avoid_: Funds page, Funds, savings page
 
 **Payday page**:
@@ -48,5 +47,5 @@ tap to turn on" with an amber dot; Appearance as an inline Light / Dark / System
 owners tap another member to edit them); **Household** (Household name, Payment mode, Timezone: owners tap to change, everyone else sees plain rows with an "Owner only" note); a Help card (Updates, which shows the app version,
 Getting started, Report an issue); a quiet Log out card; and Leave household (Delete household for the only member) in its own red card at the bottom, above a small copyright line.
 Contribution amounts live in the Payday member sheet and rules in the goal and member sheets (the old Automation rules row is gone).
-Payment mode is one pop-up with two cards; picking the other shows the warning and a red "Switch to X" pill. Layout in `project/pages/settings.md` of the design doc.
+Payment mode is one pop-up with two cards; picking the other shows the warning and a red "Switch to X" pill.
 _Avoid_: Preferences, profile page, admin
