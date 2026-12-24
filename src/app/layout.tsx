@@ -10,7 +10,7 @@ const syne = Syne({
 const instrument = Instrument_Sans({
   subsets: ['latin'],
   variable: '--font-body',
-  style: ['normal', 'italic'],
+  style: 'normal',
   display: 'swap'
 });
 import type { Metadata, Viewport } from "next";
