@@ -29,6 +29,13 @@ export interface PatchNoteEntry {
 
 export const patchNotes: PatchNoteEntry[] = [
   {
+    version: "0.1.9",
+    date: "December 2026",
+    highlights: [
+      "Behind the scenes: a small clean-up that removes a font style nothing in the app was using. Nothing looks different.",
+    ],
+  },
+  {
     version: "0.1.8",
     date: "December 2026",
     highlights: [
