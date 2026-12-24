@@ -1,92 +1,103 @@
-# DESIGN-REFERENCE
+# DESIGN-REFERENCE: Funded
 
-The UI/UX source of truth for Funded. Start here for any screen, component or style work. It describes the app as built after the full-app redesign (#377), checked against `src/app/globals.css` and `src/components/ui/`. Where this file and the code disagree, the code wins: fix this file.
+Funded is a household bills and goals app, installed on a phone, iPhone first. Design and check at 375px. It must still work on Android.
 
-Page-by-page layout lives in the code (`src/app/` and `src/components/`). Vocabulary lives in `docs/context/`, decisions in `docs/adr/`, lessons and known items in `docs/lessons.md`, build conventions in `docs/conventions.md`; issue and PR history is not kept here.
+Follows the shared design rules (`conventions/design.md` in the `core` plugin). Check the shared component library first and use its piece if it has one.
+
+Where this doc and the live app disagree, the live app wins: fix this doc. The exception is a gap already on the fix list.
 
 ## Brand and tone
-
-Funded is a household bills and goals app, installed on a phone (iPhone first). Made by Hazardous Schematics, so it borrows that brand's rounded shapes but keeps Funded's own dark, lime look.
-
-Feels: dark, technical, clean, minimal but bold, lime used where it matters. Rounded and friendly, never childish.
-
-Never: glow, neon haze, glass blur, gradients on lists, dotted or slashed zeros, hover-only effects, springs or bounce.
+- **Feels:** dark, technical, clean, minimal but bold. Lime only where it matters. Rounded and friendly, never childish. The rounded shapes come from the shared design rules; the dark, lime look is Funded's own.
+- **Voice:** plain sentence case. Say "goal", not "fund".
+- **Never:** glow, neon haze, see-through glass panels, gradients on lists, dotted or slashed zeros, textures.
+- **Allowed:** the dimmed, blurred page behind a pop-up; the lime fade line on section headers and the top edge of pop-ups; the lime-to-green avatar placeholder.
 
 ## Colour
+Source file: `src/app/globals.css`, mapped to Tailwind through `@theme inline`. Default theme: follows the device, unless the person picks one in Settings (`.dark` or `.light` on `<html>`). Dark is the base look.
 
-Tokens are CSS custom properties in `src/app/globals.css`, mapped to Tailwind via `@theme inline`. Dark is the default; light follows the system or the Settings choice (`.dark` / `.light` class on `<html>`).
+<!-- Scripts may read this table. Keep the heading, the column names and their order. One row per token. Token = exact name in the source file. Token and values in backticks, values exactly as in the source file. One theme only: write "none" in the other column. -->
+| Role | Token | Light | Dark |
+|---|---|---|---|
+| Page background | `--color-background` | `#f2f2ee` | `#0a0a0a` |
+| Card | `--color-surface` | `#e8e8e4` | `#111111` |
+| Raised: ghost buttons, chips, icon circles | `--color-surface-raised` | `#dcdcd8` | `#181818` |
+| Elevated: navigation, toasts, Updates card | `--color-surface-elevated` | `#d0d0cc` | `#202020` |
+| Text | `--color-foreground` | `#0f0f0f` | `#f0f0f0` |
+| Secondary text | `--color-muted` | `#444444` | `#999999` |
+| Hint text | `--color-subtle` | `#5c5c5c` | `#858585` |
+| Hairline | `--color-border` | `rgba(0, 0, 0, 0.09)` | `rgba(255, 255, 255, 0.07)` |
+| Strong hairline | `--color-border-strong` | `rgba(0, 0, 0, 0.15)` | `rgba(255, 255, 255, 0.12)` |
+| Lime, the accent | `--color-primary` | `#7aaa00` | `#c8ff00` |
+| Text on lime | `--color-primary-fg` | `#000000` | `#000000` |
+| Lime text | `--color-primary-ink` | `#456500` | `#c8ff00` |
+| Amber, warning | `--color-accent` | `#c07800` | `#ffab00` |
+| Text on amber | `--color-accent-fg` | `#000000` | `#000000` |
+| Amber text | `--color-accent-ink` | `#8a5400` | `#ffab00` |
+| Red, error and destructive | `--color-destructive` | `#cc2233` | `#ff3d57` |
+| Text on red | `--color-destructive-fg` | `#ffffff` | `#000000` |
+| Red text | `--color-destructive-ink` | `#b81d2d` | `#ff3d57` |
+| Green, success | `--color-success` | `#00994a` | `#00e676` |
+| Green text | `--color-success-ink` | `#006b33` | `#00e676` |
 
-| Role | Token | Dark | Light |
-|------|-------|------|-------|
-| Page | `background` | `#0a0a0a` | `#f2f2ee` |
-| Card | `surface` | `#111111` | `#e8e8e4` |
-| Raised (buttons, circles, nav) | `surface-raised` | `#181818` | `#dcdcd8` |
-| Elevated | `surface-elevated` | `#202020` | `#d0d0cc` |
-| Text | `foreground` | `#f0f0f0` | `#0f0f0f` |
-| Secondary text | `muted` | `#999999` | `#444444` |
-| Hint text | `subtle` | `#858585` | `#5c5c5c` |
-| Accent (lime) | `primary` | `#c8ff00` | `#7aaa00` |
-| Warning (amber) | `accent` | `#ffab00` | `#c07800` |
-| Error / destructive (red) | `destructive` | `#ff3d57` | `#cc2233` |
-| Success (green) | `success` | `#00e676` | `#00994a` |
-| Hairline | `border` / `border-strong` | white 7% / 12% | black 9% / 15% |
+- **The names can mislead:** the brand accent is `--color-primary` (lime). `--color-accent` is amber, for warnings only. The `secondary` tokens are old copies of lime: do not use them in new work. The table leaves them out, along with the see-through tints (`-light`, `-mid`).
+- **Coloured text uses the ink colours** (`text-primary-ink`, `text-accent-ink`, `text-success-ink`, `text-destructive-ink`), never the fill (`text-primary` and so on). Fills, borders and selection rings use the fill colours.
+- **Keep small coloured or hint text off `surface-elevated`.** In light, hint text and all four ink colours fall under 4.5:1 there. In dark, hint text does.
+- **Destructive buttons** are a red fill, with black text in dark and white text in light.
+- **Lime never fills on hover or focus.** It fills a control only while it is pressed, or when it is the main button, or a switch or tick box that is on.
+- **Focus ring:** lime in dark. In light, a darker lime that reaches 3:1.
 
-- Text on a lime, amber or dark fill uses `*-fg` (black; white on light-theme red).
-- **Coloured text uses the `text-primary-ink`, `text-accent-ink`, `text-success-ink`, `text-destructive-ink` utilities**, never `text-primary` etc. The ink values are the same as the fill in dark and darker in light, so text reaches 4.5:1 on the page and card surfaces in both themes. Fills, borders and rings use the plain colours. A test (`designTokens.test.mjs`) enforces this.
-- Light-theme limits: lime, amber and green fills as *text* fail contrast on light grounds, which is why the ink tokens exist. On the deepest light surface (`surface-elevated`) hint and red text fall just under 4.5:1; avoid putting them there.
+## Type
+| Use | Font | Size | Weight |
+|---|---|---|---|
+| Page-header title | Syne | 20 to 28px, scales with the screen | 800 |
+| Welcome, Setup hub and sign-in titles | Syne | 28px | 800 |
+| Getting started title | Syne | 24px | 800 |
+| Buttons | Instrument Sans | 16px | 600 |
+| Pop-up titles | Instrument Sans | 17px | 700 |
+| Section headers | Instrument Sans | 15px | 700 |
+| Names in money and goal rows | Instrument Sans | 15px | 600 |
+| Amounts on money rows | Instrument Sans | 18px | 600 |
+| Body and setting labels | Instrument Sans | 15 to 16px | 400 |
+| Supporting text | Instrument Sans | 12 to 14px | 400 to 600 |
 
-## Typography
-
-Both fonts load through `next/font/google`.
-
-| Font | Variable | Use |
-|------|----------|-----|
-| Syne (400–800) | `--font-heading` | The page-header `h1` only (and the Welcome, Setup hub, sign-in titles) |
-| Instrument Sans (400–700) | `--font-body` | Everything else, including every number |
-
-Numbers use tabular figures with a plain zero (set on `body`). No monospace font. Inputs are 16px minimum (stops iOS zoom). Body text 15–16px; labels and captions 12–14px.
+Both fonts load through `next/font/google` in `src/app/layout.tsx`. Syne is for the titles above and nothing else. Every number is Instrument Sans with a plain zero. Outside Syne, weights stop at 700. No monospace and no third font; the logo wordmark is a drawing.
 
 ## Shape, spacing and layout
+- **Corner sizes:** pop-ups 28px (`rounded-sheet`), cards 16px (`rounded-card`), inputs 12px (`rounded-input`).
+- **Depth:** surface steps and 1px hairlines. Anything that floats (navigation, pop-ups, toasts, the Updates card) gets one soft shadow. No stacked shadows, and none on cards that sit in the page.
+- **Page:** side margins on a phone are 16px on Bills, Goals, Payday, Settings and sign-in, 20px on the setup screens, and 24px on Home, Updates and Getting started. Widest content is 896px on Bills, Goals and Payday, 672px on Home (896px from 1024px wide), 672px on Settings, Updates and Getting started, 512px on setup and 448px on sign-in.
+- **Breakpoints:** none on a phone. From 640px wide, the 16px page margins become 24px, except on sign-in, and the page-header, Welcome and Setup hub titles grow to 32px.
+- **Fixed bars:** the navigation floats, 66px high (`--nav-height`) and up to 480px wide. `--nav-bottom` clears the iPhone safe area. Pages and docked cards must clear `--nav-clearance`. Never hard-code these.
 
-- Radii: pills and circles `rounded-full`; cards and panels `rounded-card` (16px); pop-up sheets `rounded-sheet` (28px); inputs `rounded-input` (12px). Inner radius = outer radius minus the padding between them.
-- Screen side margin 16px. Max content width 480.
-- Floating nav: `--nav-height` 66px, `--nav-bottom` clears the iPhone safe area, `--nav-clearance` is what pages and docked cards must clear. Never hard-code these.
-- Depth comes from surface steps and 1px hairlines, with one soft shadow on the nav. No stacked shadows.
+## Brand-only motion
+| What moves | Speed and curve | Reason | With reduced motion |
+|---|---|---|---|
+| Numbers that count up or down (`useCountUp`) | 900ms by default; 700ms on the Home stats and the goal sheet; 550ms in Compare split. Ease-out cubic | It shows what just changed | The final number shows at once |
+| Lime highlight on a row just added (`row-highlight`) | 1600ms fade, `ease-in-out` | It shows what just changed | Stays: colour only, nothing moves |
 
-## Components
+## Brand-only components
+- **Money rows** (`src/components/BillCard.tsx`, `src/components/ExpenseCard.tsx`): bills and expenses share one row and one set of tags (`RowPill`): lime for Auto-Pay, amber for Expense. Manual bills have no tag.
+- **Goal row** (`src/components/GoalRow.tsx`): progress ring, saved of target, and a "+" that goes once the goal is reached. The row and the "+" are separate buttons.
+- **Wish row** (`src/components/WishRow.tsx`): a goal that is only tracked. Empty ring, name and cost; no pace and no "+".
+- **Member pay card** (`src/components/MemberPayCard.tsx`): one person's pay, in the Payday carousel. An estimated amount is grey.
+- **Logo** (`src/components/Logo.tsx`): the "f." mark, or the "funded." wordmark. Always lime ink.
+- **Inbox item** (`src/components/NotificationCenter.tsx`): a row with a delete circle. It is a button only when it leads somewhere.
 
-Built in `src/components/ui/`; reuse before inventing.
+General pieces live in `src/components/ui/`: reuse one before making a new one. Their build rules are in `docs/conventions.md`.
 
-- **Button.** Primary: lime pill, black 16px semibold label, 44px minimum height, 24px side padding. Ghost: raised-surface pill with a strong hairline. Destructive text is red. Disabled: 50% opacity. Content-sized by default; full width only for the one main action on a form or an irreversible last step; action and Cancel sit side by side.
-- **IconCircle / BackCircle / CloseCircle.** 36px circle in a 44px tap area, 1px border, raised fill. Back circles only on drill-down screens. Pop-ups carry a circle X.
-- **Chip.** 36px pill for filters and choices; selected state is a lime ring or fill.
-- **Card.** 16px radius on `surface`.
-- **Input / Select / Textarea / Field.** 12px radius, 16px text, label above, red line below on error.
-- **Row.** Tappable list row, tints on press (never scales). `tall` variant for two-line rows. Opens a sheet or navigates.
-- **Dialog** (centre, bottom, confirm placements) and **DetailSheet** (rows; tap a row to edit only that field), **SingleCard** (one question, one save pill), **ConfirmDialog** (short red action word, e.g. Delete). No native `confirm()`.
-- **StepFlow** for add flows: one question per card, Next pill above the keyboard, optional Skip, summary last, Discard box if quit after typing. Slide 32px between cards.
-- **Carousel.** Native scroll-snap, dots, optional auto-rotate with a pause button. Used on Dashboard and Payday.
-- **ProgressRing**, **Toast** (bottom, with Undo where the action is reversible), **BottomNav** (4 slots, 2px lime ring on the current page, slides in 300ms, fades while the keyboard is open).
-- **Empty, loading and error states.** Empty: one plain sentence plus the single next action. Loading: render nothing until data is read, so no flash of the wrong state. Error: one red line beneath the action that failed, plus a retry where it makes sense; never a native alert.
+## Overrides
+| Shared rule | What we do | Reason | Date agreed |
+|---|---|---|---|
+| Buttons fit their content | Detail pop-ups: one full-width main button, then the others at equal width in one row. Single-question pop-ups: full-width buttons, stacked. Confirm boxes: two equal buttons side by side | Easier to reach with a thumb | 2026-12-24 |
 
-## Motion
+## Rejected, don't bring back
+- Monospace numbers: replaced by Instrument Sans in the redesign (#388).
+- Square 2px corners: replaced by the corner sizes above in the redesign (#388).
+- Lime on hover: it sticks after a tap on iPhone.
 
-- Enter `cubic-bezier(.22,.31,0,1)`, exit `cubic-bezier(.69,0,0,1)`. Slow in, fast out.
-- Durations: `--duration-quick` 150ms, `--duration-feedback` 300ms, `--duration-structural` 550ms. Use the tokens, never raw numbers.
-- Press: `.press` scales to 0.97 instantly and eases back; rows and cards use `.press-tint`.
-- **iOS rule:** lime fills appear on `:active` only, never hover or focus, so nothing sticks after a tap. Keyboard focus shows the lime outline ring.
-- **Reduce Motion:** state still changes but nothing slides or scales; sheets fade, carousels swap instantly.
-
-## Accessibility and performance floors
-
-- 44px tap targets. Text 4.5:1 against its ground in both themes (see Colour).
-- Never colour alone: overdue, paid and warning states also carry text or an icon.
-- Every row reads once to VoiceOver; icon-only buttons have labels.
-- Funded is a mobile app: design and check at 375px on iPhone; code must still work on Android.
-- Performance limits and hard invariants live in `SPEC.md` Part A.
-
-## Do / don't
-
-Do: reuse `ui/` components; use tokens for colour, radius, motion and nav space; keep lime for the one thing that matters on a screen; write copy in plain sentence case ("goal", not "fund"); show a toast with Undo for reversible taps.
-
-Don't: add a new font; hard-code hex colours, pixel radii, durations or nav offsets; put lime on hover; use `text-primary`-style plain colours for text; open native `confirm()` or `alert()`; add glow, blur or gradients; make a control smaller than 44px to tap.
+## Checks and related docs
+- **Checks:** run by `npm test`.
+  - `src/lib/designTokens.test.mjs`: no monospace, Syne only on the titles above, coloured text uses ink, no lime on hover or focus, corner and motion tokens exist.
+  - `src/lib/coreControls.test.mjs`: shared controls keep their shape, size and press effect, no hover styles in `ui/`, the text colour on red, no new square corners.
+- **Related:** words in `docs/context/`, build rules in `docs/conventions.md`, decisions in `docs/adr/`, lessons in `docs/lessons.md`, hard limits in `SPEC.md` Part A.
+- **Fix list:** #569
