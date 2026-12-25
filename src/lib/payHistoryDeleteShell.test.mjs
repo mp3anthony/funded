@@ -24,5 +24,11 @@ test("deletePayHistory removes the row and never writes pay_schedules", () => {
 test("the delete box says the next pay date will not change, and the card toasts", () => {
   const t = read("components/PayHistoryCard.tsx");
   assert.ok(t.includes("The next pay date won't change."));
-  assert.ok(t.includes('showToast({ message: "Pay deleted" })'));
+  assert.ok(t.includes('successToast="Pay deleted"'));
+  assert.ok(t.includes("<ConfirmDialog"));
+  assert.ok(t.includes('title="Delete pay?"'));
+  assert.ok(t.includes('"Delete bonus"'));
+  assert.ok(t.includes('label="Confirm pay"'));
+  assert.ok(!t.includes('title="Confirm this pay entry"'));
+  assert.ok(!t.includes('title="Delete history entry"'));
 });

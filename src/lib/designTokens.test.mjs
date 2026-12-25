@@ -156,8 +156,7 @@ test("no secondary colour, dark: variant or raw palette class", () => {
   assert.deepEqual(offenders(/--color-secondary|(?<![\w-])(?:text|bg|border|ring|from|to|stroke|fill)-secondary/), []);
   const code = files.filter((f) => /\.tsx?$/.test(f.rel));
   assert.deepEqual(code.filter((f) => /(?<![\w-])dark:[\w[-]/.test(f.text)).map((f) => f.rel), []);
-  // gray is left out until the notification switch is rebuilt (#569 session 2).
-  assert.deepEqual(offenders(/-(rose|emerald|amber|indigo|cyan|yellow|purple|pink)-\d{2,3}/), []);
+  assert.deepEqual(offenders(/-(gray|rose|emerald|amber|indigo|cyan|yellow|purple|pink)-\d{2,3}/), []);
 });
 
 test("progress bars use the ink fills, so they reach 3:1 in light", () => {
@@ -165,4 +164,15 @@ test("progress bars use the ink fills, so they reach 3:1 in light", () => {
   assert.doesNotMatch(text("context/AppContext.tsx"), /barColor:\s*"bg-(primary|accent)"/);
   assert.doesNotMatch(text("components/SuggestSplitSheet.tsx"), /h-full rounded-full bg-primary(?![-\w])/);
   assert.doesNotMatch(text("components/DashboardStats.tsx"), /barColour = [^\n]*"bg-primary"/);
+});
+
+test("only fields draw their own focus ring; everything else uses the global outline", () => {
+  assert.deepEqual(offenders(/focus:ring-/).filter((rel) => rel !== "components/ui/fieldClasses.ts"), []);
+});
+
+test("status and filter dots use the ink lime", () => {
+  const text = (rel) => files.find((f) => f.rel === rel).text;
+  assert.doesNotMatch(text("app/page-client.tsx"), /className: "bg-primary"/);
+  assert.doesNotMatch(text("app/bills/bills-client.tsx"), /rounded-full bg-primary"/);
+  assert.doesNotMatch(text("app/funds/funds-client.tsx"), /rounded-full bg-primary"/);
 });

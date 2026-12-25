@@ -38,7 +38,7 @@ _Avoid_: Edit form, details modal
 **Confirm dialog**:
 A small centred question with Cancel and a red action pill, used before anything destructive. Replaces the browser's own confirm box.
 Settings (Delete household, Switch payment mode, Leave household), member (Remove member's second question) and profile photo confirms moved to it.
-The one browser confirm left is deleting a row in Pay history (known item, `docs/lessons.md`).
+Deleting a row in Pay history uses it too.
 _Avoid_: Alert, prompt
 
 **Bottom navigation**:
@@ -50,7 +50,7 @@ The large title at the top of every page: Syne title, optional subtitle, a back 
 _Avoid_: Title bar, top bar
 
 **Carousel** (first used by the Dashboard stats):
-A row of cards you swipe sideways, with dots underneath. Some turn by themselves and have a pause button; with Reduce Motion they change without sliding. Used for Dashboard stats, Dashboard Bills and Goals, and Payday contributors.
+A row of cards you swipe sideways, with dots underneath that only show the position. Some turn by themselves and have a pause button; with Reduce Motion they change without sliding. Used for Dashboard stats, Dashboard Bills and Goals, and Payday contributors.
 _Avoid_: Slider, swiper, ticker
 
 **Theme**:

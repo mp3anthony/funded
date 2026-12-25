@@ -254,7 +254,7 @@ export default function FundsClient() {
           type="button"
           onClick={() => toggleCategory(key)}
           aria-expanded={isExpanded}
-          className="group flex min-h-11 w-full items-center gap-3 px-1 text-left focus:outline-none"
+          className="group press-tint flex min-h-11 w-full items-center gap-3 rounded-sm px-1 text-left"
         >
           <span className="shrink-0 text-[15px] font-bold text-foreground transition-colors group-hover:text-primary-ink">
             {title}
@@ -280,8 +280,8 @@ export default function FundsClient() {
           className="grid transition-[grid-template-rows] duration-(--duration-structural) ease-(--ease-enter)"
           style={{ gridTemplateRows: isExpanded ? "1fr" : "0fr" }}
         >
-          <div className="min-h-0 overflow-hidden" aria-hidden={!isExpanded} inert={!isExpanded ? true : undefined}>
-            <div className="mt-1 flex flex-col">{rows(isExpanded)}</div>
+          <div className="-mx-1 min-h-0 overflow-hidden px-1" aria-hidden={!isExpanded} inert={!isExpanded ? true : undefined}>
+            <div className="mt-1 flex flex-col pb-1">{rows(isExpanded)}</div>
           </div>
         </div>
       </div>
@@ -313,7 +313,7 @@ export default function FundsClient() {
       <div
         role="group"
         aria-label="Filters"
-        className="scrollbar-none -mx-4 flex items-center gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0"
+        className="flex flex-wrap items-center gap-2"
       >
         <Chip
           onClick={() => {
@@ -325,7 +325,7 @@ export default function FundsClient() {
           <span className="relative inline-flex">
             <SlidersHorizontal size={16} aria-hidden="true" />
             {filterActive && (
-              <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+              <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-primary-ink" aria-hidden="true" />
             )}
           </span>
           Filter

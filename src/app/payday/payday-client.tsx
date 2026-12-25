@@ -260,7 +260,7 @@ export default function PaydayClient() {
         title="Payday"
         subtitle="Manage & track incomes"
         extra={
-          <Button variant="ghost" className="min-h-9 px-4 text-[15px]" onClick={() => setIsCompareOpen(true)}>
+          <Button variant="ghost" className="px-4 text-[15px]" onClick={() => setIsCompareOpen(true)}>
             Compare split
           </Button>
         }

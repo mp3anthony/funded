@@ -88,11 +88,9 @@ test("Row has an opt-in tall prop", () => {
   assert.ok(t.includes("tall?: boolean") && t.includes("min-h-11"));
 });
 
-// Native confirm() ratchet: only these files may still call confirm(). Later slices
-// delete entries as they move to ConfirmDialog. Checked per file, not per call.
-const CONFIRM_ALLOWLIST = new Set([
-  "components/PayHistoryCard.tsx",
-]);
+// Native confirm() ratchet: every file has moved to ConfirmDialog, so the list is
+// empty and must stay empty. Checked per file, not per call.
+const CONFIRM_ALLOWLIST = new Set([]);
 
 test("no new native confirm() calls (ratchet)", () => {
   const offenders = walk(SRC)

@@ -29,6 +29,16 @@ export interface PatchNoteEntry {
 
 export const patchNotes: PatchNoteEntry[] = [
   {
+    version: "0.1.11",
+    date: "December 2026",
+    highlights: [
+      "Easier to tap: small buttons, tabs and links now have a bigger tap area, and more things react when you press them.",
+      "Deleting a pay from your history now asks in the app's own pop-up, and its buttons match the rest of the app.",
+      "Notification switches are clearer: a black knob on lime when on, a grey knob when off.",
+      "The dots under swipeable cards now only show where you are. Swipe to move between cards.",
+    ],
+  },
+  {
     version: "0.1.10",
     date: "December 2026",
     highlights: [

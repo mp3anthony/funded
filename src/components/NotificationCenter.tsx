@@ -12,6 +12,7 @@ import PushStatusDialog from "@/components/PushStatusDialog";
 import { useRouter } from "next/navigation";
 import type { PushStatus } from "@/lib/pushClient";
 import { getNotificationDestination } from "@/lib/notifications/destination";
+import { cn } from "@/lib/utils";
 
 interface NotificationCenterProps {
   isOpen: boolean;
@@ -44,16 +45,29 @@ function Switch({
   label: string;
 }) {
   return (
-    <label className="relative inline-flex cursor-pointer items-center">
-      <input
-        type="checkbox"
-        className="peer sr-only"
-        aria-label={label}
-        checked={checked}
-        onChange={onChange}
-      />
-      <div className="h-6 w-11 rounded-full border border-border bg-border transition-colors duration-(--duration-feedback) peer-checked:bg-primary after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:border after:border-gray-300 after:bg-white after:transition-all after:content-[''] peer-checked:after:translate-x-full peer-checked:after:border-white" />
-    </label>
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={label}
+      onClick={onChange}
+      className="press -my-2.5 inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full touch-manipulation [-webkit-tap-highlight-color:transparent]"
+    >
+      <span
+        aria-hidden="true"
+        className={cn(
+          "relative block h-6 w-11 rounded-full border transition-colors duration-(--duration-feedback)",
+          checked ? "border-transparent bg-primary" : "border-border-strong bg-surface-raised"
+        )}
+      >
+        <span
+          className={cn(
+            "absolute left-px top-px h-5 w-5 rounded-full transition-[translate,background-color] duration-(--duration-quick) ease-(--ease-enter) motion-reduce:transition-none",
+            checked ? "translate-x-5 bg-primary-fg" : "bg-muted"
+          )}
+        />
+      </span>
+    </button>
   );
 }
 
@@ -188,7 +202,7 @@ export default function NotificationCenter({ isOpen, onClose, pushStatus, onPush
                       <button
                         type="button"
                         onClick={clearAllNotifications}
-                        className="font-bold text-destructive-ink transition-colors flex items-center gap-1 cursor-pointer focus:outline-none"
+                        className="press -my-2.5 inline-flex min-h-11 cursor-pointer items-center gap-1 font-bold text-destructive-ink touch-manipulation"
                       >
                         <Trash2 size={12} /> Clear all
                       </button>

@@ -166,7 +166,7 @@ export default function Carousel({
         onPointerCancel={release}
         onTouchEnd={release}
         onTouchCancel={release}
-        className="scrollbar-none relative flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink"
+        className="scrollbar-none relative flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain rounded-card -m-1 p-1"
       >
         {slides.map((slide, i) => (
           <div
@@ -198,22 +198,15 @@ export default function Carousel({
               )}
             </button>
           )}
-          <div className="order-1 flex flex-1 items-center justify-center">
+          {/* Display only: they show the position. Swipe to move. */}
+          <div aria-hidden="true" className="order-1 flex h-6 flex-1 items-center justify-center gap-2">
             {slides.map((_, i) => (
-              <button
+              <span
                 key={i}
-                type="button"
-                onClick={() => goTo(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                aria-current={i === index ? "true" : undefined}
-                className="press flex h-6 items-center px-1"
-              >
-                <span
-                  className={`block h-1.5 rounded-full transition-[width,background-color] duration-(--duration-feedback) ease-(--ease-enter) motion-reduce:transition-none ${
-                    i === index ? "w-[18px] bg-primary" : "w-1.5 bg-border-strong"
-                  }`}
-                />
-              </button>
+                className={`block h-1.5 rounded-full transition-[width,background-color] duration-(--duration-feedback) ease-(--ease-enter) motion-reduce:transition-none ${
+                  i === index ? "w-[18px] bg-primary" : "w-1.5 bg-border-strong"
+                }`}
+              />
             ))}
           </div>
         </div>

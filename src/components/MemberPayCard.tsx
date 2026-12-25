@@ -109,7 +109,7 @@ export default function MemberPayCard({
     <div id={memberCardKey(member.id)} className={wrapper}>
       <div className={inner}>
       {schedules.length > 1 && (
-        <div role="group" aria-label={`${member.name}'s pay schedules`} className="flex flex-wrap gap-2 px-4 pt-3">
+        <div role="group" aria-label={`${member.name}'s pay schedules`} className="flex flex-wrap gap-x-2 gap-y-3 px-4 pt-3">
           {schedules.map((s) => {
             const active = String(s.id) === String(schedule.id);
             return (
@@ -119,7 +119,7 @@ export default function MemberPayCard({
                 aria-pressed={active}
                 onClick={() => setTabId(String(s.id))}
                 className={cn(
-                  "press relative inline-flex h-8 cursor-pointer items-center rounded-full border px-3 text-[13px] before:absolute before:inset-x-0 before:-inset-y-1.5 before:content-['']",
+                  "press relative inline-flex h-8 cursor-pointer items-center rounded-full border px-3 text-[13px] before:absolute before:inset-x-0 before:-inset-y-[7px] before:content-['']",
                   active
                     ? "border-transparent bg-surface-raised font-bold text-foreground ring-2 ring-inset ring-primary"
                     : "border-border-strong bg-surface-raised font-medium text-muted"

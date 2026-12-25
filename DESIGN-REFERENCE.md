@@ -52,7 +52,8 @@ Source file: `src/app/globals.css`, mapped to Tailwind through `@theme inline`. 
 - **Progress bars** use `primary-ink` and `accent-ink`, not the lime or amber fill, so they reach 3:1 in light.
 - **Destructive buttons** are a red fill, with black text in dark and white text in light.
 - **Lime never fills on hover or focus.** It fills a control only while it is pressed, or when it is the main button, or a switch or tick box that is on.
-- **Focus ring:** uses `--color-primary-ink`: lime in dark, a darker green in light that reaches 3:1.
+- **Switch:** black knob on lime when on, grey knob (`muted`) when off.
+- **Focus ring:** uses `--color-primary-ink`: lime in dark, a darker green in light that reaches 3:1. The global `:focus-visible` ring is the only ring: add no custom ring classes, and give it 4px of room where a parent clips. It is unlayered in `globals.css`, so it beats Tailwind `outline-*` utilities.
 
 ## Type
 | Use | Font | Size | Weight |

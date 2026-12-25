@@ -428,13 +428,13 @@ export default function BugReportSheet({ isOpen, onClose, session }: BugReportSh
                 type="button"
                 onClick={removeScreenshot}
                 aria-label="Remove screenshot"
-                className="absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-destructive-fg shadow-md"
+                className="press absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-destructive-fg shadow-md before:absolute before:-inset-2.5 before:content-['']"
               >
                 <X size={14} />
               </button>
             </div>
           ) : (
-            <label className={`${buttonClasses({ variant: "ghost" })} w-fit self-start`}>
+            <label className={`${buttonClasses({ variant: "ghost" })} relative w-fit self-start has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-primary-ink`}>
               <input
                 id={shotId}
                 type="file"

@@ -160,3 +160,7 @@ test("F08: no user-visible Just tracking / Kind / Saving goal wording in source 
   }
   assert.ok(read("app/funds/funds-client.tsx").includes("displayCategory"));
 });
+
+test("Goals filter chips wrap: no sideways scroller to clip their tap area", () => {
+  assert.ok(!read("app/funds/funds-client.tsx").includes("overflow-x-auto"));
+});

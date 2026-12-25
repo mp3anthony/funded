@@ -118,7 +118,7 @@ export default function DeleteAccountFlow({ open, onClose, householdName }: Dele
                   role="radio"
                   aria-checked={selected}
                   onClick={() => setNewOwnerId(m.id)}
-                  className={`flex items-center justify-between gap-3 min-h-11 px-4 py-2 rounded-card border text-left text-sm font-semibold transition-colors disabled:opacity-60 ${
+                  className={`press-tint flex items-center justify-between gap-3 min-h-11 px-4 py-2 rounded-card border text-left text-sm font-semibold transition-colors disabled:opacity-60 ${
                     selected
                       ? "border-transparent ring-2 ring-inset ring-primary bg-surface-raised text-foreground"
                       : "border-border-strong bg-surface-raised text-foreground"

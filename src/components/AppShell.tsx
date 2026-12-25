@@ -8,6 +8,7 @@ import Onboarding from "@/components/Onboarding";
 import EmailVerifiedModal from "@/components/EmailVerifiedModal";
 import UpdatesCard from "@/components/UpdatesCard";
 import Toast from "@/components/ui/Toast";
+import Button from "@/components/ui/Button";
 import Logo from "./Logo";
 import NotificationCenter from "./NotificationCenter";
 import { ShellInboxContext } from "./ShellInboxContext";
@@ -195,13 +196,7 @@ function AppShellBody({ children, isMounted }: { children: React.ReactNode; isMo
                     <p className="text-sm text-muted-foreground">
                       Having trouble connecting. Check your connection and try again.
                     </p>
-                    <button
-                      type="button"
-                      onClick={retryLoadData}
-                      className="px-4 py-2 rounded-xl text-sm font-semibold text-primary-fg bg-primary active:scale-95 transition-transform"
-                    >
-                      Retry
-                    </button>
+                    <Button onClick={retryLoadData}>Retry</Button>
                   </div>
                 ) : (
                   <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
