@@ -4,13 +4,13 @@
 
 ## Current state (2026-12-26)
 
-- Live on Vercel at `APP_VERSION` 0.1.10. 0.1.8 to 0.1.10 not yet live-checked (see Device checks).
-- **Last active: #569 design fix list.** Session 1 of 8 (colour and contrast, with #565) merged in PR #573. **Session 2 (tapping and focus, v0.1.11) is planned, reviewed and ready to build** in a fresh session: choices and plan are in the issue body. Sessions 3 to 8 not planned (choices are asked when each starts). The issue also lists new finds with no session yet.
+- Live on Vercel at `APP_VERSION` 0.1.11. 0.1.8 to 0.1.11 not yet live-checked (see Device checks).
+- **Last active: #569 design fix list.** Sessions 1 (colour and contrast, PR #573) and 2 (tapping and focus, PR #576) merged. Sessions 3 to 8 not planned (choices are asked when each starts). The issue also lists finds with no session yet.
 - **#510 privacy policy page.** Planned and reviewed, not built (`ready-for-agent`; plan in issue comments). Built in the website repo at `/funded/privacy`, fresh session, no Funded bump; merge there is ask-first and waits on #547 and the plan's pre-merge live DB checks. Unblocks Play epic.
-- **#383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK. Shares files with #569; whichever merges second renumbers.
-- **Order:** #569 session 2 build next (Anthony's pick). Then #547 (walk Anthony through; it blocks #510 going live), then #510. #383 after, or earlier if Google Play can wait.
+- **#383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK. Shares files with #569; it now takes the next version number.
+- **Order:** #547 next (walk Anthony through; it blocks #510 going live), then #510. #383 after, or earlier if Google Play can wait.
 - Open: #545 tester sign-up (`needs-info`, grill first); #547 public contact email (`ready-for-human`); #548 link policy from Settings (after #510 is live); #540 dev-dependency audit (`needs-triage`); #521 bank import (`needs-info`, grill first).
-- New, untriaged: #564 auto-pay bill may show a later invoice date than typed (found by reading code, not reproduced; check soon).
+- Untriaged: #564 auto-pay bill may show a later invoice date than typed (found by reading code, not reproduced; check soon); #574 `SPEC.md` cites moved line ranges.
 - Google Play on hold: epic #543 (issue-by-issue; list and order in its body).
 
 ## Owed (Anthony)
@@ -18,11 +18,12 @@
 - Supabase dashboard before #383 merges: **Confirm email ON** (already owed), **Secure email change OFF**, Redirect URLs include `/auth/callback` and `/reset-password/update` (#490), Mailjet click tracking off; paste the Change Email template once the build adds `supabase/email-templates/change-email.html`.
 
 ## Device checks (Anthony, one iPhone pass; Claude cannot log in)
-- 0.1.10, light then dark: Updates card shows 0.1.10; chart lines and goal colours are clear in light; History has a point shape per person matching the list; goal and progress bars are clear, an "Other" goal shows its bar; Home dot has no glow; bill Amount and Due date show a clear outline and the date picker matches the theme.
+- 0.1.11: Notifications, Settings tab switch knobs in light and dark; Payday, History bin shows "Delete pay?" and Cancel works, long names don't overlap the buttons; Home cards swipe and dots follow, last one lights; Bills and Goals rows keep no outline after a tap.
+- 0.1.10, light then dark: chart lines and goal colours are clear in light; History has a point shape per person matching the list; goal and progress bars are clear, an "Other" goal shows its bar; Home dot has no glow; bill Amount and Due date show a clear outline and the date picker matches the theme.
 - 0.1.9: fonts look the same as before; Home, Bills, Goals load; edit a bill and save (#535, #539, #568).
 - No CSP console errors in the Home Screen app; log out, in as someone else, starts empty (#478).
 - Light-theme contrast, Dashboard at 375px, header; Bonus flow, Payday note, Pending pay rules (#454).
-- Home Screen icon "f."; 8-char household code copies, old 6-char codes join; cron Pending pays and push reminders; logged-out avatar URL; report screenshot upload; leave and delete household (`TEST-`); Updates page lists 0.1.8 to 0.1.10 only (it shows this month only).
+- Home Screen icon "f."; 8-char household code copies, old 6-char codes join; cron Pending pays and push reminders; logged-out avatar URL; report screenshot upload; leave and delete household (`TEST-`); Updates page lists 0.1.8 to 0.1.11 only (it shows this month only), and the Updates card shows 0.1.11.
 - Delete my account (#509, #519): throwaway plus `TEST-` household, type DELETE, lands on Log in; only-owner case asks who takes over.
 - Findings go through Intake, Code Writer, independent review.
 
@@ -31,4 +32,4 @@
 - Security findings stay in the private notes file, never in GitHub, commits or this file.
 - Interaction limit (#276): renew 2027-04-09.
 
-Next: session "funded, #569, session 2: build tapping and focus", first read `gh issue view 569` (the session 2 plan is at the end of the body), then brief a Code Writer.
+Next: session "funded, #547, public contact email", walk Anthony through; first read `gh issue view 547 --comments`.
