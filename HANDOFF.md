@@ -5,10 +5,11 @@
 ## Current state (2026-12-26)
 
 - Live on Vercel at `APP_VERSION` 0.1.11. 0.1.8 to 0.1.11 not yet live-checked (see Device checks).
-- **Last active: #569 design fix list.** Sessions 1 (colour and contrast, PR #573) and 2 (tapping and focus, PR #576) merged. Sessions 3 to 8 not planned (choices are asked when each starts). The issue also lists finds with no session yet.
+- **Last active: #569 design fix list.** Sessions 1 (colour and contrast, PR #573) and 2 (tapping and focus, PR #576) merged. Sessions 3 to 8 not planned. The issue also lists five finds with no session yet.
 - **#510 privacy policy page.** Planned and reviewed, not built (`ready-for-agent`; plan in issue comments). Built in the website repo at `/funded/privacy`, fresh session, no Funded bump; merge there is ask-first and waits on #547 and the plan's pre-merge live DB checks. Unblocks Play epic.
 - **#383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK. Shares files with #569; it now takes the next version number.
-- **Order:** #547 next (walk Anthony through; it blocks #510 going live), then #510. #383 after, or earlier if Google Play can wait.
+- **Order (Anthony, 2026-12-26):** finish the #569 clean-up first. Then #547 (walk Anthony through; it blocks #510 going live), then #510. #383 after, or earlier if Google Play can wait.
+- **Next session plans ahead (Anthony, 2026-12-26):** plan as many of sessions 3 to 8 as fit, so the builds can then run. This is an exception to the one-slice-per-session planning rule, for #569 only. Ask each session's choices, give the five unassigned finds a session or drop them with Anthony's OK, have the plans independently reviewed, and build nothing. Plans go in the issue body; GitHub caps it at 65,536 characters, so keep them tight.
 - Open: #545 tester sign-up (`needs-info`, grill first); #547 public contact email (`ready-for-human`); #548 link policy from Settings (after #510 is live); #540 dev-dependency audit (`needs-triage`); #521 bank import (`needs-info`, grill first).
 - Untriaged: #564 auto-pay bill may show a later invoice date than typed (found by reading code, not reproduced; check soon); #574 `SPEC.md` cites moved line ranges.
 - Google Play on hold: epic #543 (issue-by-issue; list and order in its body).
@@ -32,4 +33,4 @@
 - Security findings stay in the private notes file, never in GitHub, commits or this file.
 - Interaction limit (#276): renew 2027-04-09.
 
-Next: session "funded, #547, public contact email", walk Anthony through; first read `gh issue view 547 --comments`.
+Next: session "funded, #569, plan sessions 3 to 8"; first read `gh issue view 569`, then ask Anthony session 3's choices.
