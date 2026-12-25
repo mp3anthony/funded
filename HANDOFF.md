@@ -2,16 +2,15 @@
 
 > Where we left off. Rewritten at every wrap-up; current state only. Done work lives in git and GitHub; durable knowledge lives in `CONTEXT-MAP.md`, `docs/`, `SPEC.md` and `DESIGN-REFERENCE.md`.
 
-## Current state (2026-12-24)
+## Current state (2026-12-26)
 
-- Docs tidy (#562) merged as PR #566; no version bump.
-- **Suggested order:** #547 public contact email first (walk Anthony through; it blocks #510 going live), then build #510. #383 after, or first if Google Play can wait.
-- Live on Vercel at `APP_VERSION` 0.1.9 (#568 slice 2). 0.1.8 and 0.1.9 not yet live-checked (see Device checks).
+- Live on Vercel at `APP_VERSION` 0.1.9. 0.1.8 and 0.1.9 not yet live-checked (see Device checks).
+- **Last active: #569 design fix list.** 8 sessions agreed. **Session 1 (colour and contrast) planned and reviewed, not built** (`ready-for-agent`; plan, its additions, corrections and Anthony's decisions are all in the issue body). Includes #565. Choices for later sessions are asked when each starts.
 - **#510 privacy policy page.** Planned and reviewed, not built (`ready-for-agent`; plan in issue comments). Built in the website repo at `/funded/privacy`, fresh session, no Funded bump; merge there is ask-first and waits on #547 and the plan's pre-merge live DB checks. Unblocks Play epic.
-- **Also ready: #383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK.
-- **#568 design doc on the shared design rules.** Both slices done (docs PR #570; unused italic removed in 0.1.9). **Leave #568 open:** the repo that raised it checks the work, then closes it. Nothing left to build here.
-- Open: #545 tester sign-up (`needs-info`, grill first); #547 public contact email (`ready-for-human`, walk Anthony through); #548 link policy from Settings (after #510 is live); #540 dev-dependency audit (`needs-triage`); #521 bank import (`needs-info`, grill first).
-- New, untriaged: #564 auto-pay bill may show a later invoice date than typed (found by reading code, not reproduced; check soon); #565 stale code comments about household clean-up (ride along with next code change). #569 design fix list: 20 gaps in existing screens, slices not planned.
+- **#383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK. Shares files with #569; merging it first is preferred, not required.
+- **Suggested order:** #569 session 1, then #547 (walk Anthony through; it blocks #510 going live), then #510. #383 after, or earlier if Google Play can wait.
+- Open: #545 tester sign-up (`needs-info`, grill first); #547 public contact email (`ready-for-human`); #548 link policy from Settings (after #510 is live); #540 dev-dependency audit (`needs-triage`); #521 bank import (`needs-info`, grill first).
+- New, untriaged: #564 auto-pay bill may show a later invoice date than typed (found by reading code, not reproduced; check soon).
 - Google Play on hold: epic #543 (issue-by-issue; list and order in its body).
 
 ## Owed (Anthony)
@@ -31,4 +30,4 @@
 - Security findings stay in the private notes file, never in GitHub, commits or this file.
 - Interaction limit (#276): renew 2027-04-09.
 
-Next: session "Funded build", #547 contact email walk-through, first read `gh issue view 547`; then #510 (`gh issue view 510 --comments`).
+Next: session "funded, #569, slice 1: colour and contrast", first read `gh issue view 569` (plan is in the body), then brief the Code Writer.
