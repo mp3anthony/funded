@@ -176,3 +176,45 @@ test("status and filter dots use the ink lime", () => {
   assert.doesNotMatch(text("app/bills/bills-client.tsx"), /rounded-full bg-primary"/);
   assert.doesNotMatch(text("app/funds/funds-client.tsx"), /rounded-full bg-primary"/);
 });
+
+/* ── Motion (#569) ─────────────── */
+
+const source = (rel) => files.find((f) => f.rel === rel).text;
+
+test("Reduce Motion fades spinners instead of turning them", () => {
+  assert.match(
+    globals,
+    /@media \(prefers-reduced-motion: reduce\) \{\s*\.animate-spin \{\s*animation: spinner-fade 1200ms ease-in-out infinite alternate;/,
+  );
+  assert.match(globals, /@keyframes spinner-fade \{/);
+});
+
+test("no shake, and no spinner is switched off under Reduce Motion", () => {
+  assert.deepEqual(offenders(/animate-shake/), []);
+  assert.deepEqual(
+    offenders(/animate-spin[^"'`\n]*motion-reduce:animate-none|motion-reduce:animate-none[^"'`\n]*animate-spin/),
+    [],
+  );
+});
+
+test("count-up shows the final number under Reduce Motion", () => {
+  const hook = source("hooks/useCountUp.ts");
+  assert.match(hook, /const reduced = useReducedMotion\(\);/);
+  assert.match(hook, /return reduced \? target : displayValue;/);
+});
+
+test("the ring, goal bar and goal group do not glide under Reduce Motion", () => {
+  for (const [rel, glide] of [
+    ["components/ui/ProgressRing.tsx", "transition-[stroke-dashoffset]"],
+    ["components/GoalDetailSheet.tsx", "transition-[width]"],
+    ["app/funds/funds-client.tsx", "transition-[grid-template-rows]"],
+  ]) {
+    const lines = source(rel).split("\n").filter((line) => line.includes(glide));
+    assert.ok(lines.length > 0, `${rel}: missing ${glide}`);
+    for (const line of lines) assert.ok(line.includes("motion-reduce:transition-none"), rel);
+  }
+});
+
+test("the toast uses a motion token", () => {
+  assert.doesNotMatch(source("components/ui/Toast.tsx"), /duration-200/);
+});

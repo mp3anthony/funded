@@ -194,7 +194,7 @@ export default function AvatarUpload({
             and resized.
           </p>
           {error && (
-            <p className="text-[10px] text-destructive-ink font-semibold uppercase tracking-wider animate-shake">
+            <p className="text-[10px] text-destructive-ink font-semibold uppercase tracking-wider">
               {error}
             </p>
           )}

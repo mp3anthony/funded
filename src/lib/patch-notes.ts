@@ -29,6 +29,15 @@ export interface PatchNoteEntry {
 
 export const patchNotes: PatchNoteEntry[] = [
   {
+    version: "0.1.12",
+    date: "December 2026",
+    highlights: [
+      "Calmer with Reduce Motion on: numbers, progress bars and goal groups now change at once instead of sliding.",
+      "Loading circles fade gently instead of spinning when Reduce Motion is on.",
+      "The photo upload error message no longer shakes.",
+    ],
+  },
+  {
     version: "0.1.11",
     date: "December 2026",
     highlights: [

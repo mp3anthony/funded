@@ -277,7 +277,7 @@ export default function FundsClient() {
         {/* Expand/collapse via grid-template-rows (Slice 99, same technique as the
             dashboard's other collapsible cards) so rows grow/shrink smoothly. */}
         <div
-          className="grid transition-[grid-template-rows] duration-(--duration-structural) ease-(--ease-enter)"
+          className="grid transition-[grid-template-rows] duration-(--duration-structural) ease-(--ease-enter) motion-reduce:transition-none"
           style={{ gridTemplateRows: isExpanded ? "1fr" : "0fr" }}
         >
           <div className="-mx-1 min-h-0 overflow-hidden px-1" aria-hidden={!isExpanded} inert={!isExpanded ? true : undefined}>
