@@ -73,7 +73,7 @@ export default function AuthCallbackPage() {
           <Logo size="large" showWordmark={true} />
         </div>
         <div className="flex flex-col items-center gap-3">
-          <Loader2 className="h-6 w-6 animate-spin text-secondary" />
+          <Loader2 className="h-6 w-6 animate-spin text-primary-ink" />
           <p className="text-sm text-muted">Verifying your link...</p>
         </div>
       </div>

@@ -5,9 +5,11 @@ import {
   axisLabel,
   chartDomain,
   domainDate,
+  markPath,
   shortDate,
   xFraction,
   type MemberSeries,
+  type SeriesShape,
 } from "@/lib/payChart";
 
 interface PayHistoryChartProps {
@@ -15,6 +17,8 @@ interface PayHistoryChartProps {
   series: MemberSeries[];
   /** Line colour for each series (same order). */
   colours: string[];
+  /** Point shape for each series (same order). */
+  shapes: SeriesShape[];
   /** Name of each series (same order), for the screen-reader summary. */
   names: string[];
   /** First day of the period, or null for All. */
@@ -27,13 +31,13 @@ const H = 168;
 const PAD = { left: 40, right: 14, top: 10, bottom: 26 };
 
 /**
- * Pay per cycle, one coloured line per ticked member (R22, #409). Plain SVG, no
- * chart library. With one member a dashed line marks their average. The lines
+ * Pay per cycle, one line per ticked member, each with its own colour and point
+ * shape (R22, #409). Plain SVG, no chart library. With one member a dashed line marks their average. The lines
  * draw in when the picture changes (the page's Reduce Motion rule shows them
  * at once). The list below carries the same numbers in words, so the picture
  * is a labelled image rather than a table. Rules live in `lib/payChart.ts`.
  */
-export default function PayHistoryChart({ series, colours, names, start, todayYmd }: PayHistoryChartProps) {
+export default function PayHistoryChart({ series, colours, shapes, names, start, todayYmd }: PayHistoryChartProps) {
   const domain = chartDomain(series, start, todayYmd);
   const innerW = W - PAD.left - PAD.right;
   const innerH = H - PAD.top - PAD.bottom;
@@ -120,14 +124,13 @@ export default function PayHistoryChart({ series, colours, names, start, todayYm
                 />
               )}
               {s.points.map((p) => (
-                <circle
+                <path
                   key={p.id}
-                  cx={x(p.date)}
-                  cy={y(p.amount)}
-                  r={3.5}
+                  d={markPath(shapes[i], x(p.date), y(p.amount), 4)}
                   fill={colours[i]}
                   stroke="var(--color-surface)"
-                  strokeWidth={1.5}
+                  strokeWidth={2}
+                  paintOrder="stroke"
                   className="chart-dot-in"
                 />
               ))}

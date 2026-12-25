@@ -49,22 +49,71 @@ export interface MemberSeries {
   average: number | null;
 }
 
-/** Line colours, in member order. The first is the app's lime (a CSS variable, so it follows the theme). */
+/** Line colours, in member order. All CSS variables, so they follow the theme. */
 export const SERIES_COLOURS = [
-  "var(--color-primary)",
-  "#38bdf8",
-  "#f472b6",
-  "#ffab00",
-  "#a78bfa",
-  "#2dd4bf",
-  "#fb7185",
-  "#94a3b8",
+  "var(--color-primary-ink)",
+  "var(--color-data-sky)",
+  "var(--color-data-pink)",
+  "var(--color-accent-ink)",
+  "var(--color-data-violet)",
+  "var(--color-data-teal)",
+  "var(--color-data-rose)",
+  "var(--color-data-slate)",
 ];
 
 /** Colour for the member at this position in the household's member list. Wraps past eight. */
 export function seriesColour(index: number): string {
   const n = SERIES_COLOURS.length;
   return SERIES_COLOURS[((Math.trunc(index) % n) + n) % n];
+}
+
+export type SeriesShape = "circle" | "square" | "triangle" | "diamond" | "triangle-down" | "plus" | "cross";
+
+/**
+ * Point shapes, in member order, so lines are not told apart by colour alone.
+ * Seven shapes against eight colours: 56 pairs before one repeats.
+ */
+export const SERIES_SHAPES: SeriesShape[] = ["circle", "square", "triangle", "diamond", "triangle-down", "plus", "cross"];
+
+/** Shape for the member at this position in the household's member list. Wraps like seriesColour. */
+export function seriesShape(index: number): SeriesShape {
+  const n = SERIES_SHAPES.length;
+  return SERIES_SHAPES[((Math.trunc(index) % n) + n) % n];
+}
+
+/**
+ * Closed SVG path for a point mark centred on (cx, cy). `r` is the radius of the
+ * circle; the other shapes are sized by eye to weigh about the same.
+ */
+export function markPath(shape: SeriesShape, cx: number, cy: number, r: number): string {
+  const at = (dx: number, dy: number) => `${(cx + dx).toFixed(2)} ${(cy + dy).toFixed(2)}`;
+  const polygon = (corners: [number, number][]) => `M${corners.map(([dx, dy]) => at(dx, dy)).join(" L")} Z`;
+  if (shape === "circle") {
+    return `M${at(-r, 0)} A${r} ${r} 0 1 0 ${at(r, 0)} A${r} ${r} 0 1 0 ${at(-r, 0)} Z`;
+  }
+  if (shape === "square") {
+    const h = 0.9 * r;
+    return polygon([[-h, -h], [h, -h], [h, h], [-h, h]]);
+  }
+  if (shape === "diamond") {
+    const d = 1.25 * r;
+    return polygon([[0, -d], [d, 0], [0, d], [-d, 0]]);
+  }
+  if (shape === "triangle" || shape === "triangle-down") {
+    const R = 1.35 * r;
+    const up = shape === "triangle" ? 1 : -1;
+    return polygon([[0, -R * up], [R * 0.866, R * 0.5 * up], [-R * 0.866, R * 0.5 * up]]);
+  }
+  // Plus, as a filled outline; a cross is the same outline turned 45 degrees.
+  const a = 0.4 * r;
+  const e = 1.2 * r;
+  const plus: [number, number][] = [
+    [-a, -e], [a, -e], [a, -a], [e, -a], [e, a], [a, a],
+    [a, e], [-a, e], [-a, a], [-e, a], [-e, -a], [-a, -a],
+  ];
+  if (shape === "plus") return polygon(plus);
+  const k = Math.SQRT1_2;
+  return polygon(plus.map(([dx, dy]): [number, number] => [(dx - dy) * k, (dx + dy) * k]));
 }
 
 const YMD_RE = /^\d{4}-\d{2}-\d{2}$/;

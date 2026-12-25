@@ -29,6 +29,15 @@ export interface PatchNoteEntry {
 
 export const patchNotes: PatchNoteEntry[] = [
   {
+    version: "0.1.10",
+    date: "December 2026",
+    highlights: [
+      "Easier to read: small text, warnings and the outline around a selected box are clearer, most of all in the light theme.",
+      "Pay history chart: each person now has their own point shape as well as a colour, and the lines are darker in the light theme.",
+      "Goal colours now follow the theme you pick in Settings, and the bar for \"Other\" goals is easy to see.",
+    ],
+  },
+  {
     version: "0.1.9",
     date: "December 2026",
     highlights: [

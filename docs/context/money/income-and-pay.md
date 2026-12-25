@@ -31,9 +31,9 @@ _Avoid_: Unconfirmed income, draft pay, missed pay
 **Pay history**:
 The History section at the bottom of Payday: a filter chip ("Everyone · 3 months") opens a pop-up with a tick box per member that has any pay on record (at least one stays ticked) and a period (4 weeks, 3 months, 12 months, All;
 default 3 months, not remembered).
-Under it a chart with one coloured line per ticked member (confirmed pays only; a Pending pay is not on the chart and a note says how many are left out).
+Under it a chart with one line per ticked member, in their own colour and point shape (confirmed pays only; a Pending pay is not on the chart and a note says how many are left out).
 With one member a dashed line marks their average and the totals read Total, Pays, Average; with several, each member's period total and their share of the household's pay in that period (everyone, not just the ticked) sit under the chart.
-The list below is the same people and period, newest first, Pending included (its tick opens the Confirm Pay card), 15 at a time with Show more. Line colours follow the member order and are fixed per member. No chart library: plain SVG.
+The list below is the same people and period, newest first, Pending included (its tick opens the Confirm Pay card), 15 at a time with Show more. Each member has a fixed line colour and point shape, following the member order. No chart library: plain SVG.
 Rules live in `src/lib/payChart.ts`.
 Each row has a round note icon (filled when the pay has a note, quieter "Add note" when not) that opens a **Pay note** pop-up: the note, editable by anyone, Save greyed until changed, toast "Note saved"; notes only, no edit history,
 empty text saves as no note.

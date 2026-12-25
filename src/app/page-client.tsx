@@ -18,9 +18,9 @@ import DashboardStats from "@/components/DashboardStats";
 
 // R25: the verdict's status dot. Lime = covered, red = short, grey = nothing to compare yet.
 const DOT = {
-  ok: { className: "bg-primary", glow: "#c8ff00" },
-  bad: { className: "bg-destructive", glow: "#ff3d57" },
-  neutral: { className: "bg-subtle", glow: "#8a8a8a" },
+  ok: { className: "bg-primary" },
+  bad: { className: "bg-destructive" },
+  neutral: { className: "bg-subtle" },
 } as const;
 
 export default function HomeClient() {
@@ -57,7 +57,6 @@ export default function HomeClient() {
           <span
             aria-hidden="true"
             className={`h-3 w-3 shrink-0 rounded-full ${dot.className} transition-colors duration-(--duration-structural) ease-(--ease-enter)`}
-            style={{ boxShadow: `0 0 12px ${dot.glow}A6` }}
           />
         }
       />

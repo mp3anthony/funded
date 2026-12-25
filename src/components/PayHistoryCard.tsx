@@ -4,6 +4,8 @@ import React, { useState } from "react";
 import { Trash2, Calendar, FileText, NotebookPen, Sparkles, CheckCircle2 } from "lucide-react";
 import { useApp, type PayHistory } from "@/context/AppContext";
 import IconCircle from "@/components/ui/IconCircle";
+import SeriesMark from "@/components/SeriesMark";
+import type { SeriesShape } from "@/lib/payChart";
 
 interface PayHistoryCardProps {
   history: PayHistory;
@@ -11,11 +13,11 @@ interface PayHistoryCardProps {
   /** Opens the Pay note pop-up for this row (one pop-up for the whole list, F12 #476). */
   onOpenNote?: (history: PayHistory) => void;
   hideMemberInfo?: boolean;
-  /** The member's line colour on the history chart (R22): a dot before their name. */
-  dotColour?: string;
+  /** The member's line colour and point shape on the history chart (R22): a mark before their name. */
+  mark?: { colour: string; shape: SeriesShape };
 }
 
-export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, hideMemberInfo, dotColour }: PayHistoryCardProps) {
+export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, hideMemberInfo, mark }: PayHistoryCardProps) {
   const { householdMembers, deletePayHistory, funds, contributionRules, showToast } = useApp();
   const [isDeleting, setIsDeleting] = useState(false);
 
@@ -108,9 +110,7 @@ export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, 
         {!hideMemberInfo ? (
           <div className="flex items-center justify-between gap-2">
             <div className="flex min-w-0 items-center gap-2">
-              {dotColour && (
-                <span aria-hidden="true" className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: dotColour }} />
-              )}
+              {mark && <SeriesMark {...mark} />}
               <span className="truncate font-body font-semibold text-[15px] text-foreground">{memberName}</span>
               {isBonus && <BonusTag />}
             </div>

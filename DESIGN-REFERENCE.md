@@ -24,27 +24,35 @@ Source file: `src/app/globals.css`, mapped to Tailwind through `@theme inline`. 
 | Elevated: navigation, toasts, Updates card | `--color-surface-elevated` | `#d0d0cc` | `#202020` |
 | Text | `--color-foreground` | `#0f0f0f` | `#f0f0f0` |
 | Secondary text | `--color-muted` | `#444444` | `#999999` |
-| Hint text | `--color-subtle` | `#5c5c5c` | `#858585` |
+| Hint text | `--color-subtle` | `#595959` | `#878787` |
 | Hairline | `--color-border` | `rgba(0, 0, 0, 0.09)` | `rgba(255, 255, 255, 0.07)` |
 | Strong hairline | `--color-border-strong` | `rgba(0, 0, 0, 0.15)` | `rgba(255, 255, 255, 0.12)` |
 | Lime, the accent | `--color-primary` | `#7aaa00` | `#c8ff00` |
 | Text on lime | `--color-primary-fg` | `#000000` | `#000000` |
-| Lime text | `--color-primary-ink` | `#456500` | `#c8ff00` |
+| Lime text | `--color-primary-ink` | `#436200` | `#c8ff00` |
 | Amber, warning | `--color-accent` | `#c07800` | `#ffab00` |
 | Text on amber | `--color-accent-fg` | `#000000` | `#000000` |
-| Amber text | `--color-accent-ink` | `#8a5400` | `#ffab00` |
+| Amber text | `--color-accent-ink` | `#804d00` | `#ffab00` |
 | Red, error and destructive | `--color-destructive` | `#cc2233` | `#ff3d57` |
 | Text on red | `--color-destructive-fg` | `#ffffff` | `#000000` |
-| Red text | `--color-destructive-ink` | `#b81d2d` | `#ff3d57` |
+| Red text | `--color-destructive-ink` | `#ab1a29` | `#ff3d57` |
 | Green, success | `--color-success` | `#00994a` | `#00e676` |
-| Green text | `--color-success-ink` | `#006b33` | `#00e676` |
+| Green text | `--color-success-ink` | `#006630` | `#00e676` |
+| Data: sky | `--color-data-sky` | `#0369a1` | `#38bdf8` |
+| Data: pink | `--color-data-pink` | `#a21caf` | `#f472b6` |
+| Data: violet | `--color-data-violet` | `#6d28d9` | `#a78bfa` |
+| Data: teal | `--color-data-teal` | `#0f766e` | `#2dd4bf` |
+| Data: rose | `--color-data-rose` | `#b91c1c` | `#fb7185` |
+| Data: slate | `--color-data-slate` | `#475569` | `#94a3b8` |
 
-- **The names can mislead:** the brand accent is `--color-primary` (lime). `--color-accent` is amber, for warnings only. The `secondary` tokens are old copies of lime: do not use them in new work. The table leaves them out, along with the see-through tints (`-light`, `-mid`).
+- **The names can mislead:** the brand accent is `--color-primary` (lime). `--color-accent` is amber, for warnings only. The table leaves out the see-through tints (`-light`, `-mid`).
 - **Coloured text uses the ink colours** (`text-primary-ink`, `text-accent-ink`, `text-success-ink`, `text-destructive-ink`), never the fill (`text-primary` and so on). Fills, borders and selection rings use the fill colours.
-- **Keep small coloured or hint text off `surface-elevated`.** In light, hint text and all four ink colours fall under 4.5:1 there. In dark, hint text does.
+- **Hint text and the four ink colours pass 4.5:1 on every plain surface; don't put tinted pills on `surface-elevated`.** Never fade them with opacity.
+- **Data colours** (`--color-data-*`) are for charts and goal categories, always with a shape or words.
+- **Progress bars** use `primary-ink` and `accent-ink`, not the lime or amber fill, so they reach 3:1 in light.
 - **Destructive buttons** are a red fill, with black text in dark and white text in light.
 - **Lime never fills on hover or focus.** It fills a control only while it is pressed, or when it is the main button, or a switch or tick box that is on.
-- **Focus ring:** lime in dark. In light, a darker lime that reaches 3:1.
+- **Focus ring:** uses `--color-primary-ink`: lime in dark, a darker green in light that reaches 3:1.
 
 ## Type
 | Use | Font | Size | Weight |
@@ -97,7 +105,7 @@ General pieces live in `src/components/ui/`: reuse one before making a new one. 
 
 ## Checks and related docs
 - **Checks:** run by `npm test`.
-  - `src/lib/designTokens.test.mjs`: no monospace, Syne only on the titles above, coloured text uses ink, no lime on hover or focus, corner and motion tokens exist.
+  - `src/lib/designTokens.test.mjs`: no monospace, Syne only on the titles above, coloured text uses ink, no lime on hover or focus, corner and motion tokens exist, text and data colours meet contrast in both themes, the two light blocks match, `color-scheme` is set, no `secondary` or raw palette colours or `dark:` classes, focus rings and progress bars use ink.
   - `src/lib/coreControls.test.mjs`: shared controls keep their shape, size and press effect, no hover styles in `ui/`, the text colour on red, no new square corners.
 - **Related:** words in `docs/context/`, build rules in `docs/conventions.md`, decisions in `docs/adr/`, lessons in `docs/lessons.md`, hard limits in `SPEC.md` Part A.
 - **Fix list:** #569

@@ -77,3 +77,92 @@ test("coloured text uses the text-safe ink utilities (light-theme contrast, R35)
     [],
   );
 });
+
+/* ── Colour and contrast (#569) ─────────────── */
+
+const globals = files.find((f) => f.rel === "app/globals.css").text.replace(/\r\n/g, "\n");
+
+/** The declarations of the rule that starts with this selector line: { "--color-x": "#hex", "color-scheme": "dark" }. */
+function block(opening) {
+  const start = globals.indexOf(opening);
+  assert.ok(start >= 0, `missing block ${opening}`);
+  const body = globals.slice(start + opening.length, globals.indexOf("}", start + opening.length));
+  const out = {};
+  for (const m of body.matchAll(/^\s*(--color-[\w-]+|color-scheme):\s*([^;]+);/gm)) out[m[1]] = m[2].trim();
+  return out;
+}
+
+const root = block(":root {");
+const dark = block(".dark,\n[data-theme='dark'] {");
+const light = block(".light,\n[data-theme='light'] {");
+const lightAuto = block(":root:not(.dark):not([data-theme='dark']) {");
+
+function luminance(hex) {
+  assert.match(hex, /^#[0-9a-f]{6}$/i);
+  const [r, g, b] = [1, 3, 5].map((i) => {
+    const c = parseInt(hex.slice(i, i + 2), 16) / 255;
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function contrast(a, b) {
+  const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+const SURFACES = ["background", "surface", "surface-raised", "surface-elevated"];
+const TEXT = ["foreground", "muted", "subtle", "primary-ink", "accent-ink", "success-ink", "destructive-ink"];
+const DATA = ["data-sky", "data-pink", "data-violet", "data-teal", "data-rose", "data-slate"];
+
+for (const [theme, tokens] of [["dark", root], ["light", { ...root, ...light }]]) {
+  test(`${theme}: text and ink colours reach 4.5:1 on every surface`, () => {
+    for (const text of TEXT) {
+      for (const surface of SURFACES) {
+        const ratio = contrast(tokens[`--color-${text}`], tokens[`--color-${surface}`]);
+        assert.ok(ratio >= 4.5, `${text} on ${surface}: ${ratio.toFixed(2)}`);
+      }
+    }
+  });
+
+  test(`${theme}: data colours reach 3:1 on the page and card`, () => {
+    for (const data of DATA) {
+      for (const surface of ["background", "surface"]) {
+        const ratio = contrast(tokens[`--color-${data}`], tokens[`--color-${surface}`]);
+        assert.ok(ratio >= 3, `${data} on ${surface}: ${ratio.toFixed(2)}`);
+      }
+    }
+  });
+}
+
+test("both light blocks match, and .dark matches :root for every token it repeats", () => {
+  assert.deepEqual(lightAuto, light);
+  for (const [name, value] of Object.entries(dark)) assert.equal(value, root[name], name);
+});
+
+test("color-scheme is set in all four theme blocks", () => {
+  assert.equal(root["color-scheme"], "dark");
+  assert.equal(dark["color-scheme"], "dark");
+  assert.equal(light["color-scheme"], "light");
+  assert.equal(lightAuto["color-scheme"], "light");
+});
+
+test("the focus outline uses the ink lime, and no focus ring or border uses plain lime", () => {
+  assert.match(globals, /:focus-visible \{\s*outline: 2px solid var\(--color-primary-ink\);/);
+  assert.deepEqual(offenders(/focus(-visible)?:(ring|border)-primary(?![-\w])/), []);
+});
+
+test("no secondary colour, dark: variant or raw palette class", () => {
+  assert.deepEqual(offenders(/--color-secondary|(?<![\w-])(?:text|bg|border|ring|from|to|stroke|fill)-secondary/), []);
+  const code = files.filter((f) => /\.tsx?$/.test(f.rel));
+  assert.deepEqual(code.filter((f) => /(?<![\w-])dark:[\w[-]/.test(f.text)).map((f) => f.rel), []);
+  // gray is left out until the notification switch is rebuilt (#569 session 2).
+  assert.deepEqual(offenders(/-(rose|emerald|amber|indigo|cyan|yellow|purple|pink)-\d{2,3}/), []);
+});
+
+test("progress bars use the ink fills, so they reach 3:1 in light", () => {
+  const text = (rel) => files.find((f) => f.rel === rel).text;
+  assert.doesNotMatch(text("context/AppContext.tsx"), /barColor:\s*"bg-(primary|accent)"/);
+  assert.doesNotMatch(text("components/SuggestSplitSheet.tsx"), /h-full rounded-full bg-primary(?![-\w])/);
+  assert.doesNotMatch(text("components/DashboardStats.tsx"), /barColour = [^\n]*"bg-primary"/);
+});

@@ -431,7 +431,7 @@ export default function SettingsClient() {
         Delete my account
       </Card>
 
-      <div className="pt-8 pb-2 text-center text-[10px] text-subtle/60">© 2026 HazardousSchematics.com</div>
+      <div className="pt-8 pb-2 text-center text-[10px] text-subtle">© 2026 HazardousSchematics.com</div>
 
       {/* ══════════════ Dialogs & sheets ══════════════ */}
 

@@ -9,6 +9,7 @@ import Dialog from "@/components/ui/Dialog";
 import PayHistoryCard from "@/components/PayHistoryCard";
 import PayHistoryChart from "@/components/PayHistoryChart";
 import PayNoteCard from "@/components/PayNoteCard";
+import SeriesMark from "@/components/SeriesMark";
 import { cn } from "@/lib/utils";
 import { applyToggle, loadCollapsed, saveCollapsed } from "@/lib/categoryCollapse";
 import {
@@ -21,6 +22,7 @@ import {
   pendingInPeriod,
   periodStart,
   seriesColour,
+  seriesShape,
   sharePercent,
   toggleMember,
   type Period,
@@ -42,7 +44,7 @@ const money = (n: number) =>
 
 /**
  * Payday History (R22, #409): a drop-down with tick boxes (who, and a period),
- * a chart with one coloured line per ticked member, each member's total and
+ * a chart with one line per ticked member (own colour and point shape), each member's total and
  * share under it, and the list below, newest first. Replaces the per-member
  * collapsed lists and the single-select contributor filter. Rules live in
  * `lib/payChart.ts`.
@@ -74,17 +76,22 @@ export default function PayHistorySection({ todayYmd, onConfirmPending }: PayHis
   const [noteId, setNoteId] = useState<string | null>(null);
   const noteHistory = noteId === null ? null : (payHistory.find((h) => String(h.id) === noteId) ?? null);
 
-  // Members with any pay on record, in the household's member order (their line colour follows that order).
+  // Members with any pay on record, in the household's member order (their line colour and point shape follow that order).
   const options = useMemo(() => {
     const withPay = new Set(payHistory.map((h) => String(h.member_id)));
     const current = householdMembers
-      .map((m, index) => ({ id: String(m.id), name: m.name, colour: seriesColour(index) }))
+      .map((m, index) => ({ id: String(m.id), name: m.name, colour: seriesColour(index), shape: seriesShape(index) }))
       .filter((o) => withPay.has(o.id));
     // Pays from someone who has since left stay in the history (and in the shares), as "Former member".
     const known = new Set(householdMembers.map((m) => String(m.id)));
     const former = [...withPay]
       .filter((id) => !known.has(id))
-      .map((id, i) => ({ id, name: "Former member", colour: seriesColour(householdMembers.length + i) }));
+      .map((id, i) => ({
+        id,
+        name: "Former member",
+        colour: seriesColour(householdMembers.length + i),
+        shape: seriesShape(householdMembers.length + i),
+      }));
     return [...current, ...former];
   }, [payHistory, householdMembers]);
 
@@ -95,7 +102,7 @@ export default function PayHistorySection({ todayYmd, onConfirmPending }: PayHis
     return ticked.length > 0 ? ticked : allIds;
   }, [picked, allIds]);
   const names = useMemo(() => Object.fromEntries(options.map((o) => [o.id, o.name])), [options]);
-  const colourOf = useMemo(() => Object.fromEntries(options.map((o) => [o.id, o.colour])), [options]);
+  const markOf = useMemo(() => Object.fromEntries(options.map((o) => [o.id, { colour: o.colour, shape: o.shape }])), [options]);
 
   const start = periodStart(period, todayYmd);
   const series = useMemo(() => buildSeries(payHistory, selected, start), [payHistory, selected, start]);
@@ -165,7 +172,8 @@ export default function PayHistorySection({ todayYmd, onConfirmPending }: PayHis
                   {hasLines ? (
                     <PayHistoryChart
                       series={series}
-                      colours={series.map((s) => colourOf[s.memberId])}
+                      colours={series.map((s) => markOf[s.memberId].colour)}
+                      shapes={series.map((s) => markOf[s.memberId].shape)}
                       names={series.map((s) => names[s.memberId])}
                       start={start}
                       todayYmd={todayYmd}
@@ -186,11 +194,7 @@ export default function PayHistorySection({ todayYmd, onConfirmPending }: PayHis
                         const share = sharePercent(s.total, household);
                         return (
                           <li key={s.memberId} className="flex items-center gap-2 py-2 text-sm">
-                            <span
-                              aria-hidden="true"
-                              className="h-2.5 w-2.5 shrink-0 rounded-full"
-                              style={{ background: colourOf[s.memberId] }}
-                            />
+                            <SeriesMark {...markOf[s.memberId]} />
                             <span className="min-w-0 flex-1 truncate font-body font-semibold text-foreground">
                               {names[s.memberId]}
                             </span>
@@ -222,7 +226,7 @@ export default function PayHistorySection({ todayYmd, onConfirmPending }: PayHis
                     onConfirmPending={onConfirmPending}
                     onOpenNote={(h) => setNoteId(String(h.id))}
                     hideMemberInfo={allIds.length === 1}
-                    dotColour={colourOf[String(history.member_id)]}
+                    mark={markOf[String(history.member_id)]}
                   />
                 ))}
               </div>
@@ -254,11 +258,7 @@ export default function PayHistorySection({ todayYmd, onConfirmPending }: PayHis
                       onClick={() => onToggle(o.id)}
                       className="flex min-h-11 w-full cursor-pointer items-center gap-3 border-t border-border py-2 text-left touch-manipulation [-webkit-tap-highlight-color:transparent]"
                     >
-                      <span
-                        aria-hidden="true"
-                        className="h-2.5 w-2.5 shrink-0 rounded-full"
-                        style={{ background: o.colour }}
-                      />
+                      <SeriesMark colour={o.colour} shape={o.shape} />
                       <span className="min-w-0 flex-1 truncate font-body text-[15px] font-semibold text-foreground">
                         {o.name}
                       </span>
