@@ -166,7 +166,7 @@ export default function Carousel({
         onPointerCancel={release}
         onTouchEnd={release}
         onTouchCancel={release}
-        className="scrollbar-none relative flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        className="scrollbar-none relative flex snap-x snap-mandatory items-stretch gap-3 overflow-x-auto overscroll-x-contain rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-ink"
       >
         {slides.map((slide, i) => (
           <div

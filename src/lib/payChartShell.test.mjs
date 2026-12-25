@@ -41,3 +41,12 @@ test("chart is a labelled SVG and its draw-in is switched off for Reduce Motion"
   const reduce = css.indexOf("@media (prefers-reduced-motion: reduce)", i);
   assert.ok(css.slice(reduce, reduce + 200).includes(".chart-line-draw"));
 });
+
+test("chart, section and card tell people apart by point shape as well as colour (#569)", async () => {
+  assert.ok(stripComments(read("components/PayHistoryChart.tsx")).includes("markPath(shapes[i]"));
+  const section = stripComments(read("components/PayHistorySection.tsx"));
+  assert.ok(section.includes("seriesShape(") && section.includes("shapes={") && section.includes("<SeriesMark"));
+  assert.ok(stripComments(read("components/PayHistoryCard.tsx")).includes("<SeriesMark"));
+  const { SERIES_COLOURS } = await import("./payChart.ts");
+  for (const colour of SERIES_COLOURS) assert.match(colour, /^var\(--color-[\w-]+\)$/);
+});

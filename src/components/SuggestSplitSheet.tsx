@@ -36,7 +36,7 @@ function Avatar({ member }: { member: Member }) {
     // eslint-disable-next-line @next/next/no-img-element
     <img src={member.avatar_url} alt="" className="h-8 w-8 shrink-0 rounded-full object-cover" />
   ) : (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-primary to-emerald-500 text-[13px] font-bold text-primary-fg">
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gradient-to-tr from-primary to-success text-[13px] font-bold text-primary-fg">
       {member.avatar || member.name.charAt(0).toUpperCase()}
     </div>
   );
@@ -68,7 +68,7 @@ function Bar({ fraction, reduced }: { fraction: number; reduced: boolean }) {
   return (
     <div className="h-2 w-full overflow-hidden rounded-full bg-surface-elevated" aria-hidden="true">
       <div
-        className="h-full rounded-full bg-primary"
+        className="h-full rounded-full bg-primary-ink"
         style={{
           width: `${shown}%`,
           transition: reduced ? "none" : `width var(--duration-structural) var(--ease-enter)`,

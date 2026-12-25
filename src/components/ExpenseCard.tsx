@@ -55,7 +55,7 @@ export default function ExpenseCard({
         <button
           type="button"
           onClick={onOpen}
-          className="press-tint flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-sm py-3 text-left transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-inset"
+          className="press-tint flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-sm py-3 text-left transition-colors focus:outline-none focus:ring-2 focus:ring-primary-ink focus:ring-inset"
         >
           {/* Leading identity cue: single assignee chip for whole-item
               assignment (matches BillCard), or a small overlapping avatar

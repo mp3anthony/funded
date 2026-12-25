@@ -49,7 +49,7 @@ function StatCard({ slide, per }: { slide: StatSlide; per: string }) {
       : allCovered
         ? `${slide.title} ${per}. All covered. ${slide.caption}.`
         : `${slide.title} ${per}. ${money(slide.big)} ${meaning(slide)}. ${slide.caption}.`;
-  const barColour = slide.status === "short" ? "bg-destructive" : "bg-primary";
+  const barColour = slide.status === "short" ? "bg-destructive" : "bg-primary-ink";
 
   return (
     <Card role="group" className="h-full p-4" aria-label={sentence}>

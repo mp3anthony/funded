@@ -39,3 +39,7 @@ test("useVerdict feeds latest logged pay amounts and counted bills", () => {
   assert.ok(t.includes("latestLoggedAmount("));
   assert.ok(t.includes("countsTowardTotals"));
 });
+
+test("the status dot has no glow (#569)", () => {
+  assert.ok(!read("app/page-client.tsx").includes("boxShadow"));
+});

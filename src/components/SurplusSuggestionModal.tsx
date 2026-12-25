@@ -83,7 +83,7 @@ export default function SurplusSuggestionModal({
                   className="w-full bg-background border border-border rounded-[2px] p-3 flex items-center justify-between text-left hover:border-primary/30 transition-all active:scale-[0.99] group cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className={`p-1.5 rounded-[2px] bg-secondary/15 text-secondary shrink-0`}>
+                    <div className={`p-1.5 rounded-[2px] bg-primary/15 text-primary-ink shrink-0`}>
                       <Target size={14} />
                     </div>
                     <div className="min-w-0">

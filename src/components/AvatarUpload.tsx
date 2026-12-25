@@ -143,13 +143,13 @@ export default function AvatarUpload({
             }}
           />
         ) : (
-          <div className="h-full w-full bg-gradient-to-tr from-primary to-emerald-500 flex items-center justify-center text-foreground font-bold text-2xl">
+          <div className="h-full w-full bg-gradient-to-tr from-primary to-success flex items-center justify-center text-primary-fg font-bold text-2xl">
             {memberName.charAt(0).toUpperCase() || "?"}
           </div>
         )}
 
         {loading && (
-          <div className="absolute inset-0 bg-foreground/20 dark:bg-foreground/20 dark:bg-black/80 flex items-center justify-center">
+          <div className="absolute inset-0 bg-background/80 flex items-center justify-center">
             <Loader2 className="h-6 w-6 text-primary-ink animate-spin" />
           </div>
         )}

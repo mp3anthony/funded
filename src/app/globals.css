@@ -17,12 +17,6 @@
   --color-primary-mid: rgba(200, 255, 0, 0.25);
   --color-primary-fg: #000000;
 
-  /* Secondary: Keep for compatibility, but map to lime variants */
-  --color-secondary: #c8ff00;
-  --color-secondary-light: rgba(200, 255, 0, 0.10);
-  --color-secondary-dark: #7aaa00;
-  --color-secondary-fg: #000000;
-
   /* Accent: Amber — warnings */
   --color-accent: #ffab00;
   --color-accent-light: rgba(255, 171, 0, 0.12);
@@ -46,7 +40,7 @@
   /* Text */
   --color-foreground: #f0f0f0;
   --color-muted: #999999;
-  --color-subtle: #858585;
+  --color-subtle: #878787;
 
   /* Border */
   --color-border: rgba(255, 255, 255, 0.07);
@@ -54,11 +48,21 @@
 
   /* Text-safe versions of the status colours (R35 contrast check). Same as
      the fill colour in dark; darker in light so coloured text reaches 4.5:1
-     on the page and card surfaces. Used through the text-*-ink utilities for coloured text. */
+     on the page, card, raised and elevated surfaces (#569). Used through the text-*-ink utilities for coloured text. */
   --color-primary-ink: #c8ff00;
   --color-accent-ink: #ffab00;
   --color-success-ink: #00e676;
   --color-destructive-ink: #ff3d57;
+
+  /* Data colours: chart lines and goal categories, always with a shape or words. */
+  --color-data-sky: #38bdf8;
+  --color-data-pink: #f472b6;
+  --color-data-violet: #a78bfa;
+  --color-data-teal: #2dd4bf;
+  --color-data-rose: #fb7185;
+  --color-data-slate: #94a3b8;
+
+  color-scheme: dark;
 
   /* ── Motion tokens (Slice 13, #99) — the one shared duration/easing
      scale for the whole app. Not color-dependent, so no per-theme
@@ -82,7 +86,7 @@
 
   --color-foreground: #f0f0f0;
   --color-muted: #999999;
-  --color-subtle: #858585;
+  --color-subtle: #878787;
 
   --color-border: rgba(255, 255, 255, 0.07);
   --color-border-strong: rgba(255, 255, 255, 0.12);
@@ -91,11 +95,6 @@
   --color-primary-light: rgba(200, 255, 0, 0.10);
   --color-primary-mid: rgba(200, 255, 0, 0.25);
   --color-primary-fg: #000000;
-
-  --color-secondary: #c8ff00;
-  --color-secondary-light: rgba(200, 255, 0, 0.10);
-  --color-secondary-dark: #7aaa00;
-  --color-secondary-fg: #000000;
 
   --color-accent: #ffab00;
   --color-accent-light: rgba(255, 171, 0, 0.12);
@@ -107,6 +106,8 @@
 
   --color-success: #00e676;
   --color-success-light: rgba(0, 230, 118, 0.12);
+
+  color-scheme: dark;
 }
 
 /* ─────────────────────────────────────────────
@@ -121,7 +122,7 @@
 
   --color-foreground: #0f0f0f;
   --color-muted: #444444;
-  --color-subtle: #5c5c5c;
+  --color-subtle: #595959;
 
   --color-border: rgba(0, 0, 0, 0.09);
   --color-border-strong: rgba(0, 0, 0, 0.15);
@@ -130,17 +131,22 @@
   --color-primary-light: rgba(100, 150, 0, 0.10);
   --color-primary-mid: rgba(100, 150, 0, 0.22);
 
-  --color-secondary: #7aaa00;
-  --color-secondary-light: rgba(100, 150, 0, 0.10);
-
   --color-accent: #c07800;
   --color-destructive: #cc2233;
   --color-destructive-fg: #ffffff;
   --color-success: #00994a;
-  --color-primary-ink: #456500;
-  --color-accent-ink: #8a5400;
-  --color-success-ink: #006b33;
-  --color-destructive-ink: #b81d2d;
+  --color-primary-ink: #436200;
+  --color-accent-ink: #804d00;
+  --color-success-ink: #006630;
+  --color-destructive-ink: #ab1a29;
+  --color-data-sky: #0369a1;
+  --color-data-pink: #a21caf;
+  --color-data-violet: #6d28d9;
+  --color-data-teal: #0f766e;
+  --color-data-rose: #b91c1c;
+  --color-data-slate: #475569;
+
+  color-scheme: light;
 }
 
 @media (prefers-color-scheme: light) {
@@ -152,7 +158,7 @@
 
     --color-foreground: #0f0f0f;
     --color-muted: #444444;
-    --color-subtle: #5c5c5c;
+    --color-subtle: #595959;
 
     --color-border: rgba(0, 0, 0, 0.09);
     --color-border-strong: rgba(0, 0, 0, 0.15);
@@ -161,17 +167,22 @@
     --color-primary-light: rgba(100, 150, 0, 0.10);
     --color-primary-mid: rgba(100, 150, 0, 0.22);
 
-    --color-secondary: #7aaa00;
-    --color-secondary-light: rgba(100, 150, 0, 0.10);
-
     --color-accent: #c07800;
     --color-destructive: #cc2233;
     --color-destructive-fg: #ffffff;
     --color-success: #00994a;
-    --color-primary-ink: #456500;
-    --color-accent-ink: #8a5400;
-    --color-success-ink: #006b33;
-    --color-destructive-ink: #b81d2d;
+    --color-primary-ink: #436200;
+    --color-accent-ink: #804d00;
+    --color-success-ink: #006630;
+    --color-destructive-ink: #ab1a29;
+    --color-data-sky: #0369a1;
+    --color-data-pink: #a21caf;
+    --color-data-violet: #6d28d9;
+    --color-data-teal: #0f766e;
+    --color-data-rose: #b91c1c;
+    --color-data-slate: #475569;
+
+    color-scheme: light;
   }
 }
 
@@ -190,11 +201,6 @@
   --color-primary-fg: var(--color-primary-fg);
   --color-primary-pressed: color-mix(in srgb, var(--color-primary) 85%, black);
 
-  --color-secondary: var(--color-secondary);
-  --color-secondary-light: var(--color-secondary-light);
-  --color-secondary-dark: var(--color-secondary-dark);
-  --color-secondary-fg: var(--color-secondary-fg);
-
   --color-accent: var(--color-accent);
   --color-accent-light: var(--color-accent-light);
   --color-accent-fg: var(--color-accent-fg);
@@ -211,6 +217,13 @@
 
   --color-success: var(--color-success);
   --color-success-light: var(--color-success-light);
+
+  --color-data-sky: var(--color-data-sky);
+  --color-data-pink: var(--color-data-pink);
+  --color-data-violet: var(--color-data-violet);
+  --color-data-teal: var(--color-data-teal);
+  --color-data-rose: var(--color-data-rose);
+  --color-data-slate: var(--color-data-slate);
 
   /* Layout */
   --color-background: var(--color-background);
@@ -254,7 +267,7 @@ body {
 
 /* Smooth focus rings */
 :focus-visible {
-  outline: 2px solid var(--color-primary);
+  outline: 2px solid var(--color-primary-ink);
   outline-offset: 2px;
 }
 

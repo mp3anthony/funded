@@ -133,10 +133,10 @@ export default function NotificationCenter({ isOpen, onClose, pushStatus, onPush
   const getIconForType = (type: string) => {
     switch (type) {
       case 'manual_bill': return <Clock size={20} className="text-accent-ink" />;
-      case 'auto_pay': return <AlertTriangle size={20} className="text-rose-500" />;
+      case 'auto_pay': return <AlertTriangle size={20} className="text-destructive-ink" />;
       case 'lodge_payment': return <CheckCircle size={20} className="text-primary-ink" />;
       case 'payday_log_pay': return <Clock size={20} className="text-primary-ink" />;
-      case 'goal_milestone': return <CheckCircle size={20} className="text-secondary" />;
+      case 'goal_milestone': return <CheckCircle size={20} className="text-primary-ink" />;
       default: return <Bell size={20} className="text-muted" />;
     }
   };
@@ -188,7 +188,7 @@ export default function NotificationCenter({ isOpen, onClose, pushStatus, onPush
                       <button
                         type="button"
                         onClick={clearAllNotifications}
-                        className="font-bold text-rose-500 transition-colors flex items-center gap-1 cursor-pointer focus:outline-none"
+                        className="font-bold text-destructive-ink transition-colors flex items-center gap-1 cursor-pointer focus:outline-none"
                       >
                         <Trash2 size={12} /> Clear all
                       </button>
@@ -208,7 +208,7 @@ export default function NotificationCenter({ isOpen, onClose, pushStatus, onPush
                               {new Date(notif.created_at).toLocaleDateString()}
                             </span>
                             {isTappable && (
-                              <span className="mt-0.5 flex items-center gap-1 text-[9px] font-semibold uppercase tracking-widest text-muted/60">
+                              <span className="mt-0.5 flex items-center gap-1 text-[9px] font-semibold uppercase tracking-widest text-muted">
                                 Tap for more
                                 <span aria-hidden="true">›</span>
                               </span>

@@ -19,6 +19,9 @@ import {
   domainDate,
   seriesColour,
   SERIES_COLOURS,
+  seriesShape,
+  SERIES_SHAPES,
+  markPath,
   isChartable,
 } from "./payChart.ts";
 
@@ -185,4 +188,21 @@ test("only a bonus gives no Average", () => {
   const [s] = buildSeries([row("a", "m1", "2026-10-01", 500, { is_bonus: true })], ["m1"], null);
   assert.equal(s.total, 500);
   assert.equal(s.average, null);
+});
+
+test("point shapes: seven differ, 56 colour and shape pairs, negative index wraps", () => {
+  const firstSeven = Array.from({ length: 7 }, (_, i) => seriesShape(i));
+  assert.equal(new Set(firstSeven).size, 7);
+  const pairs = Array.from({ length: 56 }, (_, i) => `${seriesColour(i)}|${seriesShape(i)}`);
+  assert.equal(new Set(pairs).size, 56);
+  assert.equal(seriesShape(-1), SERIES_SHAPES[SERIES_SHAPES.length - 1]);
+});
+
+test("markPath draws a different closed path per shape", () => {
+  const paths = SERIES_SHAPES.map((shape) => markPath(shape, 10, 20, 4));
+  assert.equal(new Set(paths).size, SERIES_SHAPES.length);
+  for (const d of paths) {
+    assert.match(d, /^M.* Z$/);
+    assert.ok(!/NaN|undefined|Infinity/.test(d), d);
+  }
 });
