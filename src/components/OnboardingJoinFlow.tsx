@@ -57,7 +57,7 @@ export default function OnboardingJoinFlow({ onJoin, onExit }: OnboardingJoinFlo
         className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-background"
       >
         <Logo size="large" showWordmark={true} />
-        <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent motion-reduce:animate-none" />
+        <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
         <p className="text-sm font-semibold text-foreground">Setting things up</p>
       </div>
     );

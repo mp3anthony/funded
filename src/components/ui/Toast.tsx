@@ -65,7 +65,7 @@ function ToastBody({ toast, onDismiss }: { toast: AppToast; onDismiss: (id?: num
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocused(false);
       }}
-      className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-card border border-border-strong bg-surface-elevated pl-4 pr-2 py-2 shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-200"
+      className="pointer-events-auto flex w-full max-w-md items-center gap-3 rounded-card border border-border-strong bg-surface-elevated pl-4 pr-2 py-2 shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-(--duration-feedback)"
     >
       <p className="flex-1 min-w-0 text-sm text-foreground">{toast.message}</p>
       {toast.actionLabel && toast.onAction && (

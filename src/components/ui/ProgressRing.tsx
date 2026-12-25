@@ -55,7 +55,7 @@ export default function ProgressRing({
           strokeDasharray={circumference}
           strokeDashoffset={circumference * (1 - clamped / 100)}
           className={cn(
-            "transition-[stroke-dashoffset] duration-(--duration-structural) ease-(--ease-enter)",
+            "transition-[stroke-dashoffset] duration-(--duration-structural) ease-(--ease-enter) motion-reduce:transition-none",
             className
           )}
         />

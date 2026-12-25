@@ -83,6 +83,7 @@ Both fonts load through `next/font/google` in `src/app/layout.tsx`. Syne is for 
 |---|---|---|---|
 | Numbers that count up or down (`useCountUp`) | 900ms by default; 700ms on the Home stats and the goal sheet; 550ms in Compare split. Ease-out cubic | It shows what just changed | The final number shows at once |
 | Lime highlight on a row just added (`row-highlight`) | 1600ms fade, `ease-in-out` | It shows what just changed | Stays: colour only, nothing moves |
+| Loading spinner | Turns once a second | Shows the app is working | Stops turning and fades gently (1200ms, `ease-in-out`) |
 
 ## Brand-only components
 - **Money rows** (`src/components/BillCard.tsx`, `src/components/ExpenseCard.tsx`): bills and expenses share one row and one set of tags (`RowPill`): lime for Auto-Pay, amber for Expense. Manual bills have no tag.

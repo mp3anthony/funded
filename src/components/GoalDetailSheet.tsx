@@ -170,7 +170,7 @@ export default function GoalDetailSheet({ isOpen, onClose, goal, onCheckImpact }
         {!isTracking && (
           <div className="mb-2 h-3 w-full overflow-hidden rounded-full border border-border bg-surface">
             <div
-              className={`h-full rounded-full transition-[width] duration-(--duration-structural) ease-(--ease-enter) ${goal.barColor}`}
+              className={`h-full rounded-full transition-[width] duration-(--duration-structural) ease-(--ease-enter) motion-reduce:transition-none ${goal.barColor}`}
               style={{ width: `${displayPercentage}%` }}
             />
           </div>

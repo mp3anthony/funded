@@ -590,6 +590,23 @@ body.modal-open main {
   }
 }
 
+/* ── Loading spinners (#569) ──
+   Under Reduce Motion a spinner stops turning and fades gently instead. Kept
+   outside any @layer so it beats Tailwind's animate-spin. */
+@keyframes spinner-fade {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.35;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin {
+    animation: spinner-fade 1200ms ease-in-out infinite alternate;
+  }
+}
+
 /* ── New-row highlight (R07, #394) ──
    A lime wash that fades out on the row just added. Colour only, no movement,
    so Reduce Motion needs no entry. Put it on an inner wrapper, never on an

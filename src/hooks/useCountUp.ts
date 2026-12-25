@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useReducedMotion } from "./useReducedMotion";
 
 /* ── Shared count-up hook (Slice 99: motion overhaul) ──────────────
    Same animation the dashboard's old stat tiles used
@@ -30,6 +31,7 @@ export function useCountUp(target: number, durationMs = 900, animateOnMount = fa
   const displayValueRef = useRef(displayValue);
   const rafRef = useRef<number | null>(null);
   const isFirstRun = useRef(true);
+  const reduced = useReducedMotion();
 
   useEffect(() => {
     if (isFirstRun.current) {
@@ -79,7 +81,9 @@ export function useCountUp(target: number, durationMs = 900, animateOnMount = fa
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [target, durationMs]);
 
-  return displayValue;
+  // Under Reduce Motion show the final number at once. The animation keeps
+  // running underneath, so switching the setting off never leaves a stale number.
+  return reduced ? target : displayValue;
 }
 
 export default useCountUp;
