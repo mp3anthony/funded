@@ -1591,18 +1591,14 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
   // Takes userId explicitly rather than reading session: the adopt paths get a
   // fresher user from supabase.auth.getSession() than this render's closure.
   //
-  // `assumeEmptyPreviousState` exists for callers that already know the
-  // slate is genuinely empty right now (joinHousehold's household-switch
-  // branch: it calls setBills([])/setFunds([])/etc. immediately before
-  // calling loadData(), then this runs). Those setX([]) calls don't
-  // retroactively update the `bills`/`funds`/`paydays`/`members`/`billSplits`
-  // variables this closure reads — plain closed-over state, not refs — so
-  // without this flag resolveWarmReloadRace would see the OLD household's
-  // real non-empty data as "previous state" while checking the NEW
-  // household's fetch, and needlessly fire a confirm re-fetch for every slice
-  // that's honestly empty in the new household. Passing `true` here routes
-  // those slices through resolveWarmReloadRace's own empty-previous-state
-  // fast path (same one a first-ever load takes) instead of a synthetic ref.
+  // `assumeEmptyPreviousState` exists for callers that already know there is no
+  // previous data to protect. joinHousehold passes it (through loadData) because
+  // the user had no household data, and this render's `bills`/`funds`/`paydays`/
+  // `members`/`billSplits` variables (plain closed-over state, not refs) may be
+  // stale. Passing `true` here routes every slice through
+  // resolveWarmReloadRace's empty-previous-state fast path (same one a
+  // first-ever load takes), so an honestly empty slice in the new household
+  // does not fire a confirm re-fetch.
   async function loadHouseholdRelatedData(
     householdId: string,
     userId: string,
@@ -1805,7 +1801,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
   // it (Dashboard "Add your payday", wrong Dashboard verdict). A genuine
   // delete-to-empty still lands: the re-fetch is also empty and is committed.
   // `assumeEmptyPreviousState` is passed through from loadHouseholdRelatedData
-  // for the household-switch case (see the comment there).
+  // (see the comment there).
   async function fetchPayData(householdId?: string, options?: { assumeEmptyPreviousState?: boolean; gen?: number }) {
     const hId = householdId || dbHouseholdId;
     if (!hId) return;
@@ -3743,22 +3739,16 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
     // installed auth-js emits only SIGNED_IN for signInWithPassword, so there
     // need be no null-session tick at all), B's loadData membership query errors
     // transiently and drops B on "create or join" with dbHouseholdId still A's.
-    // B joins, the edge function adds a SECOND household_members row (it only
-    // checks membership within the household being joined, and there is no unique
-    // index on household_members.user_id), and step 2's cleanup below searches
-    // backupState.members — A's list — for B's email, finds nothing and cleans up
-    // nothing. B's real membership survives alongside the new one and loadData's
-    // .maybeSingle() then errors PGRST116 on every load, forever. Worse still, if
-    // B's email IS in A's member list with role "owner", step 2 cascade-deletes
-    // A's entire household.
+    // B then tries to join a household while B's real membership already exists.
+    // A household id that is merely present says nothing about who it belongs to.
     //
     // resolvedHouseholdUserIdRef is the user-scoped answer: it holds the id of
     // the user we positively resolved a household for this session, is only ever
     // set alongside setDbHouseholdId, and is cleared on sign-out (loadData's
     // no-session branch). When it matches the current user, dbHouseholdId is
-    // genuinely theirs and joining another household is the supported switch —
-    // the guard steps aside and step 2 below removes the old household/membership
-    // as designed. When it does not match (stale from a previous user, or never
+    // genuinely theirs and the check below is skipped; the edge function still
+    // refuses anyone already in a household, and household_members.user_id is
+    // unique. When it does not match (stale from a previous user, or never
     // resolved) we ask the database instead of guessing.
     //
     // Two paths this must not disturb: a genuinely new user has no membership row
@@ -3849,8 +3839,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
         // Leaving dbHouseholdId and the ref uncommitted on a failed hydration
         // also matters here specifically: setting them would make the door-2 gate
         // above read holdsTrustedHousehold === true on the retry, skipping the
-        // membership check and treating the next attempt as a supported switch —
-        // straight back into the duplicate-row hazard this guard exists to stop.
+        // membership check even though the household was never loaded.
         //
         // Deliberately does NOT raise isDataLoading first: AppShell's Onboarding
         // gate is `!isOnboarded && !isDataLoading`
