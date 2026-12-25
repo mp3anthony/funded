@@ -29,7 +29,7 @@ export default function FinishSetupCard() {
   return (
     <section
       aria-label="Finish setting up"
-      className="overflow-hidden rounded-card border border-border bg-surface"
+      className="rounded-card border border-border bg-surface"
     >
       <div className="flex items-start gap-2 pl-4 pr-1 pt-1">
         <div className="flex-1 min-w-0 py-2.5">
@@ -46,10 +46,10 @@ export default function FinishSetupCard() {
         {missing.map((item) => {
           const { label, Icon } = ROWS[item];
           return (
-            <li key={item} className="border-b border-border last:border-b-0">
+            <li key={item} className="border-b border-border last:border-b-0 [&:last-child>a]:rounded-b-[15px]">
               <Link
                 href={finishSetupHref(item)}
-                className="flex min-h-[44px] items-center gap-3 px-4 py-2 text-sm font-semibold text-foreground hover:bg-foreground/5 touch-manipulation"
+                className="flex min-h-[44px] items-center gap-3 px-4 py-2 text-sm font-semibold text-foreground press-tint touch-manipulation"
               >
                 <Icon size={18} className="text-primary-ink shrink-0" />
                 <span className="flex-1 min-w-0">{label}</span>

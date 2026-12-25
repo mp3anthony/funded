@@ -300,7 +300,7 @@ export default function SuggestSplitSheet({ open, onClose }: SuggestSplitSheetPr
                       </span>
                       <Button
                         variant={done ? "ghost" : "primary"}
-                        className="min-h-9 shrink-0 px-4 text-[15px]"
+                        className="shrink-0 px-4 text-[15px]"
                         disabled={busy}
                         onClick={() => applyMember(r)}
                       >

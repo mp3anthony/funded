@@ -18,7 +18,7 @@ import DashboardStats from "@/components/DashboardStats";
 
 // R25: the verdict's status dot. Lime = covered, red = short, grey = nothing to compare yet.
 const DOT = {
-  ok: { className: "bg-primary" },
+  ok: { className: "bg-primary-ink" },
   bad: { className: "bg-destructive" },
   neutral: { className: "bg-subtle" },
 } as const;

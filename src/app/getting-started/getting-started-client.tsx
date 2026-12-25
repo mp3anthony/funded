@@ -37,16 +37,16 @@ export default function GettingStartedClient() {
   const backLink =
     isMounted && !isAuthLoading ? (
       session ? (
-        <Link href="/settings" className="text-sm font-medium text-primary-ink">
+        <Link href="/settings" className="inline-flex min-h-11 min-w-11 items-center text-sm font-medium text-primary-ink">
           ‹ Back to Settings
         </Link>
       ) : (
-        <Link href="/login" className="text-sm font-medium text-primary-ink">
+        <Link href="/login" className="inline-flex min-h-11 min-w-11 items-center text-sm font-medium text-primary-ink">
           Sign in
         </Link>
       )
     ) : (
-      <span className="inline-block text-sm" aria-hidden="true">
+      <span className="inline-flex min-h-11 items-center text-sm" aria-hidden="true">
         &nbsp;
       </span>
     );

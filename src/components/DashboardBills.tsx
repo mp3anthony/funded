@@ -10,7 +10,7 @@ import { buttonClasses } from "@/components/ui/Button";
 import { dueCountdown, type CountdownTone } from "@/lib/billRow";
 import { dashboardBills } from "@/lib/dashboardCarousels";
 import { todayInZone } from "@/lib/notifications/timezone";
-import { convertAmount } from "@/lib/utils";
+import { cn, convertAmount } from "@/lib/utils";
 
 const TONE_CLASS: Record<CountdownTone, string> = {
   neutral: "text-muted",
@@ -29,7 +29,7 @@ export function ViewAllLink({ href, label }: { href: string; label: string }) {
       href={href}
       prefetch={false}
       aria-label={label}
-      className={`${buttonClasses({ variant: "ghost" })} min-h-9 px-4 text-[13px]`}
+      className={cn(buttonClasses({ variant: "ghost" }), "text-[13px]")}
     >
       View all
     </Link>

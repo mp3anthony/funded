@@ -52,6 +52,7 @@ Source file: `src/app/globals.css`, mapped to Tailwind through `@theme inline`. 
 - **Progress bars** use `primary-ink` and `accent-ink`, not the lime or amber fill, so they reach 3:1 in light.
 - **Destructive buttons** are a red fill, with black text in dark and white text in light.
 - **Lime never fills on hover or focus.** It fills a control only while it is pressed, or when it is the main button, or a switch or tick box that is on.
+- **Switch:** black knob on lime when on, grey knob (`muted`) when off.
 - **Focus ring:** uses `--color-primary-ink`: lime in dark, a darker green in light that reaches 3:1.
 
 ## Type

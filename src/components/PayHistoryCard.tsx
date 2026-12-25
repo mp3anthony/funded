@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState } from "react";
-import { Trash2, Calendar, FileText, NotebookPen, Sparkles, CheckCircle2 } from "lucide-react";
+import { Trash2, Calendar, FileText, NotebookPen, Sparkles, Check } from "lucide-react";
 import { useApp, type PayHistory } from "@/context/AppContext";
 import IconCircle from "@/components/ui/IconCircle";
+import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import SeriesMark from "@/components/SeriesMark";
 import type { SeriesShape } from "@/lib/payChart";
 
@@ -18,8 +19,8 @@ interface PayHistoryCardProps {
 }
 
 export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, hideMemberInfo, mark }: PayHistoryCardProps) {
-  const { householdMembers, deletePayHistory, funds, contributionRules, showToast } = useApp();
-  const [isDeleting, setIsDeleting] = useState(false);
+  const { householdMembers, deletePayHistory, funds, contributionRules } = useApp();
+  const [isDeleteOpen, setIsDeleteOpen] = useState(false);
 
   const isPending = history.status === "pending";
   const isBonus = history.is_bonus === true;
@@ -73,25 +74,11 @@ export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, 
   const amountLabel = hasAmount ? `$${formattedAmount}` : "Amount needed";
   const amountClass = hasAmount ? "text-primary-ink" : "text-muted";
 
-  const handleDelete = async () => {
-    const question = isBonus
-      ? `Delete this bonus of ${formattedAmount} from ${formattedDate}?`
-      : hasAmount
-      ? `Delete this payment of $${formattedAmount} logged on ${formattedDate}? The next pay date won't change.`
-      : `Delete this pending pay from ${formattedDate}? The next pay date won't change.`;
-    if (confirm(question)) {
-      setIsDeleting(true);
-      try {
-        await deletePayHistory(history.id);
-        showToast({ message: "Pay deleted" });
-      } catch (err) {
-        console.error("Failed to delete pay history entry:", err);
-        showToast({ message: "Couldn't delete that pay. Try again." });
-      } finally {
-        setIsDeleting(false);
-      }
-    }
-  };
+  const question = isBonus
+    ? `Delete this bonus of $${formattedAmount} from ${formattedDate}?`
+    : hasAmount
+    ? `Delete this payment of $${formattedAmount} logged on ${formattedDate}? The next pay date won't change.`
+    : `Delete this pending pay from ${formattedDate}? The next pay date won't change.`;
 
   const handleConfirm = () => {
     if (onConfirmPending) {
@@ -101,7 +88,7 @@ export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, 
 
   return (
     <div
-      className={`flex items-start justify-between gap-4 py-3 border-t ${
+      className={`flex items-start justify-between gap-2 py-3 border-t ${
         isPending ? "border-accent/40" : "border-border"
       }`}
     >
@@ -150,7 +137,7 @@ export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, 
       </div>
 
       {/* Action buttons */}
-      <div className="shrink-0 flex items-center gap-1">
+      <div className="-mr-1 flex shrink-0 items-center">
         {/* The note lives in a pop-up (F12, #476): a filled icon when there is one, a quieter one to add. */}
         <IconCircle
           label={hasNote ? "View note" : "Add note"}
@@ -160,23 +147,26 @@ export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, 
           {hasNote ? <FileText size={16} aria-hidden="true" /> : <NotebookPen size={16} aria-hidden="true" />}
         </IconCircle>
         {isPending && (
-          <button
-            onClick={handleConfirm}
-            className="p-2 rounded-lg text-primary-ink active:bg-primary/10 transition-all active:scale-95 cursor-pointer"
-            title="Confirm this pay entry"
-          >
-            <CheckCircle2 size={16} />
-          </button>
+          <IconCircle label="Confirm pay" onClick={handleConfirm}>
+            <Check size={16} aria-hidden="true" />
+          </IconCircle>
         )}
-        <button
-          onClick={handleDelete}
-          disabled={isDeleting}
-          className="p-2 rounded-lg text-muted hover:text-destructive-ink hover:bg-destructive/10 transition-all active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-          title="Delete history entry"
-        >
-          <Trash2 size={16} />
-        </button>
+        <IconCircle label={isBonus ? "Delete bonus" : "Delete pay"} onClick={() => setIsDeleteOpen(true)}>
+          <Trash2 size={16} aria-hidden="true" />
+        </IconCircle>
       </div>
+
+      <ConfirmDialog
+        open={isDeleteOpen}
+        title="Delete pay?"
+        message={question}
+        confirmLabel={isBonus ? "Delete bonus" : "Delete pay"}
+        busyLabel="Deleting…"
+        successToast="Pay deleted"
+        errorMessage="Couldn't delete that pay. Try again."
+        onConfirm={() => deletePayHistory(history.id)}
+        onCancel={() => setIsDeleteOpen(false)}
+      />
     </div>
   );
 }

@@ -135,7 +135,7 @@ export default function PayHistorySection({ todayYmd, onConfirmPending }: PayHis
         type="button"
         onClick={toggleCollapsed}
         aria-expanded={!collapsed}
-        className="group mb-1 flex min-h-11 w-full cursor-pointer items-center gap-3 text-left touch-manipulation [-webkit-tap-highlight-color:transparent] focus:outline-none"
+        className="group mb-1 flex min-h-11 w-full cursor-pointer items-center gap-3 text-left touch-manipulation [-webkit-tap-highlight-color:transparent] press-tint rounded-sm"
       >
         <span className="shrink-0 text-[15px] font-bold text-foreground transition-colors group-hover:text-primary-ink">
           History
@@ -256,7 +256,7 @@ export default function PayHistorySection({ todayYmd, onConfirmPending }: PayHis
                       role="checkbox"
                       aria-checked={checked}
                       onClick={() => onToggle(o.id)}
-                      className="flex min-h-11 w-full cursor-pointer items-center gap-3 border-t border-border py-2 text-left touch-manipulation [-webkit-tap-highlight-color:transparent]"
+                      className="press-tint flex min-h-11 w-full cursor-pointer items-center gap-3 border-t border-border py-2 text-left touch-manipulation [-webkit-tap-highlight-color:transparent]"
                     >
                       <SeriesMark colour={o.colour} shape={o.shape} />
                       <span className="min-w-0 flex-1 truncate font-body text-[15px] font-semibold text-foreground">

@@ -125,7 +125,7 @@ export default function TimezoneDialog({
           />
         </div>
       </Field>
-      <div className="flex max-h-64 flex-col gap-1 overflow-y-auto">
+      <div className="-m-1 flex max-h-64 flex-col gap-1 overflow-y-auto p-1">
         {filtered.length === 0 && (
           <p className="py-6 text-center text-sm text-muted">No timezones match &quot;{search}&quot;.</p>
         )}
@@ -137,7 +137,7 @@ export default function TimezoneDialog({
               type="button"
               onClick={() => setSelected(tz)}
               aria-pressed={active}
-              className={`flex min-h-11 w-full items-center justify-between gap-3 rounded-input border px-4 py-3 text-left transition-colors ${
+              className={`press-tint flex min-h-11 w-full items-center justify-between gap-3 rounded-input border px-4 py-3 text-left transition-colors ${
                 active
                   ? "border-primary/60 bg-primary/10 text-foreground"
                   : "border-transparent text-muted"

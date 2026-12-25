@@ -418,7 +418,7 @@ export default function BillsClient() {
             type="button"
             aria-label={searchQuery ? "Clear search" : "Close search"}
             onClick={() => (searchQuery ? setSearchQuery("") : closeSearch())}
-            className="absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center text-muted"
+            className="press absolute right-1 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full text-muted"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
@@ -454,7 +454,7 @@ export default function BillsClient() {
             <span className="relative inline-flex">
               <SlidersHorizontal size={16} aria-hidden="true" />
               {filterChipActive && (
-                <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-primary" aria-hidden="true" />
+                <span className="absolute -right-1 -top-1 h-2 w-2 rounded-full bg-primary-ink" aria-hidden="true" />
               )}
             </span>
             Filter
@@ -502,7 +502,7 @@ export default function BillsClient() {
                 <button
                   onClick={() => toggleCategory(category)}
                   aria-expanded={!collapsedCategories.includes(category)}
-                  className="flex items-center gap-3 w-full min-h-11 text-left px-1 focus:outline-none group"
+                  className="press-tint flex items-center gap-3 w-full min-h-11 rounded-sm text-left px-1 group"
                 >
                   <span className="font-bold text-[15px] text-foreground shrink-0 group-hover:text-primary-ink transition-colors">
                     {category}

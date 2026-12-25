@@ -107,3 +107,34 @@ test("no new square corners (rounded-[2px] ratchet)", () => {
   const stale = [...SQUARE_ALLOWLIST].filter((rel) => !offenders.includes(rel));
   assert.deepEqual(stale, [], `remove from allowlist (now clean): ${stale.join(", ")}`);
 });
+
+test("chips and pay schedule tabs reach a 44px tap area", () => {
+  assert.ok(read("components/ui/Chip.tsx").includes("before:-inset-y-[5px]"));
+  const pay = read("components/MemberPayCard.tsx");
+  assert.ok(pay.includes("before:-inset-y-[7px]"));
+  assert.ok(pay.includes("gap-y-3"));
+});
+
+test("no 36px button override and no 0.95 press anywhere", () => {
+  const offenders = walk(SRC)
+    .filter((f) => /min-h-9(?![-\w])|active:scale-95/.test(readFileSync(f, "utf8")))
+    .map((f) => relative(SRC, f).split("\\").join("/"));
+  assert.deepEqual(offenders, []);
+});
+
+test("the notification switch is a real switch and stops moving under reduced motion", () => {
+  const t = read("components/NotificationCenter.tsx");
+  assert.ok(t.includes('role="switch"'));
+  assert.ok(t.includes("aria-checked"));
+  assert.ok(t.includes("motion-reduce:transition-none"));
+  assert.ok(!t.includes('type="checkbox"'));
+});
+
+test("screenshot controls and Finish setting up rows are tappable and visible on focus", () => {
+  const bug = read("components/BugReportSheet.tsx");
+  assert.ok(bug.includes("before:-inset-2.5"));
+  assert.ok(bug.includes("has-[:focus-visible]:outline-2"));
+  const card = read("components/FinishSetupCard.tsx");
+  assert.ok(card.includes("press-tint"));
+  assert.ok(!card.includes("overflow-hidden"));
+});

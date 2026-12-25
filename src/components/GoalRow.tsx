@@ -60,7 +60,7 @@ export default function GoalRow({
       <button
         type="button"
         onClick={onOpen}
-        className="press-tint flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-sm py-3 text-left transition-colors focus:outline-none focus:ring-2 focus:ring-primary-ink focus:ring-inset"
+        className="press-tint flex min-w-0 flex-1 cursor-pointer items-center gap-3 rounded-sm py-3 text-left transition-colors"
       >
         <ProgressRing percent={displayPercentage} className={reached ? "text-success-ink" : fund.accentText || "text-primary-ink"}>
           {reached ? (

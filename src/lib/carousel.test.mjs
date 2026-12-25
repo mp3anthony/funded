@@ -41,6 +41,14 @@ test("Carousel has no hover styles and no setInterval", () => {
   assert.ok(!src.includes("setInterval"));
 });
 
+test("Carousel dots are display-only and the track leaves room for focus rings", () => {
+  const src = read("components/ui/Carousel.tsx");
+  assert.ok(!src.includes("Go to slide"));
+  assert.ok(src.includes('aria-hidden="true"'));
+  assert.match(src, /(?<![\w-])-m-1(?![\w.-])/);
+  assert.match(src, /(?<![\w-])p-1(?![\w.-])/);
+});
+
 test("globals.css defines the scrollbar-none utility", () => {
   assert.match(read("app/globals.css"), /@utility scrollbar-none/);
 });

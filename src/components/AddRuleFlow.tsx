@@ -3,6 +3,7 @@
 import React, { useId, useState } from "react";
 import Link from "next/link";
 import { useApp, useCurrentUser } from "@/context/AppContext";
+import { buttonClasses } from "@/components/ui/Button";
 import ChoiceField from "@/components/ui/ChoiceField";
 import Field from "@/components/ui/Field";
 import Input from "@/components/ui/Input";
@@ -13,6 +14,7 @@ import { hasChanges } from "@/lib/stepFlow";
 import { isTracking, savingGoals } from "@/lib/goalPace";
 import { activeStatus } from "@/lib/addGoalFlow";
 import { canPickMember } from "@/lib/addPayFlow";
+import { cn } from "@/lib/utils";
 import {
   AMOUNT_TYPE_OPTIONS,
   applyAmountTypeChange,
@@ -114,11 +116,11 @@ export default function AddRuleFlow({ open, onClose, goalId, memberId: presetMem
         <div role="note" className="flex flex-col gap-2">
           <p className="text-[17px] font-semibold text-foreground">Which goal does the extra go to?</p>
           <p className="text-[13px] text-muted">
-            Add a goal first, then make a rule for it.{" "}
-            <Link href="/funds?add=1" onClick={onClose} className="text-primary-ink underline">
-              Add a goal
-            </Link>
+            Add a goal first, then make a rule for it.
           </p>
+          <Link href="/funds?add=1" onClick={onClose} className={cn(buttonClasses({ variant: "ghost" }), "self-start")}>
+            Add a goal
+          </Link>
         </div>
       ) : (
         <ChoiceField

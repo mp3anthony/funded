@@ -53,7 +53,7 @@ export default function PatchNotesClient() {
   }, []);
 
   const tabClass = (active: boolean) =>
-    `pb-2 px-1 text-sm font-semibold transition-colors relative ${
+    `min-h-11 px-1 text-sm font-semibold transition-colors relative ${
       active ? "text-primary-ink" : "text-muted hover:text-foreground"
     }`;
 
