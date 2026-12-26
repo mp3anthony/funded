@@ -45,7 +45,7 @@ test("amountLabel and summaries", () => {
   assert.equal(amountLabel(1200), "$1,200.00");
   assert.equal(amountSummary("bill", "40"), "$40.00");
   assert.equal(amountSummary("expense", "40"), "$40.00 a week");
-  assert.equal(amountSummary("bill", ""), "—");
+  assert.equal(amountSummary("bill", ""), "Not set");
   assert.equal(dueDateLabel(""), "No due date");
   assert.notEqual(dueDateLabel("2026-11-05"), "No due date");
 });
@@ -176,7 +176,7 @@ test("split summary labels", () => {
   assert.deepEqual(splitSummary(dp, ctx(), "Ann"), { label: "All on Ann", invalid: false });
   assert.deepEqual(splitSummary({ ...dp, shares: { b: "20" } }, ctx(), "Ann"), { label: "Shared", invalid: false });
   assert.equal(splitSummary(base({ billSplitMode: "joint" }), ctx({ isJointFund: true }), "Ann").label, "Joint Fund");
-  assert.equal(splitSummary(dp, ctx({ memberIds: [] }), "").label, "—");
+  assert.equal(splitSummary(dp, ctx({ memberIds: [] }), "").label, "Not set");
   const ex = base({ type: "expense" });
   assert.equal(splitSummary(ex, ctx(), "Ann").label, "All on Ann");
   assert.equal(splitSummary({ ...ex, expenseSplit: "percentage", percentages: { a: "50", b: "50" } }, ctx(), "Ann").label, "By percentage");

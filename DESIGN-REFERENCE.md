@@ -98,7 +98,8 @@ General pieces live in `src/components/ui/`: reuse one before making a new one. 
 ## Overrides
 | Shared rule | What we do | Reason | Date agreed |
 |---|---|---|---|
-| Buttons fit their content | Detail pop-ups: one full-width main button, then the others at equal width in one row. Single-question pop-ups: full-width buttons, stacked. Confirm boxes: two equal buttons side by side | Easier to reach with a thumb | 2026-12-24 |
+| Buttons fit their content | Detail pop-ups: one full-width main button, then the others at equal width in one row. Single-question pop-ups: full-width buttons, stacked. Confirm boxes: two equal buttons side by side, unless the longer label needs more room | Easier to reach with a thumb | 2026-12-24 |
+| People can zoom the page | Zoom is switched off | It should behave like a phone app, with no accidental zooming | 2026-12-26 |
 
 ## Rejected, don't bring back
 - Monospace numbers: replaced by Instrument Sans in the redesign (#388).

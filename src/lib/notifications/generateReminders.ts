@@ -205,7 +205,7 @@ export function generateReminders(input: ReminderInput): ReminderRow[] {
             user_id: userId,
             household_id: householdId,
             type: 'manual_bill',
-            title: 'Manual Bill Due Soon',
+            title: 'Manual bill due soon',
             message: `Your bill for ${bill.name} is due in ${diffDays} days.`,
             related_entity_id: id,
             dedupe_key: `${id}-${dueYmd}-manual_bill`,
@@ -223,7 +223,7 @@ export function generateReminders(input: ReminderInput): ReminderRow[] {
             user_id: userId,
             household_id: householdId,
             type: 'manual_bill',
-            title: 'Bill Overdue',
+            title: 'Bill overdue',
             message: `Your bill for ${bill.name} is ${Math.abs(diffDays)} day(s) overdue.`,
             related_entity_id: id,
             dedupe_key: `${id}-${dueYmd}-manual_bill-overdue-${todayYmd}`,
@@ -287,7 +287,7 @@ export function generateReminders(input: ReminderInput): ReminderRow[] {
             // keep saying "Passed" even though the message body already
             // varies with the day count, which reads oddly for a repeating
             // daily nag.
-            title: isOverdue ? 'Bill Overdue' : diffDays === 0 ? 'Auto-Pay Bill Passed' : 'Auto-Pay Upcoming',
+            title: isOverdue ? 'Bill overdue' : diffDays === 0 ? 'Auto-Pay bill passed' : 'Auto-Pay upcoming',
             message,
             related_entity_id: id,
             // Keyed by the adjusted (real) due date, not the raw stored one —
@@ -314,7 +314,7 @@ export function generateReminders(input: ReminderInput): ReminderRow[] {
           user_id: userId,
           household_id: householdId,
           type: 'lodge_payment',
-          title: 'Payment Requires Confirmation',
+          title: 'Payment requires confirmation',
           message: `You haven't logged ${pendingPayPhrase(hist.pay_date ?? '', todayYmd)}.`,
           related_entity_id: hist.id,
           dedupe_key: lodgePaymentDedupeKey(hist.id, todayYmd),
@@ -341,7 +341,7 @@ export function generateReminders(input: ReminderInput): ReminderRow[] {
           user_id: userId,
           household_id: householdId,
           type: 'payday_log_pay',
-          title: 'Payday — Log Your Pay',
+          title: 'Payday: log your pay',
           message: `Your pay from ${nextPayYmd} is ready to log.`,
           related_entity_id: String(schedule.id),
           dedupe_key: paydayLogPayDedupeKey(String(schedule.id), nextPayYmd),
@@ -371,7 +371,7 @@ export function generateReminders(input: ReminderInput): ReminderRow[] {
           user_id: userId,
           household_id: householdId,
           type: 'goal_milestone',
-          title: threshold >= 100 ? 'Goal Reached!' : `Goal ${threshold}% Funded`,
+          title: threshold >= 100 ? 'Goal reached!' : `Goal ${threshold}% funded`,
           message:
             threshold >= 100
               ? `${fund.name} has reached its target!`

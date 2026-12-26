@@ -8,7 +8,8 @@ interface Props {
   isOpen: boolean;
   onClose: () => void;
   categories: string[];
-  onSave: (newOrder: string[]) => void;
+  /** Return false or throw to fail: the card stays open. */
+  onSave: (newOrder: string[]) => Promise<boolean | void>;
 }
 
 export default function EditCategoryOrderModal({ isOpen, onClose, categories, onSave }: Props) {

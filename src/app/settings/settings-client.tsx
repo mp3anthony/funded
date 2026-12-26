@@ -308,7 +308,7 @@ export default function SettingsClient() {
               />
             )}
             {!pushKnown || !notificationSettings
-              ? "—"
+              ? "Checking…"
               : pushLive
                 ? `Daily at ${formatNotifyHourLabel(notificationSettings.notify_hour)}`
                 : "Off, tap to turn on"}
@@ -379,7 +379,7 @@ export default function SettingsClient() {
         <SectionHeader title="Household" />
         <Row
           label="Household name"
-          value={<span className="block max-w-[11rem] truncate">{householdName || "—"}</span>}
+          value={<span className="block max-w-[11rem] truncate">{householdName || "Not set"}</span>}
           tall
           chevron={isCurrentUserOwner}
           onClick={isCurrentUserOwner ? openNameCard : undefined}
@@ -574,7 +574,7 @@ export default function SettingsClient() {
       <ConfirmDialog
         open={leaveDialog === "leave"}
         title="Leave household?"
-        confirmLabel="Leave"
+        confirmLabel="Leave household"
         busyLabel="Leaving…"
         showThrownMessage
         keepBusyOnSuccess
@@ -671,7 +671,7 @@ export default function SettingsClient() {
       <ConfirmDialog
         open={leaveDialog === "delete"}
         title="Delete household?"
-        confirmLabel="Delete"
+        confirmLabel="Delete household"
         busyLabel="Deleting…"
         canConfirm={isDeleteConfirmed(deleteText)}
         showThrownMessage

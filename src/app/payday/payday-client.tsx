@@ -90,7 +90,7 @@ export default function PaydayClient() {
   };
 
   const memberNameOf = (memberId: string) =>
-    householdMembers.find((m) => String(m.id) === String(memberId))?.name ?? "Unknown Member";
+    householdMembers.find((m) => String(m.id) === String(memberId))?.name ?? "Unknown member";
 
   const needsYouRows = React.useMemo(
     () =>

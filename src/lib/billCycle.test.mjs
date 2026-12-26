@@ -182,9 +182,9 @@ test('computeUndoPaidRoll restores the exact pre-tap row (no reverse-clamp drift
 });
 
 test('paidRollToastMessage names the paid month and the next due date', () => {
-  assert.equal(paidRollToastMessage('2026-09-27', '2026-10-27'), 'Paid for September — next due October 27');
-  assert.equal(paidRollToastMessage('2026-09-05', '2026-10-05'), 'Paid for September — next due October 5');
-  assert.equal(paidRollToastMessage('2026-12-30', '2027-01-06'), 'Paid for December — next due January 6, 2027');
+  assert.equal(paidRollToastMessage('2026-09-27', '2026-10-27'), 'Paid for September. Next due October 27');
+  assert.equal(paidRollToastMessage('2026-09-05', '2026-10-05'), 'Paid for September. Next due October 5');
+  assert.equal(paidRollToastMessage('2026-12-30', '2027-01-06'), 'Paid for December. Next due January 6, 2027');
   assert.equal(paidRollToastMessage('bad', '2026-10-27'), 'Marked as paid');
 });
 
@@ -687,9 +687,9 @@ test('nextDueDatePatch: past, empty or invalid gives null', () => {
 });
 
 test('nextDueToastMessage: month and day, year only when it changes', () => {
-  assert.equal(nextDueToastMessage('2026-11-03', '2026-10-18'), 'Marked as paid — next due November 3');
-  assert.equal(nextDueToastMessage('2027-01-05', '2026-12-20'), 'Marked as paid — next due January 5, 2027');
-  assert.equal(nextDueToastMessage('2026-11-03'), 'Marked as paid — next due November 3');
+  assert.equal(nextDueToastMessage('2026-11-03', '2026-10-18'), 'Marked as paid. Next due November 3');
+  assert.equal(nextDueToastMessage('2027-01-05', '2026-12-20'), 'Marked as paid. Next due January 5, 2027');
+  assert.equal(nextDueToastMessage('2026-11-03'), 'Marked as paid. Next due November 3');
   assert.equal(nextDueToastMessage('nope', '2026-10-18'), 'Marked as paid');
 });
 

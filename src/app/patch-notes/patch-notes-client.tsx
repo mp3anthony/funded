@@ -77,7 +77,7 @@ export default function PatchNotesClient() {
           className={tabClass(tab === "notes")}
           onClick={() => setTab("notes")}
         >
-          Patch Notes
+          Patch notes
           {tab === "notes" && (
             <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-t-full" />
           )}
@@ -88,7 +88,7 @@ export default function PatchNotesClient() {
           className={tabClass(tab === "known")}
           onClick={() => setTab("known")}
         >
-          Known Issues
+          Known issues
           {tab === "known" && (
             <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-primary rounded-t-full" />
           )}
@@ -100,7 +100,7 @@ export default function PatchNotesClient() {
           <div className="flex flex-col items-center text-center gap-3 py-16">
             <Sparkles className="h-8 w-8 text-subtle" />
             <p className="text-sm text-muted font-body max-w-xs">
-              No patch notes yet — check back after the next update.
+              No patch notes yet. Check back after the next update.
             </p>
           </div>
         ) : (

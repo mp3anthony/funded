@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Check } from "lucide-react";
 import { useApp } from "@/context/AppContext";
 import { useSheetSave } from "@/hooks/useSheetSave";
-import { primaryPillLabel } from "@/lib/sheetSave";
+import { SAVING_LABEL } from "@/lib/sheetSave";
 import { cn } from "@/lib/utils";
 import Dialog from "@/components/ui/Dialog";
 import Button from "@/components/ui/Button";
@@ -66,7 +66,7 @@ export default function PaymentModeSheet({ open, onClose }: PaymentModeSheetProp
               disabled={saving}
               onClick={() => run(() => updateHouseholdPaymentMode(target.joint))}
             >
-              {primaryPillLabel(status, `Switch to ${target.name}`)}
+              {saving ? SAVING_LABEL : `Switch to ${target.name}`}
             </Button>
             <Button
               variant="ghost"

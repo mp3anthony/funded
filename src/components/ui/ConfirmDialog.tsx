@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useSheetSave } from "@/hooks/useSheetSave";
-import { primaryPillLabel } from "@/lib/sheetSave";
+import { SAVING_LABEL } from "@/lib/sheetSave";
 import Dialog, { DialogButton } from "./Dialog";
 
 interface ConfirmDialogProps {
@@ -37,7 +37,7 @@ interface ConfirmDialogProps {
 /**
  * Small centred question with Cancel and a red action (R05, #392).
  * Saves go through useSheetSave: "Saving…" with both pills locked; a failure
- * keeps the dialog open with a red line and a "Try again" pill.
+ * keeps the dialog open with a red line, and the pill keeps its action words.
  */
 export default function ConfirmDialog({
   open,
@@ -73,8 +73,7 @@ export default function ConfirmDialog({
   }
 
   const saving = status === "saving";
-  const label =
-    saving && busyLabel ? busyLabel : primaryPillLabel(status, confirmLabel);
+  const label = saving ? (busyLabel ?? SAVING_LABEL) : confirmLabel;
 
   return (
     <Dialog
@@ -96,12 +95,17 @@ export default function ConfirmDialog({
       )}
       footer={
         <>
-          <DialogButton variant="ghost" onClick={onCancel} disabled={saving}>
+          <DialogButton
+            variant="ghost"
+            className="min-w-fit whitespace-nowrap px-3"
+            onClick={onCancel}
+            disabled={saving}
+          >
             {cancelLabel}
           </DialogButton>
           <DialogButton
             variant={destructive ? "destructive" : "primary"}
-            className="min-h-[44px]"
+            className="min-h-[44px] min-w-fit whitespace-nowrap px-3"
             disabled={saving || !canConfirm}
             onClick={() => run(onConfirm)}
           >

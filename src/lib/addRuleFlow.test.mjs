@@ -77,10 +77,10 @@ test("applyAmountTypeChange clears a typed amount, same type changes nothing", (
 test("labels", () => {
   assert.equal(thresholdLabel("1000"), "Over $1,000.00");
   assert.equal(thresholdLabel("0"), "Every pay");
-  assert.equal(thresholdLabel(""), "—");
+  assert.equal(thresholdLabel(""), "Not set");
   assert.equal(ruleAmountLabel("fixed", "75"), "$75.00");
   assert.equal(ruleAmountLabel("percentage", "12.5"), "12.5%");
-  assert.equal(ruleAmountLabel("percentage", "101"), "—");
+  assert.equal(ruleAmountLabel("percentage", "101"), "Not set");
   assert.equal(optionLabel(AMOUNT_TYPE_OPTIONS, "fixed"), "A set amount");
   assert.equal(optionLabel(AMOUNT_TYPE_OPTIONS, "percentage"), "A percentage of the extra");
 });

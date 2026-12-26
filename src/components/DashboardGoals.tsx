@@ -80,7 +80,7 @@ export default function DashboardGoals({ onGoalClick }: { onGoalClick: (goal: Fu
       {list.length === 0 ? (
         <Card className="p-4">
           <p className="font-body text-[15px] font-semibold text-foreground">No goals yet</p>
-          <p className="mt-0.5 text-[13px] font-body text-muted">Goals you add show up here.</p>
+          <p className="mt-0.5 text-[13px] font-body text-muted">Goals you add show up here. Tap View all to add one.</p>
         </Card>
       ) : (
         <Carousel label="Goals">

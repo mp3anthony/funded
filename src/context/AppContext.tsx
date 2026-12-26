@@ -2520,7 +2520,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       // (Manual bills only reach here; mapBillFromDb only shifts autopay dates.)
       if (current && !sameDueDate(current.due_date, bill.due_date)) {
         await refreshBillFromDb(bill.id);
-        showToast({ message: "This bill was already updated — check it and try again." });
+        showToast({ message: "This bill was already updated. Check it and try again." });
         return false;
       }
 
@@ -2546,7 +2546,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
         if (!rolled) {
           // Someone else moved it first — show what's actually there.
           await refreshBillFromDb(bill.id);
-          showToast({ message: "This bill was already updated — check it and try again." });
+          showToast({ message: "This bill was already updated. Check it and try again." });
           return false;
         }
 
@@ -2585,7 +2585,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       }
       if (!data) {
         await refreshBillFromDb(bill.id);
-        showToast({ message: "This bill was already updated — check it and try again." });
+        showToast({ message: "This bill was already updated. Check it and try again." });
         return false;
       }
 
@@ -2627,7 +2627,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
         .maybeSingle();
       if (readError || !current) {
         console.error("Error reading bill before dateless mark-as-paid:", readError);
-        showToast({ message: "Couldn't save that — please try again." });
+        showToast({ message: "Couldn't save that. Please try again." });
         return false;
       }
       if (
@@ -2637,7 +2637,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
         current.is_recurring === false
       ) {
         await refreshBillFromDb(bill.id);
-        showToast({ message: "This bill was already updated — check it and try again." });
+        showToast({ message: "This bill was already updated. Check it and try again." });
         return false;
       }
 
@@ -2667,12 +2667,12 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
         .maybeSingle();
       if (error) {
         console.error("Error saving dateless mark-as-paid:", error);
-        showToast({ message: "Couldn't save that — please try again." });
+        showToast({ message: "Couldn't save that. Please try again." });
         return false;
       }
       if (!data) {
         await refreshBillFromDb(bill.id);
-        showToast({ message: "This bill was already updated — check it and try again." });
+        showToast({ message: "This bill was already updated. Check it and try again." });
         return false;
       }
       setBills((prev) => prev.map((b) => (b.id === bill.id ? mapBillFromDb(data) : b)));
@@ -2680,7 +2680,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       return true;
     } catch (err) {
       console.error("Failed to mark dateless bill as paid:", err);
-      showToast({ message: "Couldn't save that — please try again." });
+      showToast({ message: "Couldn't save that. Please try again." });
       return false;
     }
   }
@@ -2711,18 +2711,18 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
 
       if (error) {
         console.error("Error undoing paid roll:", error);
-        showToast({ message: "Couldn't undo — please try again." });
+        showToast({ message: "Couldn't undo. Please try again." });
         return;
       }
       if (!data) {
         await refreshBillFromDb(billId);
-        showToast({ message: "Couldn't undo — this bill has already changed." });
+        showToast({ message: "Couldn't undo. This bill has already changed." });
         return;
       }
       setBills((prev) => prev.map((b) => (b.id === billId ? mapBillFromDb(data) : b)));
     } catch (err) {
       console.error("Failed to undo paid roll:", err);
-      showToast({ message: "Couldn't undo — please try again." });
+      showToast({ message: "Couldn't undo. Please try again." });
     }
   }
 
@@ -2806,7 +2806,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
         !sameDueDate(current.last_paid_for, bill.last_paid_for)
       ) {
         await refreshBillFromDb(bill.id);
-        showToast({ message: "This bill was already updated — check it and try again." });
+        showToast({ message: "This bill was already updated. Check it and try again." });
         return false;
       }
 
@@ -2826,7 +2826,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       }
       if (!data) {
         await refreshBillFromDb(bill.id);
-        showToast({ message: "Couldn't undo — this bill has already changed." });
+        showToast({ message: "Couldn't undo. This bill has already changed." });
         return false;
       }
 
@@ -2834,7 +2834,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       const dueYmd = patch.due_date;
       const m = Number(dueYmd.slice(5, 7));
       const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-      showToast({ message: `Payment undone — due ${monthNames[m - 1]} ${Number(dueYmd.slice(8, 10))} again` });
+      showToast({ message: `Payment undone. Due ${monthNames[m - 1]} ${Number(dueYmd.slice(8, 10))} again` });
       return true;
     } catch (err) {
       console.error("Failed to undo payment:", err);
@@ -2849,7 +2849,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
   // skipped) in the same guarded write as the un-pause. Deliberately NOT
   // routed through updateBill.
   // R10: resolves true when the bills write succeeded (not tied to marking reminders read),
-  // false otherwise. Success toasts ("Bill paused", "Resumed — next due …", "Bill resumed") live here.
+  // false otherwise. Success toasts ("Bill paused", "Resumed. Next due …", "Bill resumed") live here.
   async function togglePauseBill(id: string | number, isPaused: boolean): Promise<boolean> {
     try {
       if (isPaused) {
@@ -2912,7 +2912,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       }
       if (!data) {
         await refreshBillFromDb(id);
-        showToast({ message: "This bill was already updated — check it and try again." });
+        showToast({ message: "This bill was already updated. Check it and try again." });
         return false;
       }
 
@@ -2921,7 +2921,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
         setBills((prev) => prev.map((b) => (b.id === id ? mapBillFromDb(data) : b)));
         const dueYmd = patch.due_date;
         const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-        showToast({ message: `Resumed — next due ${monthNames[Number(dueYmd.slice(5, 7)) - 1]} ${Number(dueYmd.slice(8, 10))}` });
+        showToast({ message: `Resumed. Next due ${monthNames[Number(dueYmd.slice(5, 7)) - 1]} ${Number(dueYmd.slice(8, 10))}` });
       } else {
         setBills((prev) => prev.map((b) => (b.id === id ? mapBillFromDb(data) : b)));
         showToast({ message: "Bill resumed" });
@@ -2954,7 +2954,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       }
       if (!data || data.length === 0) {
         throw new Error(
-          "The bill couldn't be deleted — it may have already been removed, or you may not have permission to delete it."
+          "The bill couldn't be deleted. It may have already been removed, or you may not have permission to delete it."
         );
       }
 
@@ -3160,7 +3160,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       }
       if (!data || data.length === 0) {
         throw new Error(
-          "The expense couldn't be deleted — it may have already been removed, or you may not have permission to delete it."
+          "The expense couldn't be deleted. It may have already been removed, or you may not have permission to delete it."
         );
       }
 
@@ -3333,7 +3333,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       }
       if (!data || data.length === 0) {
         throw new Error(
-          "The goal couldn't be deleted — it may have already been removed, or you may not have permission to delete it."
+          "The goal couldn't be deleted. It may have already been removed, or you may not have permission to delete it."
         );
       }
       setFunds((prev) => prev.filter((f) => f.id !== id));
@@ -4164,7 +4164,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       }
       if (!data || data.length === 0) {
         throw new Error(
-          "The payday schedule couldn't be deleted — it may have already been removed, or you may not have permission to delete it."
+          "The payday schedule couldn't be deleted. It may have already been removed, or you may not have permission to delete it."
         );
       }
       setPaySchedules((prev) => prev.filter((s) => s.id !== id));
@@ -4691,7 +4691,7 @@ export function AppProvider({ children, initialSession = null, initialIsOnboarde
       }
       if (!data || data.length === 0) {
         throw new Error(
-          "The rule couldn't be deleted — it may have already been removed, or you may not have permission to delete it."
+          "The rule couldn't be deleted. It may have already been removed, or you may not have permission to delete it."
         );
       }
 

@@ -68,7 +68,7 @@ export default function PageHeader({
       {/* Row 2: the page title, full width, sized down on narrow screens so it fits */}
       <div className="mt-1 flex min-w-0 items-center gap-3">
         {leading}
-        <h1 className="font-heading font-extrabold text-[clamp(20px,7.2vw,28px)] sm:text-[32px] leading-tight tracking-tight text-foreground truncate">
+        <h1 className="font-heading font-extrabold text-[clamp(20px,7.2vw,28px)] sm:text-[32px] leading-tight tracking-tight text-foreground min-w-0 line-clamp-2 break-words">
           {srTitle && <span className="sr-only">{srTitle}: </span>}
           {title}
         </h1>

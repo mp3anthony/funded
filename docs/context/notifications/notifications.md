@@ -18,7 +18,7 @@ A one-off autopay bill is reminded for its saved date only and gets nothing once
 _Avoid_: Categories, alert kinds
 
 **Confirm Pending Pay reminder**:
-The reminder, titled "Payment Requires Confirmation", that a logged pay is still pending and needs confirming. Its tap leads to the Confirm Pending Pay modal on the Payday page.
+The reminder, titled "Payment requires confirmation", that a logged pay is still pending and needs confirming. Its tap leads to the Confirm Pending Pay modal on the Payday page.
 The code key `lodge_payment` and some UI text still say "lodge"; that is legacy naming pending #216.
 It repeats daily until the pay is confirmed or deleted ("You haven't logged last week's pay"); the dedupe key ends in the day (`<pay_history id>-lodge_payment-<YYYY-MM-DD>`).
 The cron also creates the Pending pay itself when a pay day passes unlogged.

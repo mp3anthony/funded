@@ -148,7 +148,7 @@ export default function UpdatePasswordPage() {
             This reset link is invalid or has expired. Please request a new one.
           </AuthNotice>
           <Button fullWidth onClick={() => router.replace("/login")}>
-            Back to Sign In
+            Back to sign in
           </Button>
         </div>
       )}
@@ -165,21 +165,21 @@ export default function UpdatePasswordPage() {
         <form onSubmit={handleSubmit} className="space-y-5 animate-in fade-in duration-(--duration-feedback) ease-(--ease-enter)">
           <PasswordField
             id="new-password"
-            label="New Password"
+            label="New password"
             value={password}
             onChange={setPassword}
             autoComplete="new-password"
           />
           <PasswordField
             id="confirm-new-password"
-            label="Confirm New Password"
+            label="Confirm new password"
             value={confirmPassword}
             onChange={setConfirmPassword}
             autoComplete="new-password"
           />
           <Button type="submit" fullWidth disabled={loading}>
             {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
-            Update Password
+            Update password
           </Button>
         </form>
       )}

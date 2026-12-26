@@ -356,7 +356,7 @@ export default function BugReportSheet({ isOpen, onClose, session }: BugReportSh
             {restoredHadScreenshot ? (
               <>
                 <span className="font-bold text-foreground">We restored your draft,</span> but your
-                screenshot couldn&apos;t be — please re-attach it if you still want it included.
+                screenshot couldn&apos;t be. Please re-attach it if you still want it included.
               </>
             ) : (
               <span className="font-bold text-foreground">We restored your draft.</span>
@@ -462,10 +462,10 @@ export default function BugReportSheet({ isOpen, onClose, session }: BugReportSh
     <>
       <div className="flex flex-col">
         <Row tall chevron label="Title" onClick={() => edit("title")}>
-          <span className="max-w-[55vw] truncate text-[13px] text-muted">{title.trim() || "—"}</span>
+          <span className="max-w-[55vw] truncate text-[13px] text-muted">{title.trim() || "Not set"}</span>
         </Row>
         <Row tall chevron label="Description" onClick={() => edit("description")}>
-          <span className="max-w-[55vw] truncate text-[13px] text-muted">{description.trim() || "—"}</span>
+          <span className="max-w-[55vw] truncate text-[13px] text-muted">{description.trim() || "Not set"}</span>
         </Row>
       </div>
       <div className="flex flex-col">

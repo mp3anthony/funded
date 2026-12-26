@@ -41,7 +41,7 @@ function statusMessage(status: PushStatus): string {
     return "This device hasn't granted permission for push notifications yet, so reminders can't reach it outside the app.";
   }
   if (!status.hasLiveSubscription) {
-    return "Permission is granted, but this device's subscription has expired or was invalidated — common after some time away from the app on iOS. Re-enabling refreshes it.";
+    return "Permission is granted, but this device's subscription has expired or was invalidated. This is common after some time away from the app on iOS. Re-enabling refreshes it.";
   }
   return "Push notifications are active on this device.";
 }
@@ -69,7 +69,7 @@ export default function PushStatusDialog({
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted leading-relaxed">{statusMessage(status)}</p>
       <p className="text-[11px] text-subtle leading-relaxed">
-        This only affects push alerts on this device — in-app reminders and the notification centre
+        This only affects push alerts on this device. In-app reminders and the notification centre
         keep working either way.
       </p>
     </div>

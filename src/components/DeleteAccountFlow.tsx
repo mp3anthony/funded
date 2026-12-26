@@ -136,7 +136,7 @@ export default function DeleteAccountFlow({ open, onClose, householdName }: Dele
       <ConfirmDialog
         open={open && step === "confirm"}
         title="Delete your account?"
-        confirmLabel="Delete"
+        confirmLabel="Delete account"
         busyLabel="Deleting…"
         canConfirm={isDeleteConfirmed(deleteText)}
         showThrownMessage

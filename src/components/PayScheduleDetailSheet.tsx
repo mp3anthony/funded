@@ -101,7 +101,7 @@ export default function PayScheduleDetailSheet({
         deleteConfirm={{
           title: `Delete ${memberName}'s pay schedule?`,
           message: "Pay already logged is kept.",
-          confirmLabel: "Delete",
+          confirmLabel: "Delete schedule",
         }}
         deletedToast="Pay schedule deleted"
       >

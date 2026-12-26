@@ -51,7 +51,7 @@ export default function DashboardBills({ onBillClick }: { onBillClick: (bill: Bi
       {list.length === 0 ? (
         <Card className="p-4">
           <p className="font-body text-[15px] font-semibold text-foreground">No manual bills to pay</p>
-          <p className="mt-0.5 text-[13px] font-body text-muted">Bills you pay by hand show up here.</p>
+          <p className="mt-0.5 text-[13px] font-body text-muted">Bills you pay by hand show up here. Tap View all to add or check your bills.</p>
         </Card>
       ) : (
         <Carousel label="Bills to pay">

@@ -81,7 +81,7 @@ test('buildPendingPayRows: fixed schedule keeps its amount, variable gets null',
   const variable = { id: 's2', member_id: 'm1', is_fixed_amount: false, amount: null };
   const v = buildPendingPayRows(variable, ['2026-10-01'], 'hh1');
   assert.equal(v[0].amount, null);
-  assert.equal(v[0].notes, 'Automatically logged missed pay — amount needs review');
+  assert.equal(v[0].notes, 'Automatically logged missed pay, amount needs review');
   const zero = buildPendingPayRows({ ...fixed, amount: 0 }, ['2026-10-01'], 'hh1');
   assert.equal(zero[0].amount, null);
   assert.deepEqual(buildPendingPayRows(fixed, [], 'hh1'), []);

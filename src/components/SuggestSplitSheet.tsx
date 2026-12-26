@@ -232,7 +232,7 @@ export default function SuggestSplitSheet({ open, onClose }: SuggestSplitSheetPr
       {!showSteps ? (
         <div className="space-y-2">
           {householdMembers.length === 0 ? (
-            <p className="text-sm text-muted">No one to compare yet.</p>
+            <p className="text-sm text-muted">No one to compare yet. Invite someone from Settings, under Members.</p>
           ) : (
             <>
               <p className="text-sm text-muted">Can&apos;t suggest a split yet. Set these up first:</p>

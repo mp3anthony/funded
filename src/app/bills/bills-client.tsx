@@ -412,7 +412,7 @@ export default function BillsClient() {
             aria-label="Search bills and expenses"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pr-12"
+            className="pr-12 [&::-webkit-search-cancel-button]:hidden"
           />
           <button
             type="button"
@@ -703,11 +703,10 @@ export default function BillsClient() {
         isOpen={isEditCategoryOrderOpen}
         onClose={() => setIsEditCategoryOrderOpen(false)}
         categories={allCategories}
-        onSave={(newOrder) => {
+        onSave={async (newOrder) => {
+          if (!session?.user?.id) return false;
+          await saveCategoryOrder(session.user.id, "bill_category_order", newOrder);
           setCategoryOrder(newOrder);
-          if (session?.user?.id) {
-            saveCategoryOrder(session.user.id, "bill_category_order", newOrder).catch(() => {});
-          }
         }}
       />
     </div>

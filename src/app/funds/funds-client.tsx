@@ -500,11 +500,10 @@ export default function FundsClient() {
         isOpen={isEditCategoryOrderOpen}
         onClose={() => setIsEditCategoryOrderOpen(false)}
         categories={allCategories}
-        onSave={(newOrder) => {
+        onSave={async (newOrder) => {
+          if (!session?.user?.id) return false;
+          await saveCategoryOrder(session.user.id, "goal_category_order", newOrder);
           setCategoryOrder(newOrder);
-          if (session?.user?.id) {
-            saveCategoryOrder(session.user.id, "goal_category_order", newOrder).catch(() => {});
-          }
         }}
       />
     </div>

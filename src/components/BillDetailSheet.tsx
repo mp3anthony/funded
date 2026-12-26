@@ -322,7 +322,7 @@ export default function BillDetailSheet({
         deleteConfirm={{
           title: "Delete this bill?",
           message: `"${bill.name}" and its splits will be removed.`,
-          confirmLabel: "Delete",
+          confirmLabel: "Delete bill",
         }}
         deletedToast="Bill deleted"
       >

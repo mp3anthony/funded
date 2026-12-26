@@ -135,7 +135,7 @@ export default function LoginPage() {
       {successMsg && <AuthNotice tone="success" className="mb-5">{successMsg}</AuthNotice>}
 
       <form onSubmit={handleSubmit} className="space-y-5">
-        <Field id="login-email" label="Email Address">
+        <Field id="login-email" label="Email address">
           <Input
             id="login-email"
             type="email"
@@ -170,18 +170,18 @@ export default function LoginPage() {
 
         <Button type="submit" fullWidth disabled={loading}>
           {loading ? <Loader2 className="h-5 w-5 animate-spin" /> : null}
-          {mode === "signup" ? "Sign Up" : mode === "forgot" ? "Send Reset Link" : "Sign In"}
+          {mode === "signup" ? "Sign up" : mode === "forgot" ? "Send reset link" : "Sign in"}
         </Button>
       </form>
 
       <div className="mt-5 text-center">
         {mode === "forgot" ? (
           <Button variant="ghost" className="px-4" onClick={() => switchMode("signin")}>
-            Back to Sign In
+            Back to sign in
           </Button>
         ) : (
           <Button variant="ghost" className="px-4" onClick={() => switchMode(mode === "signin" ? "signup" : "signin")}>
-            {mode === "signin" ? "Need an account? Sign Up" : "Already have an account? Sign In"}
+            {mode === "signin" ? "Need an account? Sign up" : "Already have an account? Sign in"}
           </Button>
         )}
       </div>

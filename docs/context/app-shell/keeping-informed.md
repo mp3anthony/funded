@@ -20,7 +20,7 @@ Fed by whatever the Setup hub left unticked at the end of Onboarding. The sign-i
 _Avoid_: Checklist, setup wizard, onboarding (the first-run flow)
 
 **Updates page**:
-The page with two tabs: Patch Notes, listing what changed in each version newest first (showing only the newest month's entries) in plain user-facing language, and Known Issues.
+The page with two tabs: Patch notes, listing what changed in each version newest first (showing only the newest month's entries) in plain user-facing language, and Known issues.
 Named Updates (formerly the Patch notes page / What's new) because it also lists known issues, which are not "new". Reached from Settings as "Updates". Its tabs keep their names. The route stays `/patch-notes`.
 Old patch-note entries that say "What's new" stay as history.
 _Avoid_: What's new, Patch notes page, changelog, release notes, version history
@@ -34,7 +34,7 @@ A public page on the Hazardous Schematics website, not inside the app (planned U
 Kept in sync by the `Privacy policy:` line on every code PR (`no change` or `needs update: <what>`) and a website repo "Privacy policy update:" issue when an update is needed (`docs/conventions.md`).
 _Avoid_: Terms, T&Cs, legal page
 
-**Known Issues tab**:
+**Known issues tab**:
 A tab on the patch notes page listing problems already known, so members do not track issues themselves. Each item shows only a short plain-language note, never a title or number.
 _Avoid_: Issue tracker, bug list, status page
 

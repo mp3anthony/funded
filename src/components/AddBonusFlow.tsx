@@ -62,7 +62,7 @@ export default function AddBonusFlow({ open, onClose, onAdded }: AddBonusFlowPro
     String(currentUser.id),
     acceptedMembers.map((m) => String(m.id)),
   );
-  const memberName = householdMembers.find((m) => String(m.id) === memberId)?.name ?? "—";
+  const memberName = householdMembers.find((m) => String(m.id) === memberId)?.name ?? "Not set";
 
   const amountNum = parseAmount(values.amount);
   const showAmountError = values.amount.trim() !== "" && amountNum === null;
@@ -153,7 +153,7 @@ export default function AddBonusFlow({ open, onClose, onAdded }: AddBonusFlowPro
           tall
           chevron
           label="Amount"
-          value={amountNum === null ? "—" : amountLabel(amountNum)}
+          value={amountNum === null ? "Not set" : amountLabel(amountNum)}
           onClick={() => edit("amount")}
         />
         <Row tall chevron label="Date" value={dateLabel(values.date)} onClick={() => edit("date")} />

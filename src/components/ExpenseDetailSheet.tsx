@@ -105,7 +105,7 @@ export default function ExpenseDetailSheet({
         deleteConfirm={{
           title: "Delete this expense?",
           message: `"${expense.name}" will be removed.`,
-          confirmLabel: "Delete",
+          confirmLabel: "Delete expense",
         }}
         deletedToast="Expense deleted"
       >
