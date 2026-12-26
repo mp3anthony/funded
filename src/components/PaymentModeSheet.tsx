@@ -84,7 +84,7 @@ export default function PaymentModeSheet({ open, onClose }: PaymentModeSheetProp
       }
     >
       <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-2" role="radiogroup" aria-label="Payment mode">
+        <div className="flex flex-col gap-2" role="group" aria-label="Payment mode">
           {MODES.map((mode) => {
             const current = mode.joint === isJointFund;
             const picked = pending === mode.joint && !current;
@@ -92,8 +92,7 @@ export default function PaymentModeSheet({ open, onClose }: PaymentModeSheetProp
               <button
                 key={mode.name}
                 type="button"
-                role="radio"
-                aria-checked={current}
+                aria-pressed={target ? picked : current}
                 disabled={saving}
                 onClick={() => {
                   if (saving) return;

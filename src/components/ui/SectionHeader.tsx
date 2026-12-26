@@ -31,16 +31,19 @@ export default function SectionHeader({
   size = "md",
   className,
 }: SectionHeaderProps) {
+  // "sm" sits inside pop-ups, under their h3 title.
+  const Heading = size === "md" ? "h2" : "h4";
+
   return (
     <div className={cn("flex items-center gap-3 mb-4", className)}>
-      <span
+      <Heading
         className={cn(
           "font-bold text-foreground shrink-0",
           size === "md" ? "text-[15px]" : "text-[13px]"
         )}
       >
         {title}
-      </span>
+      </Heading>
       {count !== undefined && count !== null && (
         <span className="text-[11px] font-semibold text-subtle shrink-0">
           ({count})

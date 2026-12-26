@@ -28,7 +28,7 @@ test("the delete box says the next pay date will not change, and the card toasts
   assert.ok(t.includes("<ConfirmDialog"));
   assert.ok(t.includes('title="Delete pay?"'));
   assert.ok(t.includes('"Delete bonus"'));
-  assert.ok(t.includes('label="Confirm pay"'));
+  assert.ok(t.includes("label={`Confirm pay, ${spoken}`}"));
   assert.ok(!t.includes('title="Confirm this pay entry"'));
   assert.ok(!t.includes('title="Delete history entry"'));
 });

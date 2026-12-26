@@ -218,7 +218,7 @@ export default function NotificationCenter({ isOpen, onClose, pushStatus, onPush
                               {!notif.is_read && <Circle size={8} fill="currentColor" className="text-primary-ink" />}
                             </span>
                             <span className="block text-sm text-muted">{notif.message}</span>
-                            <span className="block text-[10px] uppercase tracking-wider text-muted-foreground">
+                            <span className="block text-[10px] uppercase tracking-wider text-muted">
                               {new Date(notif.created_at).toLocaleDateString()}
                             </span>
                             {isTappable && (
@@ -275,20 +275,21 @@ export default function NotificationCenter({ isOpen, onClose, pushStatus, onPush
                   {/* Notify me at (#97) — relocated here from its own top-level
                       Settings row (Slice 13, #99 merge). Same NotifyHourDialog,
                       unchanged storage — just triggered from this panel now. */}
-                  <Row
-                    tall
-                    chevron
-                    divider
-                    className="px-6"
-                    onClick={() => setShowNotifyHourDialog(true)}
-                    label={
-                      <span className="block">
-                        <span className="block font-semibold text-foreground">Notify me at</span>
-                        <span className="block text-xs text-muted">Preferred delivery hour</span>
-                      </span>
-                    }
-                    value={formatHourLabel(notificationSettings.notify_hour)}
-                  />
+                  <div className="border-t border-border px-2">
+                    <Row
+                      tall
+                      chevron
+                      className="px-4"
+                      onClick={() => setShowNotifyHourDialog(true)}
+                      label={
+                        <span className="block">
+                          <span className="block font-semibold text-foreground">Notify me at</span>
+                          <span className="block text-xs text-muted">Preferred delivery hour</span>
+                        </span>
+                      }
+                      value={formatHourLabel(notificationSettings.notify_hour)}
+                    />
+                  </div>
 
                   {/* Push status (#96 half A) — plain status when live; a
                       single tappable row reusing PushStatusDialog's enable
@@ -305,19 +306,20 @@ export default function NotificationCenter({ isOpen, onClose, pushStatus, onPush
                         </span>
                       </Row>
                     ) : (
-                      <Row
-                        tall
-                        chevron
-                        divider
-                        className="px-6"
-                        onClick={() => setShowPushStatusDialog(true)}
-                        label={
-                          <span className="block">
-                            <span className="block font-semibold text-foreground">Push on this device</span>
-                            <span className="block text-sm text-accent-ink">Needs attention</span>
-                          </span>
-                        }
-                      />
+                      <div className="border-t border-border px-2">
+                        <Row
+                          tall
+                          chevron
+                          className="px-4"
+                          onClick={() => setShowPushStatusDialog(true)}
+                          label={
+                            <span className="block">
+                              <span className="block font-semibold text-foreground">Push on this device</span>
+                              <span className="block text-sm text-accent-ink">Needs attention</span>
+                            </span>
+                          }
+                        />
+                      </div>
                     )
                   )}
 

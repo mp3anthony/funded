@@ -65,6 +65,13 @@ export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, 
     console.error("Failed to format pay date:", history.pay_date);
   }
 
+  // What the row's buttons say aloud, so VoiceOver can tell rows apart.
+  const payDay = new Date(history.pay_date + "T00:00:00");
+  const day = isNaN(payDay.getTime())
+    ? history.pay_date
+    : payDay.toLocaleDateString("en-NZ", { day: "numeric", month: "long" });
+  const spoken = `${memberName}, ${day}`;
+
   // Format amount. A Pending pay can have no amount yet (R19, #406).
   const hasAmount = history.amount !== null && history.amount !== undefined;
   const formattedAmount = Number(history.amount).toLocaleString("en-US", {
@@ -140,18 +147,18 @@ export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, 
       <div className="-mr-1 flex shrink-0 items-center">
         {/* The note lives in a pop-up (F12, #476): a filled icon when there is one, a quieter one to add. */}
         <IconCircle
-          label={hasNote ? "View note" : "Add note"}
+          label={`${hasNote ? "View note" : "Add note"}, ${spoken}`}
           onClick={() => onOpenNote?.(history)}
           className={hasNote ? undefined : "opacity-60"}
         >
           {hasNote ? <FileText size={16} aria-hidden="true" /> : <NotebookPen size={16} aria-hidden="true" />}
         </IconCircle>
         {isPending && (
-          <IconCircle label="Confirm pay" onClick={handleConfirm}>
+          <IconCircle label={`Confirm pay, ${spoken}`} onClick={handleConfirm}>
             <Check size={16} aria-hidden="true" />
           </IconCircle>
         )}
-        <IconCircle label={isBonus ? "Delete bonus" : "Delete pay"} onClick={() => setIsDeleteOpen(true)}>
+        <IconCircle label={`${isBonus ? "Delete bonus" : "Delete pay"}, ${spoken}`} onClick={() => setIsDeleteOpen(true)}>
           <Trash2 size={16} aria-hidden="true" />
         </IconCircle>
       </div>

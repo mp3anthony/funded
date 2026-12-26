@@ -499,30 +499,32 @@ export default function BillsClient() {
               })
               .map(([category, categoryItems]) => (
               <div key={category} className="flex flex-col">
-                <button
-                  onClick={() => toggleCategory(category)}
-                  aria-expanded={!collapsedCategories.includes(category)}
-                  className="press-tint flex items-center gap-3 w-full min-h-11 rounded-sm text-left px-1 group"
-                >
-                  <span className="font-bold text-[15px] text-foreground shrink-0 group-hover:text-primary-ink transition-colors">
-                    {category}
-                  </span>
-                  <span className="text-[11px] font-semibold text-subtle shrink-0">
-                    ({categoryItems.length})
-                  </span>
-                  <span className="text-[11px] font-semibold text-muted shrink-0 tabular-nums">
-                    {moneyFmt(categorySubtotal(categoryItems, displayFrequency, { convert: convertAmount, countsTowardTotals }))}
-                  </span>
-                  <span
-                    className="h-0.5 flex-1 rounded-sm"
-                    style={{ background: "linear-gradient(90deg, var(--color-primary), transparent)" }}
-                  />
-                  {collapsedCategories.includes(category) ? (
-                    <ChevronDown className="h-4 w-4 text-subtle group-hover:text-foreground transition-colors shrink-0" aria-hidden="true" />
-                  ) : (
-                    <ChevronUp className="h-4 w-4 text-subtle group-hover:text-foreground transition-colors shrink-0" aria-hidden="true" />
-                  )}
-                </button>
+                <h2 className="flex">
+                  <button
+                    onClick={() => toggleCategory(category)}
+                    aria-expanded={!collapsedCategories.includes(category)}
+                    className="press-tint flex items-center gap-3 w-full min-h-11 rounded-sm text-left px-1 group"
+                  >
+                    <span className="font-bold text-[15px] text-foreground shrink-0 group-hover:text-primary-ink transition-colors">
+                      {category}
+                    </span>
+                    <span className="text-[11px] font-semibold text-subtle shrink-0">
+                      ({categoryItems.length})
+                    </span>
+                    <span className="text-[11px] font-semibold text-muted shrink-0 tabular-nums">
+                      {moneyFmt(categorySubtotal(categoryItems, displayFrequency, { convert: convertAmount, countsTowardTotals }))}
+                    </span>
+                    <span
+                      className="h-0.5 flex-1 rounded-sm"
+                      style={{ background: "linear-gradient(90deg, var(--color-primary), transparent)" }}
+                    />
+                    {collapsedCategories.includes(category) ? (
+                      <ChevronDown className="h-4 w-4 text-subtle group-hover:text-foreground transition-colors shrink-0" aria-hidden="true" />
+                    ) : (
+                      <ChevronUp className="h-4 w-4 text-subtle group-hover:text-foreground transition-colors shrink-0" aria-hidden="true" />
+                    )}
+                  </button>
+                </h2>
 
                 {!collapsedCategories.includes(category) && (
                   <div className="flex flex-col mt-1">

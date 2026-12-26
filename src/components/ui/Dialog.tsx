@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useEffect, useId } from "react";
+import React, { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
+import { trapTarget } from "@/lib/dialogFocus";
 import { buttonClasses } from "./Button";
 import CloseCircle from "./CloseCircle";
 
@@ -28,6 +29,11 @@ import CloseCircle from "./CloseCircle";
    • The backdrop carries the `modal-backdrop` class — AppShell's
      MutationObserver toggles body scroll-lock on its presence, and
      globals.css applies the mobile centered-card treatment to it.
+   • Keyboard focus: Tab stays inside the top pop-up, the card takes focus
+     unless something inside already has it, and focus returns to the opener
+     on close. The focusing is a layout effect on purpose: it runs inside a
+     caller's flushSync, before the caller focuses its input, so the iOS
+     keyboard still opens.
    • It portals to document.body — a nested position:fixed inside the
      AppShell overflow-hidden wrapper is reclassified to absolute on iOS
      WebKit (see SPEC.md Part A, Layout: fixed-position/overflow, and the pre-existing household
@@ -74,6 +80,54 @@ interface DialogProps {
   role?: "dialog" | "alertdialog";
 }
 
+/** What had focus when the pop-up opened, and whether it showed the focus ring. */
+interface Opener {
+  el: HTMLElement;
+  ring: boolean;
+}
+
+function readOpener(): Opener | null {
+  if (typeof document === "undefined") return null;
+  const el = document.activeElement;
+  if (!(el instanceof HTMLElement)) return null;
+  return { el, ring: el.matches(":focus-visible") };
+}
+
+/**
+ * Hands focus back on close, unless something else (a new pop-up, a caller's
+ * input) has taken it. It decides after the commit, when everything closing
+ * with this pop-up has left the page, such as a confirm box and the sheet under
+ * it. A card still on the page is not closing (dev Strict Mode re-runs effects).
+ */
+function restoreFocus(card: HTMLElement, opener: Opener | null) {
+  if (!opener) return;
+  queueMicrotask(() => {
+    const { el, ring } = opener;
+    if (card.isConnected || !el.isConnected || el === document.body) return;
+    const active = document.activeElement;
+    if (active && active !== document.body && active.isConnected) return;
+    // Opened by a tap: focus goes back without drawing the ring.
+    if (!ring) {
+      el.setAttribute("data-quiet-focus", "");
+      el.addEventListener("blur", () => el.removeAttribute("data-quiet-focus"), { once: true });
+    }
+    el.focus({ preventScroll: true });
+  });
+}
+
+const FOCUSABLE = "a[href], button, input, select, textarea, [tabindex]";
+
+function tabbableItems(card: HTMLElement): HTMLElement[] {
+  return Array.from(card.querySelectorAll<HTMLElement>(FOCUSABLE)).filter(
+    (el) =>
+      el.tabIndex >= 0 &&
+      !el.matches(":disabled") &&
+      !el.closest("[inert]") &&
+      el.getClientRects().length > 0 &&
+      getComputedStyle(el).visibility !== "hidden"
+  );
+}
+
 export default function Dialog({
   open,
   onClose,
@@ -91,6 +145,56 @@ export default function Dialog({
   role = "dialog",
 }: DialogProps) {
   const titleId = useId();
+  const backdropRef = useRef<HTMLDivElement>(null);
+  const cardRef = useRef<HTMLDivElement>(null);
+
+  // Read in render, before any autofocus inside the card moves focus.
+  const [opener, setOpener] = useState<Opener | null>(() => (open ? readOpener() : null));
+  const [prevOpen, setPrevOpen] = useState(open);
+  if (open !== prevOpen) {
+    setPrevOpen(open);
+    if (open) setOpener(readOpener());
+  }
+
+  // `opener` only changes together with `open`.
+  useLayoutEffect(() => {
+    if (!open) return;
+    const card = cardRef.current;
+    if (!card) return;
+    if (!card.contains(document.activeElement)) card.focus({ preventScroll: true });
+    return () => restoreFocus(card, opener);
+  }, [open, opener]);
+
+  // Keep Tab inside the top pop-up.
+  useEffect(() => {
+    if (!open) return;
+    const onTab = (e: KeyboardEvent) => {
+      if (e.key !== "Tab") return;
+      const card = cardRef.current;
+      const backdrops = document.querySelectorAll(".modal-backdrop");
+      if (!card || backdrops[backdrops.length - 1] !== backdropRef.current) return;
+      const items = tabbableItems(card);
+      if (items.length === 0) {
+        e.preventDefault();
+        card.focus({ preventScroll: true });
+        return;
+      }
+      const active = document.activeElement;
+      const index = items.indexOf(active as HTMLElement);
+      // On an untabbable element inside the card (a step card): the browser
+      // moves on from there, as long as an item lies that way.
+      if (index === -1 && active && active !== card && card.contains(active)) {
+        const side = e.shiftKey ? Node.DOCUMENT_POSITION_PRECEDING : Node.DOCUMENT_POSITION_FOLLOWING;
+        if (items.some((item) => active.compareDocumentPosition(item) & side)) return;
+      }
+      const target = trapTarget(items.length, index, e.shiftKey);
+      if (target === null) return;
+      e.preventDefault();
+      items[target].focus();
+    };
+    window.addEventListener("keydown", onTab);
+    return () => window.removeEventListener("keydown", onTab);
+  }, [open]);
 
   // Close on Escape (ignored while busy).
   useEffect(() => {
@@ -106,6 +210,7 @@ export default function Dialog({
 
   return createPortal(
     <div
+      ref={backdropRef}
       className={cn(
         "fixed inset-0 z-[100] modal-backdrop flex items-center justify-center p-4 dialog-backdrop-animate",
         placement === "bottom" && "modal-backdrop--bottom",
@@ -127,6 +232,8 @@ export default function Dialog({
           fades in/out as part of the ancestor's animated opacity. */}
       <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" aria-hidden="true" />
       <div
+        ref={cardRef}
+        tabIndex={-1}
         className={cn(
           "relative bg-surface border border-border-strong rounded-sheet w-full max-h-full flex flex-col shadow-2xl overflow-hidden",
           placement === "bottom" ? "sheet-card-animate" : "dialog-card-animate",

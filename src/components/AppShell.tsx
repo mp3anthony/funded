@@ -183,7 +183,7 @@ function AppShellBody({ children, isMounted }: { children: React.ReactNode; isMo
         >
           {isLoading ? (
             <div className="flex h-full w-full items-center justify-center">
-              <div className="flex flex-col items-center gap-6 animate-in fade-in duration-300">
+              <div role="status" className="flex flex-col items-center gap-6 animate-in fade-in duration-300">
                 <Logo size="large" showWordmark={true} />
                 {/* showOfflineRetry (#71 follow-up): loadData has been stuck
                     on a network failure for 30s straight despite the layered
@@ -193,13 +193,16 @@ function AppShellBody({ children, isMounted }: { children: React.ReactNode; isMo
                     a manual retry instead of spinning forever silently. */}
                 {showOfflineRetry ? (
                   <div className="flex flex-col items-center gap-3 text-center px-6">
-                    <p className="text-sm text-muted-foreground">
+                    <p className="text-sm text-muted">
                       Having trouble connecting. Check your connection and try again.
                     </p>
                     <Button onClick={retryLoadData}>Retry</Button>
                   </div>
                 ) : (
-                  <div className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                  <>
+                    <div aria-hidden="true" className="h-6 w-6 animate-spin rounded-full border-2 border-primary border-t-transparent" />
+                    <span className="sr-only">Loading</span>
+                  </>
                 )}
               </div>
             </div>
