@@ -118,8 +118,6 @@ test("R13 pop-ups sit on the shells", () => {
   assert.ok(read("components/OnboardingJoinFlow.tsx").includes("onboarding-join-form"));
   assert.ok(!existsSync(join(SRC, "components/JoinHouseholdSheet.tsx")), "join is a full-screen flow, not a sheet");
   assert.ok(read("components/EmailVerifiedModal.tsx").includes('placement="confirm"'));
-  const uc = read("components/UpdatesCard.tsx");
-  assert.ok(uc.includes("rounded-card") && uc.includes("IconCircle"));
 });
 
 test("Dialog keeps Tab inside, focuses the card and returns focus quietly", () => {

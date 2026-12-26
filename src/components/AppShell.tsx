@@ -2,11 +2,10 @@
 
 import { useEffect, useMemo, useState, Suspense } from "react";
 import { useRouter, usePathname } from "next/navigation";
-import { useApp, useCurrentUser } from "@/context/AppContext";
+import { useApp } from "@/context/AppContext";
 import BottomNav from "@/components/BottomNav";
 import Onboarding from "@/components/Onboarding";
 import EmailVerifiedModal from "@/components/EmailVerifiedModal";
-import UpdatesCard from "@/components/UpdatesCard";
 import Toast from "@/components/ui/Toast";
 import Button from "@/components/ui/Button";
 import Logo from "./Logo";
@@ -30,7 +29,6 @@ function AppShellBody({ children, isMounted }: { children: React.ReactNode; isMo
   const { isOnboarded, session, isAuthLoading, isDataLoading, showOfflineRetry, retryLoadData, pushStatus, setPushStatus } = useApp();
   const router = useRouter();
   const pathname = usePathname();
-  const currentUser = useCurrentUser();
   const [isNotificationCenterOpen, setIsNotificationCenterOpen] = useState(false);
   const [showVerifiedModal, setShowVerifiedModal] = useState(false);
   const isLoginPage = pathname === "/login";
@@ -219,7 +217,6 @@ function AppShellBody({ children, isMounted }: { children: React.ReactNode; isMo
       {!isLoading && <BottomNav />}
 
       <EmailVerifiedModal isOpen={showVerifiedModal} onClose={() => setShowVerifiedModal(false)} />
-      {!isLoading && currentUser && <UpdatesCard />}
       {/* App-wide toast (#205), sits just above the bottom nav. Always mounted
           so its aria-live region exists before the first message. */}
       <Toast />

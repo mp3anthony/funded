@@ -4,6 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { parsePatchNoteMonth, recentPatchNotes } from './patchNotesWindow.ts';
 import { patchNotes } from './patch-notes.ts';
+import { APP_VERSION } from './version.ts';
 
 const e = (version, date) => ({ version, date });
 const versions = (list) => list.map((x) => x.version);
@@ -90,4 +91,8 @@ test('real data: result is non-empty and keeps the newest entry first', () => {
   const result = recentPatchNotes(patchNotes);
   assert.ok(result.length > 0);
   assert.equal(result[0], patchNotes[0]);
+});
+
+test('guard: newest patch note matches APP_VERSION', () => {
+  assert.equal(patchNotes[0].version, APP_VERSION);
 });

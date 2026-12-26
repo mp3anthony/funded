@@ -21,7 +21,7 @@ Source file: `src/app/globals.css`, mapped to Tailwind through `@theme inline`. 
 | Page background | `--color-background` | `#f2f2ee` | `#0a0a0a` |
 | Card | `--color-surface` | `#e8e8e4` | `#111111` |
 | Raised: ghost buttons, chips, icon circles | `--color-surface-raised` | `#dcdcd8` | `#181818` |
-| Elevated: navigation, toasts, Updates card | `--color-surface-elevated` | `#d0d0cc` | `#202020` |
+| Elevated: navigation, toasts | `--color-surface-elevated` | `#d0d0cc` | `#202020` |
 | Text | `--color-foreground` | `#0f0f0f` | `#f0f0f0` |
 | Secondary text | `--color-muted` | `#444444` | `#999999` |
 | Hint text | `--color-subtle` | `#595959` | `#878787` |
@@ -73,7 +73,7 @@ Both fonts load through `next/font/google` in `src/app/layout.tsx`. Syne is for 
 
 ## Shape, spacing and layout
 - **Corner sizes:** pop-ups 28px (`rounded-sheet`), cards 16px (`rounded-card`), inputs 12px (`rounded-input`).
-- **Depth:** surface steps and 1px hairlines. Anything that floats (navigation, pop-ups, toasts, the Updates card) gets one soft shadow. No stacked shadows, and none on cards that sit in the page.
+- **Depth:** surface steps and 1px hairlines. Anything that floats (navigation, pop-ups, toasts) gets one soft shadow. No stacked shadows, and none on cards that sit in the page.
 - **Page:** side margins on a phone are 16px on Bills, Goals, Payday, Settings and sign-in, 20px on the setup screens, and 24px on Home, Updates and Getting started. Widest content is 896px on Bills, Goals and Payday, 672px on Home (896px from 1024px wide), 672px on Settings, Updates and Getting started, 512px on setup and 448px on sign-in.
 - **Breakpoints:** none on a phone. From 640px wide, the 16px page margins become 24px, except on sign-in, and the page-header, Welcome and Setup hub titles grow to 32px.
 - **Fixed bars:** the navigation floats, 66px high (`--nav-height`) and up to 480px wide. `--nav-bottom` clears the iPhone safe area. Pages and docked cards must clear `--nav-clearance`. Never hard-code these.
