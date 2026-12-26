@@ -204,7 +204,7 @@ export default function Carousel({
               <span
                 key={i}
                 className={`block h-1.5 rounded-full transition-[width,background-color] duration-(--duration-feedback) ease-(--ease-enter) motion-reduce:transition-none ${
-                  i === index ? "w-[18px] bg-primary" : "w-1.5 bg-border-strong"
+                  i === index ? "w-[18px] bg-primary-ink" : "w-1.5 bg-border-strong"
                 }`}
               />
             ))}

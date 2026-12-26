@@ -93,10 +93,8 @@ test("cn resolves radius tokens against rounded-full", () => {
 });
 
 // Square-corner ratchet: only these files may still contain rounded-[2px].
-// Slices delete entries as they restyle a file; R35 empties the list.
-const SQUARE_ALLOWLIST = new Set([
-    "components/SurplusSuggestionModal.tsx",
-]);
+// The list is empty and must stay empty (#569).
+const SQUARE_ALLOWLIST = new Set([]);
 
 test("no new square corners (rounded-[2px] ratchet)", () => {
   const offenders = walk(SRC)
@@ -106,6 +104,20 @@ test("no new square corners (rounded-[2px] ratchet)", () => {
   assert.deepEqual(added, [], `new rounded-[2px] in: ${added.join(", ")}`);
   const stale = [...SQUARE_ALLOWLIST].filter((rel) => !offenders.includes(rel));
   assert.deepEqual(stale, [], `remove from allowlist (now clean): ${stale.join(", ")}`);
+});
+
+const tsxWith = (pattern) =>
+  walk(SRC)
+    .filter((f) => f.endsWith(".tsx") && pattern.test(readFileSync(f, "utf8")))
+    .map((f) => relative(SRC, f).split("\\").join("/"));
+
+test("corners use the three sizes, not other rounded-* sizes", () => {
+  assert.deepEqual(tsxWith(/(?<![\w-])rounded-(?:[trblse]{1,2}-)?(?:(?:lg|xl|2xl|3xl|4xl)(?![\w-])|\[)/), []);
+});
+
+test("only floating things have a shadow", () => {
+  const floating = new Set(["components/BottomNav.tsx", "components/ui/Dialog.tsx", "components/ui/Toast.tsx"]);
+  assert.deepEqual(tsxWith(/(?<![\w-])shadow-/).filter((rel) => !floating.has(rel)), []);
 });
 
 test("chips and pay schedule tabs reach a 44px tap area", () => {

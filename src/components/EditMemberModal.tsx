@@ -103,7 +103,7 @@ export default function EditMemberModal({
         <form id="edit-member-form" onSubmit={handleSave} className="space-y-5 md:space-y-6 font-body">
             {/* Member Info */}
             <div className="flex items-center gap-3 pb-4 border-b border-border-strong">
-              <div className="h-10 w-10 rounded-full overflow-hidden bg-gradient-to-tr from-primary to-success flex items-center justify-center text-primary-fg font-bold text-sm shadow-sm shrink-0">
+              <div className="h-10 w-10 rounded-full overflow-hidden bg-gradient-to-tr from-primary to-success flex items-center justify-center text-primary-fg font-bold text-sm shrink-0">
                 {member.avatar_url ? (
                   <img src={member.avatar_url} alt={member.name} className="h-full w-full object-cover" />
                 ) : (

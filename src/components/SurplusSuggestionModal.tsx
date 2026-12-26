@@ -80,10 +80,10 @@ export default function SurplusSuggestionModal({
                 <button
                   key={goal.id}
                   onClick={() => onAllocate(String(goal.id), surplusAmount)}
-                  className="w-full bg-background border border-border rounded-[2px] p-3 flex items-center justify-between text-left hover:border-primary/30 transition-all active:scale-[0.99] group cursor-pointer"
+                  className="press-tint w-full rounded-card border border-border bg-background p-3 flex items-center justify-between text-left cursor-pointer"
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <div className={`p-1.5 rounded-[2px] bg-primary/15 text-primary-ink shrink-0`}>
+                    <div className="p-1.5 rounded-full bg-primary/15 text-primary-ink shrink-0">
                       <Target size={14} />
                     </div>
                     <div className="min-w-0">
@@ -95,9 +95,9 @@ export default function SurplusSuggestionModal({
                       </span>
                     </div>
                   </div>
-                  <div className="flex items-center gap-1 text-xs font-bold text-primary-ink whitespace-nowrap bg-primary/10 px-2.5 py-1 rounded-[2px] group-active:bg-primary group-active:text-primary-fg transition-all">
+                  <div className="flex items-center gap-1 text-xs font-bold text-primary-ink whitespace-nowrap bg-primary/10 px-2.5 py-1 rounded-full">
                     <span>+${formattedSurplus}</span>
-                    <ArrowRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />
+                    <ArrowRight size={12} aria-hidden="true" />
                   </div>
                 </button>
               ))}

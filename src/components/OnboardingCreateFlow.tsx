@@ -109,7 +109,7 @@ export default function OnboardingCreateFlow({ onCreate, onDone, onExit }: Onboa
             <span
               key={s}
               className={
-                i === active ? "h-1.5 w-[18px] rounded-full bg-primary" : "h-1.5 w-1.5 rounded-full bg-border-strong"
+                i === active ? "h-1.5 w-[18px] rounded-full bg-primary-ink" : "h-1.5 w-1.5 rounded-full bg-border-strong"
               }
             />
           ))}

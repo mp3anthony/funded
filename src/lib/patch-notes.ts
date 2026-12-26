@@ -28,6 +28,13 @@ export interface PatchNoteEntry {
 
 export const patchNotes: PatchNoteEntry[] = [
   {
+    version: "0.1.17",
+    date: "December 2026",
+    highlights: [
+      "Cards and pop-ups now have smoother, matching corners on newer phones, and a few shadows are gone. In the light theme, the dot showing which card or step you are on is a darker green.",
+    ],
+  },
+  {
     version: "0.1.16",
     date: "December 2026",
     highlights: [

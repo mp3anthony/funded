@@ -71,7 +71,7 @@ export default function GettingStartedClient() {
         </h1>
         <p className="text-xs sm:text-sm text-muted mt-1 font-body mb-6">{guideSubtitle}</p>
 
-        <div className="rounded-xl border border-primary/40 bg-primary/5 p-4 mb-8">
+        <div className="rounded-card border border-primary/40 bg-primary/5 p-4 mb-8">
           <h2 className="font-bold text-[15px] text-foreground mb-3">
             {installHeading}
           </h2>
@@ -126,7 +126,7 @@ export default function GettingStartedClient() {
                   ))}
                 </ul>
                 {i === 3 && (
-                  <div className="border border-border rounded-xl p-4 mt-3">
+                  <div className="border border-border rounded-card p-4 mt-3">
                     <h4 className="font-bold text-[13px] text-foreground mb-2">
                       {billVsExpenseHeading}
                     </h4>
@@ -167,7 +167,7 @@ export default function GettingStartedClient() {
           </ul>
         </section>
 
-        <div className="rounded-xl border border-accent/40 bg-accent/5 p-4 mb-8">
+        <div className="rounded-card border border-accent/40 bg-accent/5 p-4 mb-8">
           <h2 className="font-bold text-[15px] text-foreground mb-3">
             {goodToKnowHeading}
           </h2>
