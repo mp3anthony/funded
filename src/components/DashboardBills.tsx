@@ -73,7 +73,7 @@ export default function DashboardBills({ onBillClick }: { onBillClick: (bill: Bi
                     <span className="text-lg font-bold tracking-tight tabular-nums text-primary-ink">
                       {weekly}
                     </span>
-                    <span className="text-[11px] font-body text-muted">a week</span>
+                    <span className="text-xs font-body text-muted">a week</span>
                   </span>
                 </span>
               </Card>

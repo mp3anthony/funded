@@ -168,7 +168,7 @@ function MemberHeading({ member }: { member: Member }) {
     <span className="flex items-center gap-2">
       <span
         aria-hidden="true"
-        className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary bg-surface-elevated text-[11px] font-bold text-foreground"
+        className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary bg-surface-elevated text-xs font-bold leading-none text-foreground"
       >
         {member.avatar_url ? (
           <img src={member.avatar_url} alt="" className="h-full w-full object-cover" />

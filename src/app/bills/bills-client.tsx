@@ -436,12 +436,12 @@ export default function BillsClient() {
           {!filterActive && <> · Goals {moneyFmt(totals.goals)}</>}
         </p>
         {filterActive && (
-          <p className="mt-0.5 text-[11px] text-muted font-body">
+          <p className="mt-0.5 text-xs text-muted font-body">
             {totals.listedCount} of {totals.totalCount} items
           </p>
         )}
         {notCountedCount > 0 && (
-          <p className="text-[11px] text-muted font-body mt-0.5">
+          <p className="text-xs text-muted font-body mt-0.5">
             {notCountedCount} paused or finished, not counted
           </p>
         )}
@@ -466,7 +466,7 @@ export default function BillsClient() {
           </Chip>
         </div>
         {showExpensesHiddenNote && (
-          <p className="px-1 text-[11px] text-muted font-body">Expenses hidden, they have no due date</p>
+          <p className="px-1 text-xs text-muted font-body">Expenses hidden, they have no due date</p>
         )}
       </div>
 
@@ -508,10 +508,10 @@ export default function BillsClient() {
                     <span className="font-bold text-[15px] text-foreground shrink-0 group-hover:text-primary-ink transition-colors">
                       {category}
                     </span>
-                    <span className="text-[11px] font-semibold text-subtle shrink-0">
+                    <span className="text-xs font-semibold text-subtle shrink-0">
                       ({categoryItems.length})
                     </span>
-                    <span className="text-[11px] font-semibold text-muted shrink-0 tabular-nums">
+                    <span className="text-xs font-semibold text-muted shrink-0 tabular-nums">
                       {moneyFmt(categorySubtotal(categoryItems, displayFrequency, { convert: convertAmount, countsTowardTotals }))}
                     </span>
                     <span
@@ -665,7 +665,7 @@ export default function BillsClient() {
               ))}
             </div>
             {isDueDateDisabled && (
-              <p className="mt-2 text-[11px] text-muted font-body">Expenses have no due date</p>
+              <p className="mt-2 text-xs text-muted font-body">Expenses have no due date</p>
             )}
           </div>
           <div>

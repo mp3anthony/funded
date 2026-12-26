@@ -228,3 +228,19 @@ test("no long dashes in text people see (old patch notes aside)", () => {
     .map((f) => f.rel);
   assert.deepEqual(bad, []);
 });
+
+test("no text under 12px", () => {
+  const bad = files
+    .filter((f) => f.rel.endsWith(".tsx"))
+    .filter((f) => {
+      const classes = [...f.text.matchAll(/text-\[(\d*\.?\d+)px\]/g)];
+      const sizes = [...f.text.matchAll(/fontSize\s*[=:]\s*[{"']*(\d*\.?\d+)(?:px)?(?![\w.%])/g)];
+      return [...classes, ...sizes].some((m) => Number(m[1]) < 12);
+    })
+    .map((f) => f.rel);
+  assert.deepEqual(bad, []);
+});
+
+test("the unused Recent activity card is gone", () => {
+  assert.ok(!files.some((f) => f.rel === "components/RecentActivityCard.tsx"));
+});
