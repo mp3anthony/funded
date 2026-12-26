@@ -68,7 +68,7 @@ export default function AuthCallbackPage() {
 
   return (
     <div className="flex-1 w-full flex items-center justify-center p-4 min-h-screen bg-background">
-      <div className="w-full max-w-md bg-surface border border-border rounded-3xl p-6 sm:p-8 shadow-2xl text-center">
+      <div className="w-full max-w-md bg-surface border border-border rounded-card p-6 sm:p-8 text-center">
         <div className="flex justify-center mb-6">
           <Logo size="large" showWordmark={true} />
         </div>

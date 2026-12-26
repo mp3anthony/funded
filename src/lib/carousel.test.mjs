@@ -44,7 +44,7 @@ test("Carousel has no hover styles and no setInterval", () => {
 test("Carousel dots are display-only and the track leaves room for focus rings", () => {
   const src = read("components/ui/Carousel.tsx");
   assert.ok(!src.includes("Go to slide"));
-  assert.ok(src.includes('aria-hidden="true"'));
+  assert.match(src, /<div aria-hidden="true" className="order-1[^"]*">\s*\{slides\.map/);
   assert.match(src, /(?<![\w-])-m-1(?![\w.-])/);
   assert.match(src, /(?<![\w-])p-1(?![\w.-])/);
 });

@@ -244,3 +244,23 @@ test("no text under 12px", () => {
 test("the unused Recent activity card is gone", () => {
   assert.ok(!files.some((f) => f.rel === "components/RecentActivityCard.tsx"));
 });
+
+test("cards and pop-ups use Apple-style corners where supported", () => {
+  const start = globals.indexOf("@supports (corner-shape");
+  assert.ok(start >= 0, "missing @supports (corner-shape block");
+  const supported = globals.slice(start);
+  assert.match(supported, /\.rounded-card \{/);
+  assert.match(supported, /\.rounded-sheet \{/);
+});
+
+test("the current position dot uses ink, not lime", () => {
+  for (const rel of [
+    "components/ui/Carousel.tsx",
+    "components/ui/StepFlow.tsx",
+    "components/OnboardingCreateFlow.tsx",
+  ]) {
+    const { text } = files.find((f) => f.rel === rel);
+    assert.ok(!text.includes('rounded-full bg-primary"'), rel);
+    assert.ok(!text.includes('w-[18px] bg-primary"'), rel);
+  }
+});

@@ -43,13 +43,15 @@ export default function FinishSetupCard() {
         </IconCircle>
       </div>
       <ul className="border-t border-border">
-        {missing.map((item) => {
+        {missing.map((item, index) => {
           const { label, Icon } = ROWS[item];
           return (
-            <li key={item} className="border-b border-border last:border-b-0 [&:last-child>a]:rounded-b-[15px]">
+            <li key={item} className="border-b border-border last:border-b-0">
               <Link
                 href={finishSetupHref(item)}
-                className="flex min-h-[44px] items-center gap-3 px-4 py-2 text-sm font-semibold text-foreground press-tint touch-manipulation"
+                className={`flex min-h-[44px] items-center gap-3 px-4 py-2 text-sm font-semibold text-foreground press-tint touch-manipulation${
+                  index === missing.length - 1 ? " rounded-b-card-inner" : ""
+                }`}
               >
                 <Icon size={18} className="text-primary-ink shrink-0" />
                 <span className="flex-1 min-w-0">{label}</span>

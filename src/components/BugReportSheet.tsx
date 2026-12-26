@@ -428,7 +428,7 @@ export default function BugReportSheet({ isOpen, onClose, session }: BugReportSh
                 type="button"
                 onClick={removeScreenshot}
                 aria-label="Remove screenshot"
-                className="press absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-destructive-fg shadow-md before:absolute before:-inset-2.5 before:content-['']"
+                className="press absolute -right-2 -top-2 flex h-6 w-6 items-center justify-center rounded-full bg-destructive text-destructive-fg before:absolute before:-inset-2.5 before:content-['']"
               >
                 <X size={14} />
               </button>

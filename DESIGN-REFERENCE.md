@@ -73,6 +73,8 @@ Both fonts load through `next/font/google` in `src/app/layout.tsx`. Syne is for 
 
 ## Shape, spacing and layout
 - **Corner sizes:** pop-ups 28px (`rounded-sheet`), cards 16px (`rounded-card`), inputs 12px (`rounded-input`).
+- **Corner shape:** cards and pop-ups use Apple-style corners where the browser supports them, plain corners elsewhere. Inputs, pills and circles stay plain.
+- **Small shapes allowed:** tick box 6px, row outlines and divider lines 4px, tab underline (rounded top).
 - **Depth:** surface steps and 1px hairlines. Anything that floats (navigation, pop-ups, toasts) gets one soft shadow. No stacked shadows, and none on cards that sit in the page.
 - **Page:** side margins on a phone are 16px on Bills, Goals, Payday, Settings and sign-in, 20px on the setup screens, and 24px on Home, Updates and Getting started. Widest content is 896px on Bills, Goals and Payday, 672px on Home (896px from 1024px wide), 672px on Settings, Updates and Getting started, 512px on setup and 448px on sign-in.
 - **Breakpoints:** none on a phone. From 640px wide, the 16px page margins become 24px, except on sign-in, and the page-header, Welcome and Setup hub titles grow to 32px.

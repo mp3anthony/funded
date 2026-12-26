@@ -131,7 +131,7 @@ export default function AvatarUpload({
     <>
     <div className="flex flex-col sm:flex-row items-center gap-5 p-4 bg-surface border border-border rounded-card">
       {/* Avatar Display wrapper */}
-      <div className="relative h-20 w-20 rounded-full overflow-hidden bg-surface-raised border border-border shrink-0 shadow-inner">
+      <div className="relative h-20 w-20 rounded-full overflow-hidden bg-surface-raised border border-border shrink-0">
         {activeAvatar ? (
           <img
             src={activeAvatar}

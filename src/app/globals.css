@@ -661,3 +661,26 @@ body.modal-open main {
     animation: none !important;
   }
 }
+
+/* ── Apple-style corners (#569) ───────────────────────────────
+   Unlayered and last, so it beats the rounded-* utilities. Browsers without
+   corner-shape keep the plain corners. */
+.rounded-b-card-inner {
+  border-bottom-left-radius: calc(var(--radius-card) - 1px);
+  border-bottom-right-radius: calc(var(--radius-card) - 1px);
+}
+@supports (corner-shape: superellipse(1.4)) {
+  .rounded-card {
+    border-radius: calc(var(--radius-card) * 1.25);
+    corner-shape: superellipse(1.4);
+  }
+  .rounded-sheet {
+    border-radius: calc(var(--radius-sheet) * 1.25);
+    corner-shape: superellipse(1.4);
+  }
+  .rounded-b-card-inner {
+    border-bottom-left-radius: calc((var(--radius-card) - 1px) * 1.25);
+    border-bottom-right-radius: calc((var(--radius-card) - 1px) * 1.25);
+    corner-shape: superellipse(1.4);
+  }
+}
