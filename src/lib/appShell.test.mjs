@@ -60,9 +60,16 @@ test("no hard-coded 5rem nav offsets", () => {
 });
 
 test("docked surfaces clear the nav through the token", () => {
-  for (const rel of ["components/ui/Toast.tsx", "components/UpdatesCard.tsx", "components/AppShell.tsx"]) {
+  for (const rel of ["components/ui/Toast.tsx", "components/AppShell.tsx"]) {
     assert.ok(read(rel).includes("--nav-clearance"), `${rel} missing --nav-clearance`);
   }
+});
+
+test("the Updates card is gone", () => {
+  assert.ok(!existsSync(join(SRC, "components/UpdatesCard.tsx")));
+  assert.ok(!existsSync(join(SRC, "lib/updatesCard.ts")));
+  const bad = all.filter((f) => /UpdatesCard|updatesCard|funded_last_seen_patch_notes_version/.test(f.text)).map((f) => f.rel);
+  assert.deepEqual(bad, []);
 });
 
 test("the avatar menu is gone", () => {

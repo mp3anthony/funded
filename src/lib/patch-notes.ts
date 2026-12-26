@@ -13,9 +13,8 @@
  * "cleaned up something behind the scenes — no visible change") rather than
  * being skipped.
  *
- * List newest first. `version` must match `APP_VERSION` in
- * `src/lib/version.ts` for the entry to be treated as "new" by the
- * Updates card.
+ * List newest first. The first entry's `version` must match `APP_VERSION` in
+ * `src/lib/version.ts` (guarded by patchNotesWindow.test.mjs).
  */
 
 export interface PatchNoteEntry {
@@ -28,6 +27,13 @@ export interface PatchNoteEntry {
 }
 
 export const patchNotes: PatchNoteEntry[] = [
+  {
+    version: "0.1.15",
+    date: "December 2026",
+    highlights: [
+      "The Updates card no longer appears when you open the app. To see what's new, go to Settings and tap Updates.",
+    ],
+  },
   {
     version: "0.1.14",
     date: "December 2026",

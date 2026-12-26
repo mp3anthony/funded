@@ -16,8 +16,7 @@ const visibleNotes = recentPatchNotes(patchNotes);
 
 /**
  * Hidden in-app "Updates" page (Slice 14, #113; renamed from "What's new" in #311). Not in BottomNav —
- * reachable via the link at the bottom of Settings, and via the first-open
- * Updates card's "See updates" link (UpdatesCard.tsx).
+ * reachable only from the Updates row in Settings.
  *
  * Two tabs (#152): "Patch Notes" (default) and "Known Issues". Known Issues is
  * fetched on mount from the cached `/api/known-issues` route (the service

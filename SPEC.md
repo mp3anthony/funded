@@ -237,7 +237,7 @@ Reminders reach each member at their notify hour in the household timezone, with
 
 ### Slice 14: Patch notes page (Issue #113)
 
-The page is "Updates" (route stays `/patch-notes`). Patch notes, the Updates card (which replaced the first-open popup) and the newest-month display window: `docs/conventions.md` (Patch notes). Missing or empty entries degrade quietly.
+The page is "Updates" (route stays `/patch-notes`). Patch notes and the newest-month display window: `docs/conventions.md` (Patch notes). No patch-note card or pop-up appears on app open; the page is reached from Settings (#578). Missing or empty entries degrade quietly.
 
 **Known Issues tab (#152):**
 - Lists open GitHub issues carrying the `known-issue` label (label only, no other filter). Claude applies the label.

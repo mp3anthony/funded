@@ -2,12 +2,6 @@
 
 Toasts, patch notes, issue reports and other surfaces that tell people what changed.
 
-**Updates card**:
-Replaced the old What's new popup.
-A compact card pinned above the bottom navigation, shown once on the first open of a new version: version and date, the newest entry's first 2 bullets, "+N more" when there are extras, and a "See updates" link. It does not block the app.
-It stays until the person taps X or the link, with no auto-dismiss and nothing left behind. Toasts overlay it. Its title and link text use the page's new name (#311).
-_Avoid_: Popup, modal, banner, update dialog, What's new popup
-
 **Tip strip**:
 A slim pill at the top of the Dashboard showing one tip at a time from `src/lib/dashboard-tips.ts`, fading to the next every 6 seconds (instant with Reduce Motion, paused while the app is in the background).
 The X hides it until the app is next opened (kept for this session only); it replaces the old scrolling tips ticker that sat above the bottom navigation.
@@ -22,6 +16,7 @@ _Avoid_: Checklist, setup wizard, onboarding (the first-run flow)
 **Updates page**:
 The page with two tabs: Patch notes, listing what changed in each version newest first (showing only the newest month's entries) in plain user-facing language, and Known issues.
 Named Updates (formerly the Patch notes page / What's new) because it also lists known issues, which are not "new". Reached from Settings as "Updates". Its tabs keep their names. The route stays `/patch-notes`.
+Nothing announces a new version on app open; the Updates card was removed in #578.
 Old patch-note entries that say "What's new" stay as history.
 _Avoid_: What's new, Patch notes page, changelog, release notes, version history
 
