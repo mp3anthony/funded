@@ -63,7 +63,7 @@ export default function ExpenseCard({
               assignee, so a single chip would misrepresent it. */}
           {!isPercentageSplit && assignee && (
             <div
-              className="shrink-0 flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-surface-elevated text-[11px] font-bold text-foreground border border-primary"
+              className="shrink-0 flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-surface-elevated text-xs font-bold leading-none text-foreground border border-primary"
               aria-hidden="true"
             >
               {assignee.avatar_url ? (
@@ -84,7 +84,7 @@ export default function ExpenseCard({
                 return (
                   <div
                     key={s.id}
-                    className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-surface-elevated text-[11px] font-bold text-foreground border border-primary"
+                    className="flex h-8 w-8 items-center justify-center overflow-hidden rounded-full bg-surface-elevated text-xs font-bold leading-none text-foreground border border-primary"
                     style={i > 0 ? { marginLeft: "-8px" } : undefined}
                   >
                     {member?.avatar_url ? (
@@ -106,7 +106,7 @@ export default function ExpenseCard({
             </span>
             <span className="flex items-center gap-1.5 mt-0.5">
               <RowPill label="Expense" variant="accent" />
-              <span className="text-[10px] uppercase font-medium tracking-wider text-muted truncate">
+              <span className="min-w-0 text-xs font-medium text-muted truncate">
                 {isPercentageSplit && splitSummary ? splitSummary : (expense.category || "Other")}
               </span>
             </span>

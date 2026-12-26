@@ -75,7 +75,7 @@ export default function GoalRow({
           <span className="text-[13px] tabular-nums text-muted">
             {moneyFmt(displayCurrentAmount)} of {moneyFmt(fund.targetAmount)}
           </span>
-          <span className={`mt-0.5 flex items-center gap-1 text-[11px] font-medium ${PACE_TONE[pace.kind]}`}>
+          <span className={`mt-0.5 flex items-center gap-1 text-xs font-medium ${PACE_TONE[pace.kind]}`}>
             {pace.text}
           </span>
         </span>

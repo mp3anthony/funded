@@ -142,18 +142,18 @@ export default function RemoveMemberModal({
               <h4 className="text-xs font-bold text-muted uppercase tracking-wider">
                 Affected financial items
               </h4>
-              <div className="grid grid-cols-3 gap-4">
-                <div className="p-3 rounded-card bg-foreground/5 text-center">
+              <div className="grid grid-cols-3 gap-2">
+                <div className="p-2 rounded-card bg-foreground/5 text-center">
                   <span className="block text-2xl font-bold text-foreground">{billsCount}</span>
-                  <span className="text-[9px] text-muted uppercase tracking-wider">Bill splits</span>
+                  <span className="block text-xs leading-tight text-muted">Bill splits</span>
                 </div>
-                <div className="p-3 rounded-card bg-foreground/5 text-center">
+                <div className="p-2 rounded-card bg-foreground/5 text-center">
                   <span className="block text-2xl font-bold text-foreground">{goalsCount}</span>
-                  <span className="text-[9px] text-muted uppercase tracking-wider">Goals owned</span>
+                  <span className="block text-xs leading-tight text-muted">Goals owned</span>
                 </div>
-                <div className="p-3 rounded-card bg-foreground/5 text-center">
+                <div className="p-2 rounded-card bg-foreground/5 text-center">
                   <span className="block text-2xl font-bold text-foreground">{schedulesCount}</span>
-                  <span className="text-[9px] text-muted uppercase tracking-wider">Pay schedules</span>
+                  <span className="block text-xs leading-tight text-muted">Pay schedules</span>
                 </div>
               </div>
             </div>

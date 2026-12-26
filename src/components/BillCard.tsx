@@ -122,7 +122,7 @@ export default function BillCard({
             {assignee && (
               <span
                 aria-hidden="true"
-                className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary bg-surface-elevated text-[11px] font-bold text-foreground"
+                className="flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border border-primary bg-surface-elevated text-xs font-bold leading-none text-foreground"
               >
                 {assignee.avatar_url ? (
                   <img src={assignee.avatar_url} alt="" className="h-full w-full object-cover" />
@@ -134,9 +134,9 @@ export default function BillCard({
 
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate font-body text-[15px] font-semibold text-foreground">{bill.name}</span>
-              <span className="mt-0.5 flex items-center gap-1.5">
+              <span className="mt-0.5 flex flex-wrap items-center gap-1.5 gap-y-0.5">
                 {isAutoPay && <RowPill label="Auto-Pay" variant="primary" />}
-                <span className={`text-[11px] font-medium ${TONE_CLASS[countdown.tone]}`}>{countdown.text}</span>
+                <span className={`text-xs font-medium ${TONE_CLASS[countdown.tone]}`}>{countdown.text}</span>
               </span>
             </span>
 
@@ -172,7 +172,7 @@ export default function BillCard({
             type="button"
             onClick={() => onOpen("dueDate")}
             aria-label={`Add due date for ${bill.name}`}
-            className={`-mt-1 mb-1 min-h-11 text-left text-[11px] font-bold text-accent-ink cursor-pointer ${
+            className={`-mt-1 mb-1 min-h-11 text-left text-xs font-bold text-accent-ink cursor-pointer ${
               assignee ? "pl-11" : ""
             }`}
           >

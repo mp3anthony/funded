@@ -28,7 +28,7 @@ export default function HeaderActions({ showAvatar = true }: { showAvatar?: bool
           >
             <Bell size={18} fill="currentColor" aria-hidden="true" />
           </IconCircle>
-          <span aria-hidden="true" className="pointer-events-none absolute right-0 top-0 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-primary px-1 text-[9px] font-bold leading-none text-primary-fg">
+          <span aria-hidden="true" className="pointer-events-none absolute right-0 top-0 flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1 text-xs font-bold leading-none text-primary-fg">
             {unread > 99 ? "99+" : unread}
           </span>
         </span>

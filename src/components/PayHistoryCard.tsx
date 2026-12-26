@@ -120,21 +120,21 @@ export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, 
         )}
 
         {/* Date & Status / automation-rule allocation row */}
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-1.5 text-[11px] text-muted uppercase tracking-wider">
+        <div className="flex flex-wrap items-center justify-between gap-2 gap-y-1">
+          <div className="flex items-center gap-1.5 text-xs text-muted uppercase tracking-wider">
             <Calendar size={12} className="shrink-0" />
             <span>{formattedDate}</span>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-3">
             {isPending && (
-              <span className="text-[10px] text-accent-ink uppercase font-bold tracking-wider">
+              <span className="text-xs text-accent-ink uppercase font-bold tracking-wider">
                 Pending
               </span>
             )}
 
             {history.rule_id && rule && (
-              <span className="flex items-center gap-1 text-[10px] text-primary-ink uppercase font-bold tracking-wider shrink-0">
+              <span className="flex items-center gap-1 text-xs text-primary-ink uppercase font-bold tracking-wider">
                 <Sparkles size={10} className="shrink-0 text-primary-ink" />
                 +${allocationAmount.toFixed(2)} to {allocationTargetName}
               </span>
@@ -181,7 +181,7 @@ export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, 
 /** Small tag on a bonus payment row (F13, #477). */
 function BonusTag() {
   return (
-    <span className="shrink-0 rounded-full border border-primary/40 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-primary-ink">
+    <span className="shrink-0 rounded-full border border-primary/40 px-2 py-0.5 text-xs font-bold leading-none uppercase tracking-wider text-primary-ink">
       Bonus
     </span>
   );

@@ -68,7 +68,7 @@ export default function BottomNav() {
                 aria-hidden="true"
               />
               <span
-                className={`text-[11px] transition-colors ${
+                className={`text-xs transition-colors ${
                   isActive ? "font-bold text-foreground" : "font-semibold text-muted"
                 }`}
               >

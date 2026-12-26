@@ -59,7 +59,7 @@ function RolePill({ label, tone = "neutral" }: { label: string; tone?: "neutral"
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-semibold",
+        "inline-flex items-center rounded-full border px-2 py-0.5 text-xs font-semibold leading-none",
         tone === "primary" && "border-primary/30 bg-primary/10 text-primary-ink",
         tone === "accent" && "border-accent/30 bg-accent/10 text-accent-ink",
         tone === "neutral" && "border-border bg-surface-elevated text-muted"
@@ -76,7 +76,7 @@ function AvatarCircle({ url, name, initials, size }: { url?: string | null; name
     <span
       className={cn(
         "shrink-0 overflow-hidden rounded-full flex items-center justify-center font-bold bg-surface-elevated text-muted",
-        size === "lg" ? "h-14 w-14 text-lg" : "h-9 w-9 text-[11px]"
+        size === "lg" ? "h-14 w-14 text-lg" : "h-9 w-9 text-xs leading-none"
       )}
     >
       {url ? <img src={url} alt={name} className="h-full w-full object-cover" /> : initials}
@@ -431,7 +431,7 @@ export default function SettingsClient() {
         Delete my account
       </Card>
 
-      <div className="pt-8 pb-2 text-center text-[10px] text-subtle">© 2026 HazardousSchematics.com</div>
+      <div className="pt-8 pb-2 text-center text-xs text-subtle">© 2026 HazardousSchematics.com</div>
 
       {/* ══════════════ Dialogs & sheets ══════════════ */}
 
@@ -541,7 +541,7 @@ export default function SettingsClient() {
                 <span className="text-2xl font-bold text-primary-ink tracking-[0.3em]">{joinCode}</span>
               </div>
               {codeExpiresAt && (
-                <div className="text-[11px] uppercase tracking-wider text-subtle">
+                <div className="text-xs uppercase tracking-wider text-subtle">
                   Expires {new Date(codeExpiresAt).toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })}
                 </div>
               )}

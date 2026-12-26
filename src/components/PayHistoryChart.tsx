@@ -28,7 +28,7 @@ interface PayHistoryChartProps {
 
 const W = 320;
 const H = 168;
-const PAD = { left: 40, right: 14, top: 10, bottom: 26 };
+const PAD = { left: 46, right: 14, top: 10, bottom: 26 };
 
 /**
  * Pay per cycle, one line per ticked member, each with its own colour and point
@@ -73,9 +73,9 @@ export default function PayHistoryChart({ series, colours, shapes, names, start,
           />
           <text
             x={PAD.left - 6}
-            y={y(t) + 3.5}
+            y={y(t) + 4.5}
             textAnchor="end"
-            fontSize={10}
+            fontSize={13}
             fill="var(--color-subtle)"
             style={{ fontVariantNumeric: "tabular-nums" }}
           >
@@ -85,10 +85,10 @@ export default function PayHistoryChart({ series, colours, shapes, names, start,
       ))}
 
       {/* x axis ends */}
-      <text x={PAD.left} y={H - 8} textAnchor="start" fontSize={10} fill="var(--color-subtle)">
+      <text x={PAD.left} y={H - 8} textAnchor="start" fontSize={13} fill="var(--color-subtle)">
         {shortDate(domainDate(domain.minDay))}
       </text>
-      <text x={W - PAD.right} y={H - 8} textAnchor="end" fontSize={10} fill="var(--color-subtle)">
+      <text x={W - PAD.right} y={H - 8} textAnchor="end" fontSize={13} fill="var(--color-subtle)">
         {shortDate(domainDate(domain.maxDay))}
       </text>
 

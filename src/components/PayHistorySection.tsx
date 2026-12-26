@@ -298,7 +298,7 @@ export default function PayHistorySection({ todayYmd, onConfirmPending }: PayHis
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <dt className="text-[10px] font-bold uppercase tracking-wider text-muted">{label}</dt>
+      <dt className="text-xs font-bold uppercase tracking-wider text-muted">{label}</dt>
       <dd className="mt-0.5 text-sm font-bold text-foreground tabular-nums">{value}</dd>
     </div>
   );

@@ -68,7 +68,7 @@ export default function PushStatusDialog({
   const body = (
     <div className="flex flex-col gap-4">
       <p className="text-sm text-muted leading-relaxed">{statusMessage(status)}</p>
-      <p className="text-[11px] text-subtle leading-relaxed">
+      <p className="text-xs text-subtle leading-relaxed">
         This only affects push alerts on this device. In-app reminders and the notification centre
         keep working either way.
       </p>

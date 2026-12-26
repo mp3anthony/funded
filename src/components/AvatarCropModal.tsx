@@ -402,7 +402,7 @@ export default function AvatarCropModal({
             >
               <ZoomOut size={18} />
             </IconCircle>
-            <p className="text-[10px] text-muted font-body text-center flex-1">
+            <p className="text-xs text-muted font-body text-center flex-1">
               Drag to reposition, pinch or scroll to zoom.
             </p>
             <IconCircle

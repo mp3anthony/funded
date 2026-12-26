@@ -260,9 +260,9 @@ export default function FundsClient() {
             <span className="shrink-0 text-[15px] font-bold text-foreground transition-colors group-hover:text-primary-ink">
               {title}
             </span>
-            <span className="shrink-0 text-[11px] font-semibold text-subtle">({count})</span>
+            <span className="shrink-0 text-xs font-semibold text-subtle">({count})</span>
             {subtotal && (
-              <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted">{subtotal}</span>
+              <span className="shrink-0 text-xs font-semibold tabular-nums text-muted">{subtotal}</span>
             )}
             <span
               className="h-0.5 flex-1 rounded-sm"

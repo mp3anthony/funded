@@ -189,12 +189,12 @@ export default function AvatarUpload({
 
         {/* Hints and Error messages */}
         <div className="space-y-1">
-          <p className="text-[10px] text-muted">
+          <p className="text-xs text-muted">
             Allowed formats: JPEG, PNG, WebP. Photos are automatically cropped
             and resized.
           </p>
           {error && (
-            <p className="text-[10px] text-destructive-ink font-semibold uppercase tracking-wider">
+            <p className="text-xs text-destructive-ink font-semibold">
               {error}
             </p>
           )}

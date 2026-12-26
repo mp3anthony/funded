@@ -218,11 +218,11 @@ export default function NotificationCenter({ isOpen, onClose, pushStatus, onPush
                               {!notif.is_read && <Circle size={8} fill="currentColor" className="text-primary-ink" />}
                             </span>
                             <span className="block text-sm text-muted">{notif.message}</span>
-                            <span className="block text-[10px] uppercase tracking-wider text-muted">
+                            <span className="block text-xs uppercase tracking-wider text-muted">
                               {new Date(notif.created_at).toLocaleDateString()}
                             </span>
                             {isTappable && (
-                              <span className="mt-0.5 flex items-center gap-1 text-[9px] font-semibold uppercase tracking-widest text-muted">
+                              <span className="mt-0.5 flex items-center gap-1 text-xs font-semibold uppercase tracking-widest text-muted">
                                 Tap for more
                                 <span aria-hidden="true">›</span>
                               </span>

@@ -70,7 +70,7 @@ export default function SurplusSuggestionModal({
 
           {/* Allocations Options list */}
           <div className="space-y-3">
-            <span className="text-[10px] font-bold text-subtle uppercase tracking-wider block">
+            <span className="text-xs font-bold text-subtle uppercase tracking-wider block">
               Add surplus to a goal:
             </span>
 
@@ -90,7 +90,7 @@ export default function SurplusSuggestionModal({
                       <span className="text-xs font-bold text-foreground block truncate">
                         {goal.name}
                       </span>
-                      <span className="text-[10px] text-muted block">
+                      <span className="text-xs text-muted block">
                         Progress: {goal.progress.toFixed(0)}%
                       </span>
                     </div>

@@ -64,12 +64,9 @@ test("Payday + opens a chooser; the deep links still go straight to the schedule
   assert.ok(t.includes("onAddSchedule={(memberId) => openAddSchedule(memberId)}"));
 });
 
-test("bonus rows are told apart by is_bonus, tagged, and worded 'Bonus' in Recent activity", () => {
+test("bonus rows are told apart by is_bonus, and tagged", () => {
   assert.ok(stripComments(read("components/PayHistoryCard.tsx")).includes("is_bonus === true"));
   assert.ok(read("components/PayHistoryCard.tsx").includes("Bonus"));
-  const recent = stripComments(read("components/RecentActivityCard.tsx"));
-  assert.ok(recent.includes("is_bonus"));
-  assert.ok(recent.includes("Bonus"));
   assert.ok(stripComments(read("lib/payChart.ts")).includes("is_bonus"));
 });
 

@@ -100,6 +100,7 @@ General pieces live in `src/components/ui/`: reuse one before making a new one. 
 |---|---|---|---|
 | Buttons fit their content | Detail pop-ups: one full-width main button, then the others at equal width in one row. Single-question pop-ups: full-width buttons, stacked. Confirm boxes: two equal buttons side by side, unless the longer label needs more room | Easier to reach with a thumb | 2026-12-24 |
 | People can zoom the page | Zoom is switched off | It should behave like a phone app, with no accidental zooming | 2026-12-26 |
+| Spacing steps 4, 8, 16, 24, 32, 48px | 12px and 20px are also allowed | About 170 places already use them, and small phone screens need the in-between steps | 2026-12-26 |
 
 ## Rejected, don't bring back
 - Monospace numbers: replaced by Instrument Sans in the redesign (#388).
@@ -108,7 +109,7 @@ General pieces live in `src/components/ui/`: reuse one before making a new one. 
 
 ## Checks and related docs
 - **Checks:** run by `npm test`.
-  - `src/lib/designTokens.test.mjs`: no monospace, Syne only on the titles above, coloured text uses ink, no lime on hover or focus, corner and motion tokens exist, text and data colours meet contrast in both themes, the two light blocks match, `color-scheme` is set, no `secondary` or raw palette colours or `dark:` classes, focus rings and progress bars use ink.
+  - `src/lib/designTokens.test.mjs`: no monospace, no text under 12px, Syne only on the titles above, coloured text uses ink, no lime on hover or focus, corner and motion tokens exist, text and data colours meet contrast in both themes, the two light blocks match, `color-scheme` is set, no `secondary` or raw palette colours or `dark:` classes, focus rings and progress bars use ink.
   - `src/lib/coreControls.test.mjs`: shared controls keep their shape, size and press effect, no hover styles in `ui/`, the text colour on red, no new square corners.
 - **Related:** words in `docs/context/`, build rules in `docs/conventions.md`, decisions in `docs/adr/`, lessons in `docs/lessons.md`, hard limits in `SPEC.md` Part A.
 - **Fix list:** #569

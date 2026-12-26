@@ -108,7 +108,7 @@ export default function GettingStartedClient() {
           <ol className="flex flex-col gap-6">
             {missions.map((m, i) => (
               <li key={i}>
-                <p className="text-[11px] uppercase tracking-wider text-subtle">
+                <p className="text-xs uppercase tracking-wider text-subtle">
                   Mission {i + 1} · Optional
                 </p>
                 <h3 className="font-bold text-[15px] text-foreground mt-1 mb-2">
@@ -156,7 +156,7 @@ export default function GettingStartedClient() {
           <ul className="flex flex-col gap-3 pl-1">
             {pageGuide.map((p) => (
               <li key={p.name} className="flex flex-col gap-0.5">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-foreground">
+                <span className="text-xs font-semibold uppercase tracking-wider text-foreground">
                   {p.name}
                 </span>
                 <span className="text-[13px] font-body text-foreground/85 leading-relaxed">

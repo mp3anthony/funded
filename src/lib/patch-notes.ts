@@ -28,6 +28,13 @@ export interface PatchNoteEntry {
 
 export const patchNotes: PatchNoteEntry[] = [
   {
+    version: "0.1.16",
+    date: "December 2026",
+    highlights: [
+      "The smallest text in the app is now bigger and easier to read, including row tags, the number on the bell and the pay history chart. Some rows may wrap onto two lines.",
+    ],
+  },
+  {
     version: "0.1.15",
     date: "December 2026",
     highlights: [

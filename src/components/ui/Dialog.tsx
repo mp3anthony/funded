@@ -365,7 +365,7 @@ export function DialogSection({
         {label}
       </span>
       {count != null && (
-        <span className="text-[11px] font-semibold text-subtle shrink-0">
+        <span className="text-xs font-semibold text-subtle shrink-0">
           {count}
         </span>
       )}
