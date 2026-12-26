@@ -108,14 +108,14 @@ export function amountLabel(n: number): string {
 /** Summary value for the Threshold row. */
 export function thresholdLabel(str: string): string {
   const n = parseThreshold(str);
-  if (n === null) return "—";
+  if (n === null) return "Not set";
   return n === 0 ? "Every pay" : `Over ${amountLabel(n)}`;
 }
 
 /** Summary value for the Amount row. */
 export function ruleAmountLabel(type: AmountType, str: string): string {
   const n = parseRuleAmount(type, str);
-  if (n === null) return "—";
+  if (n === null) return "Not set";
   return type === "percentage" ? `${n}%` : amountLabel(n);
 }
 
@@ -194,7 +194,7 @@ export function ruleUpdate(v: AddRuleValues, rule: RuleLike, contributionTargetI
 export function ruleRowText(rule: RuleLike, memberName: string | null): { label: string; value: string } {
   const type: AmountType = rule.amount_type === "percentage" ? "percentage" : "fixed";
   const amount = parseRuleAmount(type, String(rule.amount_to_add));
-  const what = amount === null ? "—" : type === "percentage" ? `${amount}% of the extra` : Number.isInteger(amount) ? `$${amount}` : amountLabel(amount);
+  const what = amount === null ? "Not set" : type === "percentage" ? `${amount}% of the extra` : Number.isInteger(amount) ? `$${amount}` : amountLabel(amount);
   const value = thresholdLabel(String(rule.threshold_amount)) + (rule.is_active ? "" : " · Off");
   return { label: memberName ? `${memberName} · ${what}` : what, value };
 }

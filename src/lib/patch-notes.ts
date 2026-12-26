@@ -29,6 +29,16 @@ export interface PatchNoteEntry {
 
 export const patchNotes: PatchNoteEntry[] = [
   {
+    version: "0.1.14",
+    date: "December 2026",
+    highlights: [
+      "Red buttons now say what they will do, such as Delete bill or Leave household, and keep saying it if something goes wrong.",
+      "There are now Funded screens for when a page can't be found or fails to load, and saving your category order tells you if it didn't work.",
+      "Some empty screens now tell you what to do next, long headings wrap instead of being cut off, and Bills search has one clear button.",
+      "Wording is tidier: sentence case on buttons, titles and reminders, and Not set where a value is missing.",
+    ],
+  },
+  {
     version: "0.1.13",
     date: "December 2026",
     highlights: [

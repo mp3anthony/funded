@@ -144,10 +144,10 @@ export function amountLabel(n: number): string {
   return `$${n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
 }
 
-/** Summary value for the Amount row: "$40.00 a week" for expenses, "—" when not valid yet. */
+/** Summary value for the Amount row: "$40.00 a week" for expenses, "Not set" when not valid yet. */
 export function amountSummary(type: ItemType, str: string): string {
   const n = parseAmount(str);
-  if (n === null) return "—";
+  if (n === null) return "Not set";
   return type === "expense" ? `${amountLabel(n)} a week` : amountLabel(n);
 }
 
@@ -298,13 +298,13 @@ export function splitValid(v: AddFlowValues, ctx: SplitContext): boolean {
   return expensePercentValid(ctx.memberIds, v.percentages);
 }
 
-/** The Split row on the summary. "—" when there is nobody to put it on. */
+/** The Split row on the summary. "Not set" when there is nobody to put it on. */
 export function splitSummary(
   v: AddFlowValues,
   ctx: SplitContext,
   assigneeName: string
 ): { label: string; invalid: boolean } {
-  const allOn = ctx.memberIds.length > 0 && assigneeName ? `All on ${assigneeName}` : "—";
+  const allOn = ctx.memberIds.length > 0 && assigneeName ? `All on ${assigneeName}` : "Not set";
   if (v.type === "bill") {
     if (ctx.isJointFund && v.billSplitMode === "joint") return { label: "Joint Fund", invalid: false };
     if (!splitValid(v, ctx)) return { label: "Doesn't add up", invalid: true };
@@ -609,11 +609,11 @@ export function splitBreakdownLabel(
   const used = rows.filter((r) => (r.amount ?? r.percentage ?? 0) > 0);
   if (rows.length === 0) {
     if (opts.isJointFund) return "Joint Fund";
-    return opts.assigneeName ? `All on ${opts.assigneeName}` : "—";
+    return opts.assigneeName ? `All on ${opts.assigneeName}` : "Not set";
   }
   if (used.length <= 1) {
     const only = used[0] ? nameOf(used[0].member_id) : opts.assigneeName;
-    return only ? `All on ${only}` : "—";
+    return only ? `All on ${only}` : "Not set";
   }
   if (used.length === 2) {
     return used

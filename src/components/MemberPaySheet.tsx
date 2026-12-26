@@ -124,7 +124,7 @@ export default function MemberPaySheet({
             {canAdd && (
               <Row divider tall chevron label="Add pay schedule" onClick={() => onAddSchedule(String(member.id))} />
             )}
-            {schedules.length === 0 && !canAdd && <p className="py-2.5 text-sm text-muted">No pay set up yet.</p>}
+            {schedules.length === 0 && !canAdd && <p className="py-2.5 text-sm text-muted">No pay set up yet. Only they, or the owner, can add it.</p>}
           </section>
 
           {isJointFund && (

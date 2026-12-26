@@ -27,7 +27,7 @@ export async function loadCategoryOrder(
   remap: Record<string, string>,
   validCategories: string[]
 ): Promise<string[]> {
-  const { data } = await supabase
+  const { data, error } = await supabase
     .from("user_preferences")
     .select(column)
     .eq("user_id", userId)
@@ -41,7 +41,8 @@ export async function loadCategoryOrder(
 
   try {
     const localOrder = cleanOrder(JSON.parse(savedLocal), remap, validCategories);
-    if (localOrder.length > 0) {
+    // A failed read must not overwrite the saved order with the phone's old one.
+    if (localOrder.length > 0 && !error) {
       await supabase
         .from("user_preferences")
         .upsert({ user_id: userId, [column]: localOrder }, { onConflict: "user_id" });
@@ -57,7 +58,8 @@ export async function saveCategoryOrder(
   column: PreferenceColumn,
   order: string[]
 ): Promise<void> {
-  await supabase
+  const { error } = await supabase
     .from("user_preferences")
     .upsert({ user_id: userId, [column]: order }, { onConflict: "user_id" });
+  if (error) throw error;
 }

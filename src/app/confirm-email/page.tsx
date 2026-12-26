@@ -24,7 +24,7 @@ export default function ConfirmEmailPage() {
 
   return (
     <AuthScreen
-      title="Confirm Your Email"
+      title="Confirm your email"
       icon={
         <AuthIcon>
           <Mail className="h-8 w-8" aria-hidden="true" />
@@ -40,7 +40,7 @@ export default function ConfirmEmailPage() {
         </p>
         <Button variant="ghost" onClick={handleBackToLogin} disabled={loading}>
           {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : <ArrowLeft className="h-4 w-4" />}
-          Back to Sign In
+          Back to sign in
         </Button>
       </div>
     </AuthScreen>

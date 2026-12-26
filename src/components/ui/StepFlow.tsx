@@ -245,7 +245,7 @@ export default function StepFlow({
             <CloseCircle onClick={requestClose} disabled={saving} />
             <h3 id={titleId} className="sr-only">
               {title}
-              {` — step ${dots.active + 1} of ${dots.count}`}
+              {`, step ${dots.active + 1} of ${dots.count}`}
             </h3>
           </div>
         )}

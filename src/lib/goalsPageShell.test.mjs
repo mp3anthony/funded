@@ -81,7 +81,7 @@ test("GoalRow: ring, pace line, round + hidden when Reached, one tap target", ()
   assert.ok(t.includes("{!reached && ("));
   assert.ok(t.includes("<IconCircle"));
   assert.ok(!t.includes("status === \"completed\""));
-  assert.ok(!t.includes("Goal Reached!"));
+  assert.ok(!/goal reached!/i.test(t));
   assert.ok(!t.includes("rounded-[2px]"));
   // The "+" is a sibling of the main button, never nested inside it.
   assert.ok(t.indexOf("</button>") < t.indexOf("<IconCircle"));

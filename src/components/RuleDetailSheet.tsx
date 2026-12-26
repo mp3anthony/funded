@@ -114,7 +114,7 @@ export default function RuleDetailSheet({ ruleId, onClose }: RuleDetailSheetProp
         deleteConfirm={{
           title: "Delete this rule?",
           message: `${text.label} will stop running on ${memberName}'s pay.`,
-          confirmLabel: "Delete",
+          confirmLabel: "Delete rule",
         }}
         deletedToast="Rule deleted"
       >

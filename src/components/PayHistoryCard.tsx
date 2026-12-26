@@ -28,7 +28,7 @@ export default function PayHistoryCard({ history, onConfirmPending, onOpenNote, 
 
   // Find member name
   const member = householdMembers.find((m) => String(m.id) === String(history.member_id));
-  const memberName = member ? member.name : "Unknown Member";
+  const memberName = member ? member.name : "Unknown member";
 
   // Find rule allocation details
   const rule = history.rule_id

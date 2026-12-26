@@ -385,7 +385,7 @@ export function paidRollToastMessage(oldDueYmd: string, newDueYmd: string): stri
   const nextMonth = MONTH_NAMES[Number(newMatch[2]) - 1];
   const nextDay = Number(newMatch[3]);
   const yearSuffix = newMatch[1] !== oldMatch[1] ? `, ${newMatch[1]}` : '';
-  return `Paid for ${paidMonth} — next due ${nextMonth} ${nextDay}${yearSuffix}`;
+  return `Paid for ${paidMonth}. Next due ${nextMonth} ${nextDay}${yearSuffix}`;
 }
 
 /* ── Last paid record and Undo payment (#211) ─────────────────────────── */
@@ -592,7 +592,7 @@ export function nextDueToastMessage(ymd: string, todayYmd?: string): string {
   if (!month) return 'Marked as paid';
   const t = YMD_RE.exec(todayYmd ?? '');
   const yearSuffix = t && t[1] !== m[1] ? `, ${m[1]}` : '';
-  return `Marked as paid — next due ${month} ${Number(m[3])}${yearSuffix}`;
+  return `Marked as paid. Next due ${month} ${Number(m[3])}${yearSuffix}`;
 }
 
 /** Sort comparator: bills with no due date go last; otherwise equal (0), so a stable sort keeps the existing order. */

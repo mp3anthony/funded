@@ -206,7 +206,7 @@ export default function AvatarUpload({
       open={confirmRemoveOpen}
       title="Remove photo?"
       message="Are you sure you want to remove your profile photo?"
-      confirmLabel="Remove"
+      confirmLabel="Remove photo"
       busyLabel="Removing…"
       onConfirm={handleRemove}
       onCancel={() => setConfirmRemoveOpen(false)}

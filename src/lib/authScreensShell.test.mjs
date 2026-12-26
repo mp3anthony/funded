@@ -13,6 +13,9 @@ const PAGES = [
   "app/reset-password/update/page.tsx",
   "app/confirm-email/page.tsx",
   "app/offline/page.tsx",
+  "app/not-found.tsx",
+  "app/error.tsx",
+  "app/global-error.tsx",
 ];
 
 test("every pre-app page renders inside AuthScreen", () => {
@@ -35,4 +38,15 @@ test("AuthScreen uses Syne title, Card and a labelled show/hide eye", () => {
   assert.ok(t.includes("font-heading") && t.includes("<Card"));
   assert.ok(t.includes('"Hide password"') && t.includes('"Show password"'));
   assert.ok(!/blur|backdrop/.test(t));
+});
+
+test("global-error keeps the phone viewport and title", () => {
+  const t = read("app/global-error.tsx");
+  assert.ok(/<html[^>]*>[\s\S]*<head>[\s\S]*<\/head>\s*<body/.test(t), "needs its own <head>");
+  assert.ok(
+    t.includes(
+      'content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover"',
+    ),
+  );
+  assert.ok(t.includes("<title>Funded</title>"));
 });

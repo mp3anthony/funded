@@ -9,7 +9,6 @@ import ConfirmDialog from "@/components/ui/ConfirmDialog";
 import Field from "@/components/ui/Field";
 import Select from "@/components/ui/Select";
 import { useSheetSave } from "@/hooks/useSheetSave";
-import { primaryPillLabel } from "@/lib/sheetSave";
 
 interface RemoveMemberModalProps {
   isOpen: boolean;
@@ -30,7 +29,7 @@ export default function RemoveMemberModal({
   const [reassignGoalsTo, setReassignGoalsTo] = useState<string>("delete");
   const [confirmOpen, setConfirmOpen] = useState(false);
 
-  // Shared save behaviour (R13): "Removing…" lock, red line + "Try again", toast.
+  // Shared save behaviour (R13): "Removing…" lock, red line, toast.
   const { status, error, run, reset } = useSheetSave({
     onSuccess: onClose,
     successToast: "Member removed",
@@ -56,7 +55,7 @@ export default function RemoveMemberModal({
     }
   }, [otherMembers]);
 
-  // Clear any stale red line / "Try again" label when the pop-up opens or the member changes.
+  // Clear any stale red line when the pop-up opens or the member changes.
   React.useEffect(() => {
     if (isOpen) reset();
   }, [isOpen, member, reset]);
@@ -125,7 +124,7 @@ export default function RemoveMemberModal({
             form="remove-member-form"
             disabled={saving}
           >
-            {saving ? "Removing…" : primaryPillLabel(status, "Remove member")}
+            {saving ? "Removing…" : "Remove member"}
           </DialogButton>
         </>
       }
@@ -229,7 +228,7 @@ export default function RemoveMemberModal({
       open={confirmOpen}
       title="Delete for good?"
       message={confirmText}
-      confirmLabel="Delete"
+      confirmLabel="Remove member"
       busyLabel="Removing…"
       errorMessage="Failed to remove member. Please try again."
       showThrownMessage

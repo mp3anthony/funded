@@ -42,7 +42,7 @@ function StatCard({ slide, per }: { slide: StatSlide; per: string }) {
   const fill = armed ? slide.fill : 0;
 
   const allCovered = slide.status === "ok" && slide.kind === "splits";
-  const big = slide.status === "unset" ? "—" : allCovered ? "All covered" : money(shown);
+  const big = slide.status === "unset" ? "Not set" : allCovered ? "All covered" : money(shown);
   const sentence =
     slide.status === "unset"
       ? `${slide.title} ${per}. ${slide.caption}`

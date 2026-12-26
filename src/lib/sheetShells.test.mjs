@@ -144,3 +144,34 @@ test("errors, loading and section titles are exposed to screen readers", () => {
   const header = read("components/ui/SectionHeader.tsx");
   assert.ok(header.includes('"h2"') && header.includes('"h4"'));
 });
+
+test("red confirm buttons name the thing and never turn into Try again", () => {
+  const bad = walk(SRC)
+    .filter((f) => /confirmLabel(=|:\s*)"(Delete|Leave|Remove)"/.test(readFileSync(f, "utf8")))
+    .map((f) => f.slice(SRC.length));
+  assert.deepEqual(bad, []);
+  for (const name of ["ui/ConfirmDialog", "PaymentModeSheet", "RemoveMemberModal"]) {
+    assert.ok(!read(`components/${name}.tsx`).includes("primaryPillLabel"), name);
+  }
+});
+
+test("a failed category order save is reported to the card", () => {
+  assert.ok(read("lib/categoryOrderPreferences.ts").includes("throw error"));
+  for (const rel of ["app/bills/bills-client.tsx", "app/funds/funds-client.tsx"]) {
+    assert.ok(!/saveCategoryOrder\([^)]*\)\.catch/.test(read(rel)), rel);
+    assert.ok(/await saveCategoryOrder\(/.test(read(rel)), rel);
+    // No user means nothing was saved, so the card must not close as saved.
+    assert.ok(
+      /onSave=\{async \(newOrder\) => \{\s*if \(!session\?\.user\?\.id\) return false;/.test(read(rel)),
+      rel,
+    );
+  }
+});
+
+test("a failed category order load does not overwrite the saved order", () => {
+  assert.ok(
+    /if \(localOrder\.length > 0 && !error\) \{\s*await supabase\s*\.from\("user_preferences"\)\s*\.upsert\(/.test(
+      read("lib/categoryOrderPreferences.ts"),
+    ),
+  );
+});

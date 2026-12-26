@@ -218,3 +218,13 @@ test("the ring, goal bar and goal group do not glide under Reduce Motion", () =>
 test("the toast uses a motion token", () => {
   assert.doesNotMatch(source("components/ui/Toast.tsx"), /duration-200/);
 });
+
+test("no long dashes in text people see (old patch notes aside)", () => {
+  // Drop comments but keep strings, so "image/*" or a URL is not read as a comment.
+  const tokens = /("(?:[^"\\\n]|\\.)*"|'(?:[^'\\\n]|\\.)*'|`(?:[^`\\]|\\.)*`)|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g;
+  const bad = files
+    .filter((f) => /\.tsx?$/.test(f.rel) && f.rel !== "lib/patch-notes.ts")
+    .filter((f) => /[\u2013\u2014]|&[mn]dash;/.test(f.text.replace(tokens, (_, str) => str ?? "")))
+    .map((f) => f.rel);
+  assert.deepEqual(bad, []);
+});

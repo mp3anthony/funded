@@ -152,7 +152,7 @@ export default function GoalDetailSheet({ isOpen, onClose, goal, onCheckImpact }
         deleteConfirm={{
           title: "Delete this goal?",
           message: deleteMessage,
-          confirmLabel: "Delete",
+          confirmLabel: "Delete goal",
         }}
         deletedToast="Goal deleted"
       >

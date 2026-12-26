@@ -277,7 +277,7 @@ export default function AddFlow({ open, onClose, onAdded, prefill }: AddFlowProp
       ? assigneeId === currentId
         ? "You"
         : assigneeName
-      : "—";
+      : "Not set";
 
   const summary = ({ edit }: { edit: (key: string) => void }) => (
     <>
@@ -291,7 +291,7 @@ export default function AddFlow({ open, onClose, onAdded, prefill }: AddFlowProp
             onClick={() => edit("type")}
           />
         )}
-        <Row tall chevron label="Name" value={values.name.trim() || "—"} onClick={() => edit("name")} />
+        <Row tall chevron label="Name" value={values.name.trim() || "Not set"} onClick={() => edit("name")} />
         <Row
           tall
           chevron

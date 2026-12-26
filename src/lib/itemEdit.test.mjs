@@ -282,7 +282,7 @@ test("splitBreakdownLabel", () => {
   const o = { isJointFund: false, assigneeName: "Ann" };
   assert.equal(splitBreakdownLabel([], people, o), "All on Ann");
   assert.equal(splitBreakdownLabel([], people, { isJointFund: true, assigneeName: "Ann" }), "Joint Fund");
-  assert.equal(splitBreakdownLabel([], people, { isJointFund: false }), "—");
+  assert.equal(splitBreakdownLabel([], people, { isJointFund: false }), "Not set");
   assert.equal(
     splitBreakdownLabel([{ member_id: "a", amount: 80 }, { member_id: "b", amount: 0 }], people, o),
     "All on Ann"

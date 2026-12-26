@@ -219,12 +219,12 @@ export default function AddGoalFlow({ open, onClose, onAdded }: AddGoalFlowProps
           value={optionLabel(KIND_OPTIONS, values.kind)}
           onClick={() => edit("kind")}
         />
-        <Row tall chevron label="Name" value={values.name.trim() || "—"} onClick={() => edit("name")} />
+        <Row tall chevron label="Name" value={values.name.trim() || "Not set"} onClick={() => edit("name")} />
         <Row
           tall
           chevron
           label="Target"
-          value={targetNum === null ? "—" : amountLabel(targetNum)}
+          value={targetNum === null ? "Not set" : amountLabel(targetNum)}
           onClick={() => edit("target")}
         />
         {isSaving && (
@@ -232,7 +232,7 @@ export default function AddGoalFlow({ open, onClose, onAdded }: AddGoalFlowProps
             tall
             chevron
             label="Already saved"
-            value={savedNum === null ? "—" : amountLabel(savedNum)}
+            value={savedNum === null ? "Not set" : amountLabel(savedNum)}
             onClick={() => edit("saved")}
           />
         )}

@@ -48,12 +48,12 @@ export default function SurplusSuggestionModal({
     <Dialog
       open={isOpen}
       onClose={onClose}
-      title="Surplus Detected!"
+      title="Surplus detected!"
       icon={<TrendingUp size={20} className="text-primary-ink" />}
       maxWidthClass="max-w-sm"
       footer={
         <DialogButton variant="ghost" onClick={onClose}>
-          Skip Allocation
+          Skip allocation
         </DialogButton>
       }
     >
@@ -71,7 +71,7 @@ export default function SurplusSuggestionModal({
           {/* Allocations Options list */}
           <div className="space-y-3">
             <span className="text-[10px] font-bold text-subtle uppercase tracking-wider block">
-              Add Surplus To A Goal:
+              Add surplus to a goal:
             </span>
 
             {/* Goals */}

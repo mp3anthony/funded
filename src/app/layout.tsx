@@ -28,7 +28,7 @@ const APPLE_TOUCH_ICON = `data:image/png;base64,${readFileSync(
 
 export const metadata: Metadata = {
   title: "Funded",
-  description: "Household Finance Control Center",
+  description: "Household finance control center",
   manifest: "/manifest.json?v=3",
   icons: {
     apple: [{ url: APPLE_TOUCH_ICON, sizes: "180x180", type: "image/png" }],

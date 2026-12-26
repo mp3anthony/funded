@@ -95,7 +95,7 @@ export function buildPendingPayRows(
     pay_date: payDate,
     notes: known
       ? "Automatically logged missed pay"
-      : "Automatically logged missed pay — amount needs review",
+      : "Automatically logged missed pay, amount needs review",
     status: "pending" as const,
   }));
 }

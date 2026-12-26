@@ -79,13 +79,13 @@ export default function AddRuleFlow({ open, onClose, goalId, memberId: presetMem
     isOwner: canPick,
     currentId: String(currentUser.id),
   });
-  const memberName = householdMembers.find((m) => String(m.id) === memberId)?.name ?? "—";
+  const memberName = householdMembers.find((m) => String(m.id) === memberId)?.name ?? "Not set";
 
   // R17: new rules only offer Saving goals. A goal pre-picked through `goalId` is still allowed, and
   // rules already on a Just tracking goal keep working (they show in its sheet).
   const pickable = savingGoals(funds);
   const goalOk = funds.some((g) => String(g.id) === values.goalId);
-  const goalName = funds.find((g) => String(g.id) === values.goalId)?.name ?? "—";
+  const goalName = funds.find((g) => String(g.id) === values.goalId)?.name ?? "Not set";
 
   const thresholdOk = parseThreshold(values.threshold) !== null;
   const showThresholdError = values.threshold.trim() !== "" && !thresholdOk;

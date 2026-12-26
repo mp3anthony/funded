@@ -70,7 +70,7 @@ export default function AddPayFlow({ open, onClose, onAdded, memberId: presetMem
     currentId: String(currentUser.id),
     memberIds: acceptedMembers.map((m) => String(m.id)),
   });
-  const memberName = householdMembers.find((m) => String(m.id) === memberId)?.name ?? "—";
+  const memberName = householdMembers.find((m) => String(m.id) === memberId)?.name ?? "Not set";
 
   const isFixed = values.payType === "fixed";
   const amountOk = parseAmount(values.amount) !== null;
@@ -216,7 +216,7 @@ export default function AddPayFlow({ open, onClose, onAdded, memberId: presetMem
           tall
           chevron
           label="Amount"
-          value={amountNum === null ? "—" : amountLabel(amountNum)}
+          value={amountNum === null ? "Not set" : amountLabel(amountNum)}
           onClick={() => edit("amount")}
         />
       )}
