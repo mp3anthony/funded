@@ -9,8 +9,8 @@
 - **Left on #569:** nothing to build; only the iPhone checks in both themes. Close it after they pass, then update "Fix list: #569" in `DESIGN-REFERENCE.md`.
 - **Privacy follow-up:** website repo issue #234 (from #578: the policy page must not mention the seen Updates version). Remove this line once it closes.
 - **#510 privacy policy page.** Planned and reviewed, not built (`ready-for-agent`; plan in issue comments). Built in the website repo at `/funded/privacy`, fresh session, no Funded bump; merge there is ask-first and waits on #547 and the plan's pre-merge live DB checks. Unblocks Play epic.
-- **#383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK. Shares files with #569; it now takes the next version number.
-- **Order (Anthony, 2026-12-26):** #569 clean-up (now built) first, then its test gaps #592. Then #547 (walk Anthony through; it blocks #510 going live), then #510. #383 after, or earlier if Google Play can wait.
+- **#383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK. Shares files with #569; it takes the next free version number.
+- **Order (Anthony, 2026-12-26):** none set for now; reassess all open issues first. Known constraints: #547 blocks #510 going live; #510 unblocks the Play epic. #592 can wait.
 - Open: #584 two minor pop-up focus-return gaps (`needs-triage`); #545 tester sign-up (`needs-info`, grill first); #547 public contact email (`ready-for-human`); #548 link policy from Settings (after #510 is live); #540 dev-dependency audit (`needs-triage`); #521 bank import (`needs-info`, grill first).
 - Untriaged: #590 small-text test misses rem and conditional font sizes; #592 corner and shadow tests miss some regressions; #581 `npm run lint` fails on `main` (26 errors; #569's shared rules list lint as a check, so compare with `main`); #564 auto-pay bill may show a later invoice date than typed (found by reading code, not reproduced; check soon); #574 `SPEC.md` cites moved line ranges.
 - Google Play on hold: epic #543 (issue-by-issue; list and order in its body).
@@ -40,4 +40,4 @@
 - Security findings stay in the private notes file, never in GitHub, commits or this file.
 - Interaction limit (#276): renew 2027-04-09.
 
-Next: session "funded, #592, corner and shadow test gaps" (tests only, no version bump expected if no app code changes); first read `gh issue view 592`. Then #547 (walk Anthony through). If the #569 iPhone pass is done, report it first.
+Next: session "funded, reassess open issues" (no ticket picked; go through what is open with Anthony and agree an order); first run `gh issue list --state open`.
