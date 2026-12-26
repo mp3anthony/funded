@@ -82,6 +82,8 @@ One line each (or close). These were learned the hard way; do not relitigate the
 - Code review uses the code-review skill (Standards and Spec axes) through a separate sub-agent.
 - Keep stale line references out of docs and comments; SPEC citations drifted before (#92 re-verified 11 and fixed 2).
 
+- GitHub reads "close #N" as a closing keyword even after "not": "Does not close #N" in a PR body closes the issue on merge. Write "#N stays open" instead.
+
 ## Known non-blocking items
 
 - **Rules targeting a Just tracking goal (#404, known interim):** a Just tracking goal is excluded from the Goals totals, Dashboard goal cards, surplus suggestions, new-rule goal pickers and milestone reminders, but a contribution rule that already points at one still fires in `checkAndApplyRules` (so money still lands on the goal) and still counts in the Bills Household total. Left alone so no rule silently stops; the goal sheet still lists such rules. Flip it (skip tracking goals in rule allocation and in `sumActiveFixedContributionRules`) only if Anthony asks. The pace line ignores percentage rules and variable pay and so will not match the Household total, which ignores pay thresholds.
