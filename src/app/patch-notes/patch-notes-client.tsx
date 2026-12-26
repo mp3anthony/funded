@@ -70,11 +70,10 @@ export default function PatchNotesClient() {
         }
       />
 
-      <div role="tablist" className="flex space-x-4 border-b border-border-strong pt-1 mb-4">
+      <div role="group" aria-label="Updates sections" className="flex space-x-4 border-b border-border-strong pt-1 mb-4">
         <button
           type="button"
-          role="tab"
-          aria-selected={tab === "notes"}
+          aria-pressed={tab === "notes"}
           className={tabClass(tab === "notes")}
           onClick={() => setTab("notes")}
         >
@@ -85,8 +84,7 @@ export default function PatchNotesClient() {
         </button>
         <button
           type="button"
-          role="tab"
-          aria-selected={tab === "known"}
+          aria-pressed={tab === "known"}
           className={tabClass(tab === "known")}
           onClick={() => setTab("known")}
         >

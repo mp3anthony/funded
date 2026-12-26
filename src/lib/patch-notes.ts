@@ -29,6 +29,16 @@ export interface PatchNoteEntry {
 
 export const patchNotes: PatchNoteEntry[] = [
   {
+    version: "0.1.13",
+    date: "December 2026",
+    highlights: [
+      "Pop-ups work better with a keyboard or screen reader: focus stays inside them, and closing one usually takes you back to where you were.",
+      "VoiceOver now reads the name and date on pay history buttons, and announces field errors and headings.",
+      "Choices such as payment mode, new owner and the Updates tabs now say which one is selected.",
+      "The keyboard outline on notification setting rows is no longer cut off.",
+    ],
+  },
+  {
     version: "0.1.12",
     date: "December 2026",
     highlights: [

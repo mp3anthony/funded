@@ -271,6 +271,9 @@ body {
   outline-offset: 2px;
 }
 
+/* Focus moved by script (pop-up cards, and a tapped opener after close) draws no ring. */
+[tabindex="-1"]:focus-visible, [data-quiet-focus]:focus-visible { outline: none; }
+
 
 
 /* ── Mobile Layout & Zoom Fixes ── */

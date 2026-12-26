@@ -131,27 +131,29 @@ export default function PayHistorySection({ todayYmd, onConfirmPending }: PayHis
           </Chip>
         </div>
       )}
-      <button
-        type="button"
-        onClick={toggleCollapsed}
-        aria-expanded={!collapsed}
-        className="group mb-1 flex min-h-11 w-full cursor-pointer items-center gap-3 text-left touch-manipulation [-webkit-tap-highlight-color:transparent] press-tint rounded-sm"
-      >
-        <span className="shrink-0 text-[15px] font-bold text-foreground transition-colors group-hover:text-primary-ink">
-          History
-        </span>
-        <span
-          className="h-0.5 flex-1 rounded-sm"
-          style={{ background: "linear-gradient(90deg, var(--color-primary), transparent)" }}
-        />
-        <ChevronDown
-          className={cn(
-            "h-4 w-4 shrink-0 text-subtle transition-transform group-hover:text-foreground motion-reduce:transition-none",
-            !collapsed && "rotate-180",
-          )}
-          aria-hidden="true"
-        />
-      </button>
+      <h2 className="mb-1 flex">
+        <button
+          type="button"
+          onClick={toggleCollapsed}
+          aria-expanded={!collapsed}
+          className="group flex min-h-11 w-full cursor-pointer items-center gap-3 text-left touch-manipulation [-webkit-tap-highlight-color:transparent] press-tint rounded-sm"
+        >
+          <span className="shrink-0 text-[15px] font-bold text-foreground transition-colors group-hover:text-primary-ink">
+            History
+          </span>
+          <span
+            className="h-0.5 flex-1 rounded-sm"
+            style={{ background: "linear-gradient(90deg, var(--color-primary), transparent)" }}
+          />
+          <ChevronDown
+            className={cn(
+              "h-4 w-4 shrink-0 text-subtle transition-transform group-hover:text-foreground motion-reduce:transition-none",
+              !collapsed && "rotate-180",
+            )}
+            aria-hidden="true"
+          />
+        </button>
+      </h2>
 
       {payHistory.length === 0 ? (
         <div className="py-10 text-center">

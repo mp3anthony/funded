@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useId, useState } from "react";
+import { flushSync } from "react-dom";
 import { ArrowUp, ArrowDown, GripVertical } from "lucide-react";
 import IconCircle from "@/components/ui/IconCircle";
 import SingleCard from "@/components/ui/SingleCard";
@@ -22,11 +23,22 @@ export default function EditCategoryOrderModal({ isOpen, onClose, categories, on
     if (isOpen) setOrder(categories);
   }
 
+  const uid = useId();
+  const arrowId = (dir: "up" | "down", i: number) => `${uid}-${dir}-${i}`;
+
   const swap = (a: number, b: number) => {
     if (b < 0 || b >= order.length) return;
+    const dir = b < a ? "up" : "down";
+    const hadFocus = document.activeElement?.id === arrowId(dir, a);
     const next = [...order];
     [next[a], next[b]] = [next[b], next[a]];
-    setOrder(next);
+    flushSync(() => setOrder(next));
+    // Moving a row can drop keyboard focus: follow the category, using the
+    // other arrow if this one is now greyed out at the end of the list.
+    if (!hadFocus) return;
+    const atEnd = dir === "up" ? b === 0 : b === next.length - 1;
+    const other = dir === "up" ? "down" : "up";
+    document.getElementById(arrowId(atEnd ? other : dir, b))?.focus();
   };
 
   return (
@@ -50,6 +62,7 @@ export default function EditCategoryOrderModal({ isOpen, onClose, categories, on
             <div className="flex items-center">
               <IconCircle
                 type="button"
+                id={arrowId("up", i)}
                 label={`Move ${cat} up`}
                 onClick={() => swap(i, i - 1)}
                 disabled={i === 0}
@@ -58,6 +71,7 @@ export default function EditCategoryOrderModal({ isOpen, onClose, categories, on
               </IconCircle>
               <IconCircle
                 type="button"
+                id={arrowId("down", i)}
                 label={`Move ${cat} down`}
                 onClick={() => swap(i, i + 1)}
                 disabled={i === order.length - 1}

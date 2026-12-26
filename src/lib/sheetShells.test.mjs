@@ -121,3 +121,26 @@ test("R13 pop-ups sit on the shells", () => {
   const uc = read("components/UpdatesCard.tsx");
   assert.ok(uc.includes("rounded-card") && uc.includes("IconCircle"));
 });
+
+test("Dialog keeps Tab inside, focuses the card and returns focus quietly", () => {
+  const t = read("components/ui/Dialog.tsx");
+  for (const needle of ["trapTarget", "useLayoutEffect", "data-quiet-focus", "queueMicrotask", "compareDocumentPosition"]) {
+    assert.ok(t.includes(needle), `Dialog missing ${needle}`);
+  }
+});
+
+test("pick-one controls are toggle buttons, not tabs or radios", () => {
+  for (const full of walk(SRC)) {
+    const t = readFileSync(full, "utf8");
+    for (const banned of ['role="tab"', 'role="radio"', "radiogroup", "text-muted-foreground"]) {
+      assert.ok(!t.includes(banned), `${relative(SRC, full)} has ${banned}`);
+    }
+  }
+});
+
+test("errors, loading and section titles are exposed to screen readers", () => {
+  assert.ok(read("components/ui/Field.tsx").includes('role="alert"'));
+  assert.ok(read("components/AppShell.tsx").includes('role="status"'));
+  const header = read("components/ui/SectionHeader.tsx");
+  assert.ok(header.includes('"h2"') && header.includes('"h4"'));
+});

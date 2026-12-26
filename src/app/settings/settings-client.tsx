@@ -627,15 +627,14 @@ export default function SettingsClient() {
           <p className="text-[15px] leading-relaxed text-foreground">
             You&apos;re the only owner. Choose who takes over before you leave.
           </p>
-          <div className="flex flex-col gap-2" role="radiogroup" aria-label="New owner">
+          <div className="flex flex-col gap-2" role="group" aria-label="New owner">
             {eligibleOwners.map((m) => {
               const selected = String(newOwnerId) === String(m.id);
               return (
                 <button
                   key={m.id}
                   type="button"
-                  role="radio"
-                  aria-checked={selected}
+                  aria-pressed={selected}
                   disabled={isLeavingHousehold}
                   onClick={() => setNewOwnerId(m.id)}
                   className={`press-tint flex items-center justify-between gap-3 min-h-11 px-4 py-2 rounded-card border text-left text-sm font-semibold transition-colors disabled:opacity-60 ${

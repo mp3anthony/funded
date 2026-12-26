@@ -250,29 +250,31 @@ export default function FundsClient() {
     const isExpanded = !collapsed.includes(key);
     return (
       <div key={key} className="flex flex-col">
-        <button
-          type="button"
-          onClick={() => toggleCategory(key)}
-          aria-expanded={isExpanded}
-          className="group press-tint flex min-h-11 w-full items-center gap-3 rounded-sm px-1 text-left"
-        >
-          <span className="shrink-0 text-[15px] font-bold text-foreground transition-colors group-hover:text-primary-ink">
-            {title}
-          </span>
-          <span className="shrink-0 text-[11px] font-semibold text-subtle">({count})</span>
-          {subtotal && (
-            <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted">{subtotal}</span>
-          )}
-          <span
-            className="h-0.5 flex-1 rounded-sm"
-            style={{ background: "linear-gradient(90deg, var(--color-primary), transparent)" }}
-          />
-          {isExpanded ? (
-            <ChevronUp className="h-4 w-4 shrink-0 text-subtle transition-colors group-hover:text-foreground" aria-hidden="true" />
-          ) : (
-            <ChevronDown className="h-4 w-4 shrink-0 text-subtle transition-colors group-hover:text-foreground" aria-hidden="true" />
-          )}
-        </button>
+        <h2 className="flex">
+          <button
+            type="button"
+            onClick={() => toggleCategory(key)}
+            aria-expanded={isExpanded}
+            className="group press-tint flex min-h-11 w-full items-center gap-3 rounded-sm px-1 text-left"
+          >
+            <span className="shrink-0 text-[15px] font-bold text-foreground transition-colors group-hover:text-primary-ink">
+              {title}
+            </span>
+            <span className="shrink-0 text-[11px] font-semibold text-subtle">({count})</span>
+            {subtotal && (
+              <span className="shrink-0 text-[11px] font-semibold tabular-nums text-muted">{subtotal}</span>
+            )}
+            <span
+              className="h-0.5 flex-1 rounded-sm"
+              style={{ background: "linear-gradient(90deg, var(--color-primary), transparent)" }}
+            />
+            {isExpanded ? (
+              <ChevronUp className="h-4 w-4 shrink-0 text-subtle transition-colors group-hover:text-foreground" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-4 w-4 shrink-0 text-subtle transition-colors group-hover:text-foreground" aria-hidden="true" />
+            )}
+          </button>
+        </h2>
 
         {/* Expand/collapse via grid-template-rows (Slice 99, same technique as the
             dashboard's other collapsible cards) so rows grow/shrink smoothly. */}
