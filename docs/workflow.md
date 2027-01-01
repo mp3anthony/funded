@@ -70,7 +70,7 @@ Then: stop, label the issue `needs-info`, and get a decision from Anthony before
 ## Labels
 
 - `epic`: a parent issue (with native sub-issues) for a large body of work, any level of nesting; filter by it. See Epics above.
-- `needs-triage`: applied on filing, removed after review.
+- `needs-triage`: needs an AI to look at it; remove once looked at.
 - `needs-info`: manual input required from Anthony; always paired with a direct message to him, never left silent.
 - `ready-for-agent` / `ready-for-human`: whether the agent team can do the whole ticket, or part needs Anthony directly (third-party dashboard config, account setup).
 - `needs-merge-approval`, `needs-manual-test`: see Review and merge approval.

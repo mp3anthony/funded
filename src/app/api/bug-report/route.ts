@@ -128,7 +128,7 @@ export async function POST(request: Request) {
         body: JSON.stringify({
           title,
           body: bodyParts.join('\n'),
-          labels: [BUG_REPORT_LABEL],
+          labels: [BUG_REPORT_LABEL, 'needs-triage'],
         }),
       }
     );
