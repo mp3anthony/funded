@@ -28,6 +28,13 @@ export interface PatchNoteEntry {
 
 export const patchNotes: PatchNoteEntry[] = [
   {
+    version: "0.1.18",
+    date: "January 2027",
+    highlights: [
+      "Tidied up how issue reports are sorted behind the scenes. No visible change.",
+    ],
+  },
+  {
     version: "0.1.17",
     date: "December 2026",
     highlights: [

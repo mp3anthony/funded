@@ -7,9 +7,9 @@ Issues and PRDs for this repo live as GitHub issues (`mp3anthony/funded`). Use t
 - **Create an issue**: `gh issue create --title "..." --body "..."`. Write multi-line bodies to a file and pass `--body-file <file>`; no heredocs.
 - **Read an issue**: `gh issue view <number> --comments`, filtering comments by `jq` and also fetching labels.
 - **List issues**: `gh issue list --state open --json number,title,body,labels,comments --jq '[.[] | {number, title, body, labels: [.labels[].name], comments: [.comments[].body]}]'` with appropriate `--label` and `--state` filters.
-- **Record progress**: edit the issue body (`gh issue edit <number> --body-file <file>`). Never post a comment, except a signed closure comment.
+- **Record progress**: edit the issue body (`gh issue edit <number> --body-file <file>`). Never post a comment, except a signed closure comment or a signed handover note (handing an issue to another AI, with Anthony's yes).
 - **Apply / remove labels**: `gh issue edit <number> --add-label "..."` / `--remove-label "..."`
-- **Close**: `gh issue close <number> --comment "..."`, using only the signed closure comment (the `core:wrap-up` skill).
+- **Close**: `gh issue close <number> --comment "..."`, using only the signed closure comment (the `core:wrap-up` skill). The handover note is posted with `gh issue comment`.
 
 Infer the repo from `git remote -v`, `gh` does this automatically when run inside a clone.
 
