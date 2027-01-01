@@ -4,7 +4,7 @@
 
 ## Current state (2027-01-01)
 
-- Live on Vercel at `APP_VERSION` 0.1.18 once PR #595 merges (in-app reports now also get `needs-triage`; nothing to check on screen beyond the Updates note). 0.1.8 to 0.1.17 not yet live-checked (see Device checks).
+- Live on Vercel at `APP_VERSION` 0.1.18 (in-app reports now also get `needs-triage`; nothing to check on screen beyond the Updates note). 0.1.8 to 0.1.17 not yet live-checked (see Device checks).
 - **Last active: #569 design fix list, session 8** (corners and shadows; PR #591, v0.1.17, done). Sessions 6 to 8 not yet seen on signed-in screens.
 - **Left on #569:** nothing to build; only the iPhone checks in both themes. Close it after they pass, then update "Fix list: #569" in `DESIGN-REFERENCE.md`.
 - **Privacy follow-up:** website repo issue #234 (from #578: the policy page must not mention the seen Updates version). Remove this line once it closes.
@@ -13,6 +13,7 @@
 - **Order (Anthony, 2026-12-26):** none set for now; reassess all open issues first. Known constraints: #547 blocks #510 going live; #510 unblocks the Play epic. #592 can wait.
 - Open: #584 two minor pop-up focus-return gaps (`needs-triage`); #545 tester sign-up (`needs-info`, grill first); #547 public contact email (`ready-for-human`); #548 link policy from Settings (after #510 is live); #540 dev-dependency audit (`needs-triage`); #521 bank import (`needs-info`, grill first).
 - Untriaged: #590 small-text test misses rem and conditional font sizes; #592 corner and shadow tests miss some regressions; #581 `npm run lint` fails on `main` (26 errors; #569's shared rules list lint as a check, so compare with `main`); #564 auto-pay bill may show a later invoice date than typed (found by reading code, not reproduced; check soon); #574 `SPEC.md` cites moved line ranges.
+- Hand-filed issue templates (`.github/ISSUE_TEMPLATE/`) do not add `needs-triage`.
 - Google Play on hold: epic #543 (issue-by-issue; list and order in its body).
 
 ## Owed (Anthony)
