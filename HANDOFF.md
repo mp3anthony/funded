@@ -2,9 +2,9 @@
 
 > Where we left off. Rewritten at every wrap-up; current state only. Done work lives in git and GitHub; durable knowledge lives in `CONTEXT-MAP.md`, `docs/`, `SPEC.md` and `DESIGN-REFERENCE.md`.
 
-## Current state (2026-12-26)
+## Current state (2027-01-01)
 
-- Live on Vercel at `APP_VERSION` 0.1.17. 0.1.8 to 0.1.17 not yet live-checked (see Device checks).
+- Live on Vercel at `APP_VERSION` 0.1.18 once PR #595 merges (in-app reports now also get `needs-triage`; nothing to check on screen beyond the Updates note). 0.1.8 to 0.1.17 not yet live-checked (see Device checks).
 - **Last active: #569 design fix list, session 8** (corners and shadows; PR #591, v0.1.17, done). Sessions 6 to 8 not yet seen on signed-in screens.
 - **Left on #569:** nothing to build; only the iPhone checks in both themes. Close it after they pass, then update "Fix list: #569" in `DESIGN-REFERENCE.md`.
 - **Privacy follow-up:** website repo issue #234 (from #578: the policy page must not mention the seen Updates version). Remove this line once it closes.
@@ -22,7 +22,7 @@
 ## Device checks (Anthony, one iPhone pass; Claude cannot log in)
 - 0.1.17: Home and a pop-up have smooth corners (older iOS looks as before); light theme, the current dot on Home cards and Add bill is darker green; Settings, Profile photo has no shadow; in the surplus pop-up, goal rows tint (no shrink) and the arrow always shows.
 - 0.1.16, light then dark: Bills tags read "Auto-Pay" and "Expense", nothing overlaps amounts; the bell number is readable and sits neatly ("99+" covers more of the icon); Payday, History chart labels are readable and rows with three buttons fit; bottom menu labels fit; Remove member counts fit.
-- 0.1.15: fully close and reopen until Settings shows v0.1.16, no card appears above the bottom menu; Settings, Updates has the 0.1.16 note on top and Known Issues opens.
+- 0.1.15: fully close and reopen until Settings shows v0.1.18, no card appears above the bottom menu; Known Issues opens.
 - 0.1.14: Delete on a bill shows "Delete bill" on one line (then Cancel); the app address plus `/nope` shows "Page not found" with "Go to Home"; Bills search has one clear button; a long Home headline wraps to two lines; in airplane mode, saving a category order keeps the pop-up open with an error.
 - 0.1.13: keyboard still opens by itself ("+" on a goal, edit bill amount, pay amount, household name, each Add flow); tap "+$10" with the keyboard up; closing a pop-up leaves no lime outline; VoiceOver reads name and date on a pay history bin and says "Loading" (may not).
 - 0.1.12, Reduce Motion on: the loading circle fades instead of turning; opening a goal and closing a group show numbers and bars at once; Reduce Motion off moves as before.
@@ -31,7 +31,7 @@
 - 0.1.9: fonts look the same as before; Home, Bills, Goals load; edit a bill and save (#535, #539, #568).
 - No CSP console errors in the Home Screen app; log out, in as someone else, starts empty (#478).
 - Light-theme contrast, Dashboard at 375px, header; Bonus flow, Payday note, Pending pay rules (#454).
-- Home Screen icon "f."; 8-char household code copies, old 6-char codes join; cron Pending pays and push reminders; logged-out avatar URL; report screenshot upload; leave and delete household (`TEST-`); Updates page lists 0.1.8 to 0.1.17 only (it shows this month only).
+- Home Screen icon "f."; 8-char household code copies, old 6-char codes join; cron Pending pays and push reminders; logged-out avatar URL; report screenshot upload; leave and delete household (`TEST-`); Updates page shows 0.1.18 only (newest month only).
 - Delete my account (#509, #519): throwaway plus `TEST-` household, type DELETE, lands on Log in; only-owner case asks who takes over.
 - Findings go through Intake, Code Writer, independent review.
 
