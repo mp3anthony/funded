@@ -5,15 +5,15 @@
 ## Current state (2027-01-02)
 
 - Live on Vercel at `APP_VERSION` 0.1.18 (in-app reports now also get `needs-triage`; nothing to check on screen beyond the Updates note). 0.1.8 to 0.1.17 not yet live-checked (see Device checks).
-- **Last active: #597 issue tidy-up, slice 1 (bugs and upkeep) done:** six issues kept and rewritten, #590 merged into #592. **Left:** slice 2 (Google Play and everything else). Verdict rules are in #597's body.
+- **Last active: #597 issue tidy-up, done and closed** (both slices). Every open issue now has a current body; verdicts are in #597's log.
 - **Privacy follow-up:** website repo issue #234 (from #578: the policy page must not mention the seen Updates version). Remove this line once it closes.
 - **#510 privacy policy page.** Planned and reviewed, not built (`ready-for-agent`; plan in issue comments). Built in the website repo at `/funded/privacy`, fresh session, no Funded bump; merge there is ask-first and waits on #547 and the plan's pre-merge live DB checks. Unblocks Play epic.
 - **#383 change login email.** Planned and reviewed, not built (`ready-for-agent`; plan and Anthony's decisions in issue comments). A1 trip (migration plus policy). The rolled-back trigger test on a `TEST-` row is mandatory and needs Anthony's OK. It takes the next free version number.
-- **Order (Anthony, 2026-12-26):** none set for now; reassess all open issues first (#597 is doing this). Known constraints: #547 blocks #510 going live; #510 unblocks the Play epic. #592 can wait.
-- Open, not yet checked under #597: #383, the Google Play set (#510 to #515, #543), #545 tester sign-up (`needs-info`, grill first); #547 public contact email (`ready-for-human`); #548 link policy from Settings (after #510 is live); #521 bank import (`needs-info`, grill first).
-- Checked under #597, all `ready-for-agent`: **#564 auto-pay invoice date bug (confirmed; verdict: fix first)**; #592 design-rule test gaps; #584 pop-up focus; #581 lint; #540 npm audit; #574 `SPEC.md` line references.
+- **Order (Anthony, 2026-12-26):** none set for now; the reassessment of open issues is now done. Known constraints: #547 blocks #510 going live; #510 unblocks the Play epic. #592 can wait.
+- Bugs and upkeep, all `ready-for-agent`: **#564 auto-pay invoice date bug (confirmed; verdict: fix first)**; #592 design-rule test gaps; #584 pop-up focus; #581 lint; #540 npm audit; #574 `SPEC.md` line references.
+- Google Play on hold but kept open: epic #543 (issue-by-issue; list and order in its body). #515 page location approved: `/funded/delete-account` on the website.
+- Parked: #545 tester sign-up, #521 bank import (what brings each back is in its body).
 - Hand-filed issue templates (`.github/ISSUE_TEMPLATE/`) do not add `needs-triage`.
-- Google Play on hold: epic #543 (issue-by-issue; list and order in its body).
 
 ## Owed (Anthony)
 - Confirm the two website-repo escalation items (noindex carve-out; NZ location on the legal page) and email-only contact (no postal address). Do #547.
@@ -40,4 +40,4 @@
 - Security findings stay in the private notes file, never in GitHub, commits or this file.
 - Interaction limit (#276): renew 2027-04-09.
 
-Next: session "funded, #597 tidy issues slice 2" (Google Play and everything else; verdict list for Anthony's yes before any close or merge); first run `gh issue view 597`.
+Next: session "funded, #564 fix auto-pay invoice date"; first run `gh issue view 564`.
