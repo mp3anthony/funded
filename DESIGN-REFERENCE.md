@@ -114,4 +114,4 @@ General pieces live in `src/components/ui/`: reuse one before making a new one. 
   - `src/lib/designTokens.test.mjs`: no monospace, no text under 12px, Syne only on the titles above, coloured text uses ink, no lime on hover or focus, corner and motion tokens exist, text and data colours meet contrast in both themes, the two light blocks match, `color-scheme` is set, no `secondary` or raw palette colours or `dark:` classes, focus rings and progress bars use ink.
   - `src/lib/coreControls.test.mjs`: shared controls keep their shape, size and press effect, no hover styles in `ui/`, the text colour on red, no new square corners.
 - **Related:** words in `docs/context/`, build rules in `docs/conventions.md`, decisions in `docs/adr/`, lessons in `docs/lessons.md`, hard limits in `SPEC.md` Part A.
-- **Fix list:** #569
+- **Fix list:** none open (#569 closed 2026-12-31)
